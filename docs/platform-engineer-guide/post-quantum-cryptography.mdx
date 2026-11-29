@@ -1,66 +1,34 @@
 ---
 title: Post-Quantum Cryptography
-description: Which OpenChoreo connections use hybrid post-quantum key exchange by default, and how to configure and verify it on the gateway listeners.
-sidebar_position: 6
+description: What OpenChoreo protects with post-quantum key exchange by default, how to tighten it on the gateway endpoints, and how to verify it.
+sidebar_position: 8
 ---
-
-import Tabs from "@theme/Tabs";
-import TabItem from "@theme/TabItem";
 
 # Post-Quantum Cryptography
 
-OpenChoreo's post-quantum support covers TLS key exchange. Traffic recorded today could be decrypted later by a quantum computer that breaks classical key exchange, so this is the part that needs protecting now. OpenChoreo uses the hybrid group `X25519MLKEM768`, which combines ML-KEM-768 with X25519.
+Traffic recorded today could be decrypted later by a quantum computer that breaks classical key exchange. OpenChoreo protects against this with the hybrid TLS 1.3 key exchange group `X25519MLKEM768`, which combines X25519 with the post-quantum ML-KEM-768. An attacker has to break both to recover the session keys.
 
-Certificates, mTLS client certificates and JWT signatures stay classical for now. A signature broken in the future does not expose traffic recorded earlier.
+Post-quantum support covers key exchange only. Certificates and token signatures stay classical for now, because a signature that is broken later does not expose traffic recorded earlier.
 
-## On by default
+## What is protected by default
 
-### Cluster gateway
+| Connection                                                                           | Hybrid key exchange                    | TLS 1.3 required                       |
+| ------------------------------------------------------------------------------------ | -------------------------------------- | -------------------------------------- |
+| Cluster agents to the control plane                                                  | Yes, except in `forwarded-header` mode | Yes, except in `forwarded-header` mode |
+| Control plane components to the cluster gateway                                      | Yes                                    | Yes                                    |
+| Cluster gateway replicas to each other (when the mesh is enabled)                    | Yes                                    | Yes                                    |
+| Clients to the gateway HTTPS endpoints on the control, data and observability planes | Yes, when the client offers it         | No                                     |
+| Portal and AI agents to external services                                            | Yes, when the server offers it         | No                                     |
 
-The cluster gateway requires TLS 1.3 on these connections:
+The connections between OpenChoreo's own components need no configuration. With `clusterGateway.agentAuth.mode: forwarded-header`, a TLS-terminating proxy sits in front of the cluster gateway, so the proxy's TLS settings decide the key exchange on that path and TLS 1.2 is still accepted.
 
-- The public agent listener (`clusterGateway.port`, default `8443`) when `clusterGateway.agentAuth.mode` is `mtls`, which is the default.
-- The internal API listener (port `8444`), which the controller manager and the OpenChoreo API call.
-- The mesh links between gateway replicas (`clusterGateway.mesh.port`, default `8445`), both for incoming and outgoing connections, when `clusterGateway.mesh.enabled` is true.
+On the gateway HTTPS endpoints, the charts add `kgateway.dev/ecdh-curves: "X25519MLKEM768,X25519,P-256"` to the HTTPS listener when `gateway.gatewayClassName` is `kgateway`. Clients that don't support the hybrid group fall back to X25519 or P-256, so existing clients keep working. With another gateway class the charts don't add this option, and post-quantum support depends on that gateway controller.
 
-Both ends of these connections are OpenChoreo Go components with the Go default TLS settings, so they negotiate `X25519MLKEM768`. This also holds when agents reach the cluster gateway through the control plane gateway's TLS passthrough listener (`clusterGateway.tlsRoute.enabled`), because that listener does not terminate TLS.
+## Hardening the gateway endpoints
 
-In `forwarded-header` mode the public listener still accepts TLS 1.2. In that mode a TLS-terminating proxy connects to the listener instead of the agent, and the proxy's own TLS settings decide the key exchange on both of its hops. The cluster agent also accepts TLS 1.2 as a client so that it can connect through such a proxy.
-
-### Gateway HTTPS listeners
-
-When `gateway.gatewayClassName` is `kgateway` (the default), the control plane, data plane and observability plane charts add this option to the gateway's HTTPS listener:
-
-```yaml
-kgateway.dev/ecdh-curves: "X25519MLKEM768,X25519,P-256"
-```
-
-Clients that offer `X25519MLKEM768` get hybrid key exchange, and other clients fall back to `X25519` or `P-256`. The option applies only to the HTTPS listener (`gateway.tls.enabled`), not to TLS passthrough listeners.
-
-With another gateway class the chart does not add this option, and whether the listener offers post-quantum key exchange depends on that gateway controller. Keys you set in `gateway.tls.options` are still passed to the listener as they are.
-
-### Portal and AI agents
-
-The portal and the AI agents (`portal-assistant`, `sre-agent` and `finops-agent`) ship with OpenSSL 3.5, which offers `X25519MLKEM768` on outbound TLS by default, for example when they call an LLM provider. A connection uses it only when the server supports it too.
-
-## Configuration
-
-`gateway.tls.options` sets the Gateway API `tls.options` of the HTTPS listener. It is available on the control plane, data plane and observability plane charts.
-
-- Keys you set override the chart default.
-- A key set to an empty string is removed, including the chart default.
-- When no keys are left, the chart renders no `options` block.
-
-:::warning[Use only keys kgateway documents]
-kgateway v2.2.0 and later reject a listener whose `tls.options` contains a key it does not recognize. Use only the keys listed in kgateway's [TLS settings](https://kgateway.dev/docs/envoy/2.3.x/setup/listeners/tls-settings/) reference.
-:::
+Use `gateway.tls.options` in the control plane, data plane and observability plane charts to tighten the HTTPS listener. Keys you set override the chart default, and setting `kgateway.dev/ecdh-curves` to an empty string removes the default.
 
 ### Require TLS 1.3
-
-TLS 1.3 on the gateway HTTPS listeners is opt-in. Clients that only support TLS 1.2 can no longer connect once you enable it, so check which clients reach these listeners first.
-
-<Tabs>
-<TabItem value="values" label="values.yaml" default>
 
 ```yaml
 gateway:
@@ -69,26 +37,9 @@ gateway:
       kgateway.dev/min-tls-version: "1.3"
 ```
 
-</TabItem>
-<TabItem value="cli" label="helm --set">
-
-```bash
-helm upgrade openchoreo-data-plane \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-data-plane \
-  --version <version> \
-  --namespace openchoreo-data-plane \
-  --reuse-values \
-  --set 'gateway.tls.options.kgateway\.dev/min-tls-version=1.3'
-```
-
-</TabItem>
-</Tabs>
-
-The chart keeps its `kgateway.dev/ecdh-curves` default alongside this key.
+Clients that only support TLS 1.2 can no longer connect, so check which clients reach these endpoints before enabling it.
 
 ### Allow only post-quantum key exchange
-
-If your policy does not allow a classical fallback, offer only the hybrid group and require TLS 1.3:
 
 ```yaml
 gateway:
@@ -98,34 +49,13 @@ gateway:
       kgateway.dev/min-tls-version: "1.3"
 ```
 
-Clients that do not support `X25519MLKEM768` then fail the handshake.
+Clients that don't support `X25519MLKEM768` fail the handshake. Use this only when your policy forbids a classical fallback.
 
-### Remove the default
-
-Set the key to an empty string. The listener then uses kgateway's default groups.
-
-```yaml
-gateway:
-  tls:
-    options:
-      kgateway.dev/ecdh-curves: ""
-```
-
-### Setting options with `--set`
-
-With `--set`, escape the dot in the option key and the commas in the value. Without the comma escapes, Helm splits the value and fails to parse it.
-
-```bash
---set 'gateway.tls.options.kgateway\.dev/ecdh-curves=X25519MLKEM768\,X25519\,P-256'
-```
-
-### Extra round trip for some clients
-
-A client that lists `X25519MLKEM768` but sends a key share only for a classical group costs one extra round trip. The gateway replies with a HelloRetryRequest that asks for the `X25519MLKEM768` key share, and the handshake continues from there.
+See kgateway's [TLS settings](https://kgateway.dev/docs/envoy/2.3.x/setup/listeners/tls-settings/) for the other listener options. kgateway rejects the listener if it contains a key it doesn't recognise.
 
 ## Verifying
 
-Connect to a gateway HTTPS listener with OpenSSL 3.5 or later and offer only the hybrid group:
+Connect to a gateway HTTPS endpoint with OpenSSL 3.5 or later and offer only the hybrid group:
 
 ```bash
 openssl s_client -connect <host>:443 -servername <host> -groups X25519MLKEM768 </dev/null
@@ -137,9 +67,9 @@ The output contains:
 Negotiated TLS1.3 group: X25519MLKEM768
 ```
 
-A classical client still connects. With `-groups X25519` the output shows `Peer Temp Key: X25519, 253 bits` instead.
+To confirm that classical clients still connect, run the same command with `-groups X25519`. The output then shows `Peer Temp Key: X25519, 253 bits`.
 
-## Known limitations
+## Not yet covered
 
-- OpenChoreo's access token verifier accepts only RSA keys from the identity provider's JWKS, so the identity provider must keep signing access tokens with RSA.
 - The certificates that the charts issue through cert-manager use RSA keys.
+- OpenChoreo verifies access tokens only with RSA keys from the identity provider's JWKS. Keep your identity provider signing access tokens with RSA.
