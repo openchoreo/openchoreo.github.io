@@ -241,6 +241,17 @@ const sidebars: SidebarsConfig = {
         },
         {
           type: "category",
+          label: "Scorecards",
+          description:
+            "Grade components and other catalog entities against checks written in the portal",
+          link: {
+            type: "doc",
+            id: "platform-engineer-guide/scorecards/overview",
+          },
+          items: ["platform-engineer-guide/scorecards/writing-checks"],
+        },
+        {
+          type: "category",
           label: "Authorization & Access Control",
           description: "Configure roles and bindings for access control",
           items: [
@@ -448,6 +459,11 @@ const sidebars: SidebarsConfig = {
             "developer-guide/monitor-and-troubleshoot/alerts-and-incidents",
             "developer-guide/monitor-and-troubleshoot/troubleshooting",
           ],
+        },
+        {
+          type: "doc",
+          id: "developer-guide/scorecards",
+          label: "Scorecards",
         },
       ],
     },
@@ -847,6 +863,28 @@ const sidebars: SidebarsConfig = {
               type: "doc",
               id: "reference/cel/helper-functions",
               label: "Helper Functions",
+            },
+          ],
+        },
+        {
+          type: "category",
+          label: "Scorecards",
+          description:
+            "The check rule language and the facts Scorecards collectors report",
+          link: {
+            type: "generated-index",
+            title: "Scorecards Reference",
+          },
+          items: [
+            {
+              type: "doc",
+              id: "reference/scorecards/check-rules",
+              label: "Check Rules",
+            },
+            {
+              type: "doc",
+              id: "reference/scorecards/facts",
+              label: "Facts",
             },
           ],
         },

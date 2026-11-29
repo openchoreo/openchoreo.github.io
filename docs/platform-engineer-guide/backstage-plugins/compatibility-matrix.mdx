@@ -84,6 +84,18 @@ Installed and wired by [sections 5–7 of the install guide](./installing-into-e
 | `@openchoreo/backstage-plugin-openchoreo-workflows`             | `frontend-plugin` | ✓        | Standalone `/workflows` page + Runs tab on Workflow/ClusterWorkflow.                      |
 | `@openchoreo/backstage-plugin-openchoreo-workflows-backend`     | `backend-plugin`  | —        | Backend for the workflows page.                                                           |
 
+### Scorecards
+
+Installed and wired by [section 8 of the install guide](./installing-into-existing-backstage.mdx#8-add-scorecards-optional). Published from `1.4.0`. The frontend plugin supports the New Frontend System only. Its `/alpha` export is the plugin, and its root exports components and the API client but no legacy plugin.
+
+| Package                                                                    | Role                    | `/alpha` | Notes                                                                                                                        |
+| -------------------------------------------------------------------------- | ----------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `@openchoreo/backstage-plugin-tech-insights-scorecards`                    | `frontend-plugin`       | ✓        | `/scorecards` page with the check editor, Scorecards entity tab. Needs `@backstage-community/plugin-tech-insights-maturity`. |
+| `@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks` | `backend-plugin-module` | —        | Stores, validates, dry-runs and evaluates the checks authored in the portal; seeds the starter checks.                       |
+| `@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo`     | `backend-plugin-module` | —        | Component type, deployment, build and alerting fact collectors.                                                              |
+| `@openchoreo/backstage-plugin-tech-insights-backend-module-github`         | `backend-plugin-module` | —        | GitHub repository, code scanning, Dependabot and secret scanning fact collectors.                                            |
+| `@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common`         | `common-library`        | —        | The check management permissions.                                                                                            |
+
 ### Also published
 
 These packages live in the `@openchoreo` scope and ship on the same release cadence as the rest, but the canonical install guide does not wire them. They exist for downstream tools and special-case installs.

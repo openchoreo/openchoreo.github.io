@@ -198,6 +198,14 @@ backstage:
     assistant:
       enabled: false # "Ask Perch" chat drawer; requires perch-agent deployment
       perchAgentUrl: "" # Defaults to in-cluster perch-agent Service
+    scorecards:
+      enabled: true # Scorecards page, entity tab and fact collectors
+  integrations:
+    github:
+      enabled: false # GitHub integration the Scorecards GitHub collectors read through
+      host: "github.com"
+      apiBaseUrl: ""
+      tokenSecretKey: "github-token" # Key in backstage.secretName
 
 # Top-level (not under backstage.features) — toggles both the API server and Backstage UI
 features:
@@ -205,14 +213,16 @@ features:
     enabled: false # Enable the Secret management API and Backstage UI
 ```
 
-| Flag                                           | Description                                                                                                                               | Default |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `backstage.features.workflows.enabled`         | Show Workflows tab and overview card. Requires Workflow Plane.                                                                            | `true`  |
-| `backstage.features.observability.enabled`     | Show Metrics, Traces, Runtime Logs tabs and runtime health card. Requires Observability Plane.                                            | `true`  |
-| `backstage.features.auth.redirectFlow.enabled` | Silently redirect to the IdP instead of showing the Backstage sign-in popup.                                                              | `true`  |
-| `backstage.features.assistant.enabled`         | Enable the "Ask Perch" chat affordance. Requires the perch-agent service to be deployed.                                                  | `false` |
-| `backstage.features.assistant.perchAgentUrl`   | Upstream URL for the perch-agent. Leave empty to default to the in-cluster Service in the release namespace.                              | `""`    |
-| `features.secretManagement.enabled`            | Enable the Secret management API on the API server and the corresponding UI in Backstage. **Top-level** — not under `backstage.features`. | `false` |
+| Flag                                           | Description                                                                                                                                                                                                                                                                      | Default |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `backstage.features.workflows.enabled`         | Show Workflows tab and overview card. Requires Workflow Plane.                                                                                                                                                                                                                   | `true`  |
+| `backstage.features.observability.enabled`     | Show Metrics, Traces, Runtime Logs tabs and runtime health card. Requires Observability Plane.                                                                                                                                                                                   | `true`  |
+| `backstage.features.auth.redirectFlow.enabled` | Silently redirect to the IdP instead of showing the Backstage sign-in popup.                                                                                                                                                                                                     | `true`  |
+| `backstage.features.assistant.enabled`         | Enable the "Ask Perch" chat affordance. Requires the perch-agent service to be deployed.                                                                                                                                                                                         | `false` |
+| `backstage.features.assistant.perchAgentUrl`   | Upstream URL for the perch-agent. Leave empty to default to the in-cluster Service in the release namespace.                                                                                                                                                                     | `""`    |
+| `backstage.features.scorecards.enabled`        | Show [Scorecards](./scorecards/overview.mdx) and run its fact collectors. Alpha.                                                                                                                                                                                                 | `true`  |
+| `backstage.integrations.github.enabled`        | Configure the GitHub integration the Scorecards GitHub collectors read through, with `host`, `apiBaseUrl` and `tokenSecretKey` (default `github-token`). Takes precedence over `backstage.externalCI.githubActions`. See [GitHub Facts](./scorecards/overview.mdx#github-facts). | `false` |
+| `features.secretManagement.enabled`            | Enable the Secret management API on the API server and the corresponding UI in Backstage. **Top-level** — not under `backstage.features`.                                                                                                                                        | `false` |
 
 ## Catalog Sync
 

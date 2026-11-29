@@ -433,6 +433,8 @@ Access for engineers managing OpenChoreo platform infrastructure. Includes full 
     - "finopsreport:update"
     - "finops:view"
     - "deliveryinsights:view"
+    - "scorecards:view"
+    - "scorecards:manage"
     - "portal-assistant:invoke"
     - "observabilityalertsnotificationchannel:view"
     - "observabilityalertsnotificationchannel:create"
@@ -512,20 +514,26 @@ Read-only access to namespace-scoped platform resources (namespaces, environment
 
 ### backstage-catalog-reader
 
-Read-only access to catalog data. Used by the Backstage service account to read resources from the control plane.
+Read-only access to catalog data. Used by the Backstage service account to read resources from the control plane. The [Scorecards](./scorecards/overview.mdx) fact collectors read with the same credentials.
 
 ```yaml
 - name: backstage-catalog-reader
   actions:
     - "component:view"
+    - "componentrelease:view"
     - "releaseline:view"
+    - "releasebinding:view"
     - "componenttype:view"
     - "resource:view"
     - "resourcerelease:view"
     - "projectrelease:view"
     - "resourcereleasebinding:view"
+    - "endpoint:view"
+    - "endpointrelease:view"
+    - "endpointreleasebinding:view"
     - "projectreleasebinding:view"
     - "resourcetype:view"
+    - "endpointtype:view"
     - "projecttype:view"
     - "namespace:view"
     - "project:view"
@@ -536,16 +544,20 @@ Read-only access to catalog data. Used by the Backstage service account to read 
     - "workflowplane:view"
     - "clusterworkflowplane:view"
     - "workflow:view"
+    - "workflowrun:view"
     - "deploymentpipeline:view"
     - "observabilityplane:view"
     - "clusterobservabilityplane:view"
     - "clusterdataplane:view"
     - "clustercomponenttype:view"
     - "clusterresourcetype:view"
+    - "clusterendpointtype:view"
     - "clusterprojecttype:view"
     - "clustertrait:view"
     - "clusterworkflow:view"
     - "observabilityalertsnotificationchannel:view"
+    - "alerts:view"
+    - "incidents:view"
 ```
 
 ### rca-agent
