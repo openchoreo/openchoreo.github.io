@@ -15,7 +15,7 @@ import { versions } from "../../_constants.mdx";
 # Scorecards
 
 :::warning[Alpha]
-Scorecards is an alpha feature. It is on by default, it may contain bugs, and stored checks, fact names and configuration may change incompatibly in a later release. To turn it off, set `backstage.features.scorecards.enabled` to `false`.
+Scorecards is an alpha feature. It is on by default, and stored checks, fact names and configuration may change incompatibly in a later release. To turn it off, set `backstage.features.scorecards.enabled` to `false`.
 :::
 
 Scorecards grades catalog entities in the portal against checks that platform engineers write. A check is a rule over facts, such as "the build branch is protected" or "every production deployment is ready". Collectors gather those facts on a schedule from OpenChoreo and GitHub. The portal evaluates the published checks against the latest facts whenever someone opens a scorecard, so a check you publish or change counts on the next page load, with no restart.
@@ -35,15 +35,9 @@ Each check carries a tier (Bronze, Silver or Gold) and an optional category. An 
 
 Categories, such as Security, Reliability and Observability, group checks on the entity's scorecard and show a pass rate each. They don't affect the tier.
 
-No collector reports facts for projects, namespaces or groups, so they normally have no checks of their own. Their tier combines the results of everything beneath them, using the same rule, so one component that fails a Bronze check holds its project at Stone. A group covers the entities it owns and those of its child groups.
+No collector reports facts for projects, namespaces or groups, so they normally have no checks of their own. Their tier combines the results of everything beneath them, using the same rule, so one component that fails a Bronze check holds its project at Stone. A group covers the entities it owns and those of its child groups. A component's [release lines](../component-types/release-lines.md) are the exception. Each line gets its own tier, listed under the component on its Scorecards tab, and never counts towards the component or anything above it.
 
 A check has no result on an entity when a fact it reads wasn't collected for that entity, for example a GitHub check on a component whose repository the portal can't read. A check with no result is left off the entity's scorecard and doesn't count towards its tier. [Writing Checks](./writing-checks.mdx#when-a-check-shows-no-result) covers the causes and how to make such a check fail instead.
-
-### Release Lines
-
-A component's [release lines](../component-types/release-lines.md) are scored on their own. Each line has its own tier, judged on its own builds, deployments and branch, and is listed under its component on the component's Scorecards tab. The component's tier covers its main line only, and a release line never counts towards its component, project or anything above it. A line that fails a check therefore can't lower its component's tier.
-
-A check runs on release lines only when its kinds include ReleaseLine, or when it names no kinds and its facts cover release lines. The starter checks on components include release lines.
 
 ## Where Scorecards Appear
 

@@ -16,18 +16,18 @@ Checks are written in the portal, on the **Scorecards** page, and take effect wh
 
 Select **New check** above the checks table, or edit an existing check from its row. The form has these fields:
 
-| Section          | Field               | What it does                                                                                                                  |
-| ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| About            | Name, Description   | What the entity's scorecard shows for the check                                                                               |
-| Applies to       | Kinds               | The entity kinds the check runs against. Leave it empty to run against every entity the chosen collectors cover               |
-| Applies to       | Additional criteria | Optional catalog filter as JSON, such as `{"spec.lifecycle": "production"}`. Set kinds with **Kinds**, not here               |
-| Define the check | Fact retrievers     | The collectors whose facts the rule reads. Pick these first, since the rule editor suggests facts from them                   |
-| Define the check | Rule                | The json-rules-engine conditions, written as JSON. See the [check rules reference](../../reference/scorecards/check-rules.md) |
-| Test it          | Dry-run target      | An entity to evaluate the unsaved check against                                                                               |
-| Guidance         | How to pass         | Shown with the check on each entity's scorecard, such as the setting to change                                                |
-| Guidance         | Reference links     | Links shown with the check, each with a title and a URL                                                                       |
-| Classification   | Category            | Groups the check on the scorecard. Pick a suggested category or type a new one                                                |
-| Classification   | Maturity tier       | Bronze, Silver or Gold. Failing the check keeps the entity below this tier                                                    |
+| Section          | Field               | What it does                                                                                                                                                |
+| ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| About            | Name, Description   | What the entity's scorecard shows for the check                                                                                                             |
+| Applies to       | Kinds               | The entity kinds the check runs against. Leave it empty to run against every entity the chosen collectors cover. Add ReleaseLine to judge release lines too |
+| Applies to       | Additional criteria | Optional catalog filter as JSON, such as `{"spec.lifecycle": "production"}`. Set kinds with **Kinds**, not here                                             |
+| Define the check | Fact retrievers     | The collectors whose facts the rule reads. Pick these first, since the rule editor suggests facts from them                                                 |
+| Define the check | Rule                | The json-rules-engine conditions, written as JSON. See the [check rules reference](../../reference/scorecards/check-rules.md)                               |
+| Test it          | Dry-run target      | An entity to evaluate the unsaved check against                                                                                                             |
+| Guidance         | How to pass         | Shown with the check on each entity's scorecard, such as the setting to change                                                                              |
+| Guidance         | Reference links     | Links shown with the check, each with a title and a URL                                                                                                     |
+| Classification   | Category            | Groups the check on the scorecard. Pick a suggested category or type a new one                                                                              |
+| Classification   | Maturity tier       | Bronze, Silver or Gold. Failing the check keeps the entity below this tier                                                                                  |
 
 In the rule editor, press Ctrl+Space (Cmd+I on macOS) to suggest facts, keys, operators and values from the selected collectors, including paths into list facts. Shift+Alt+F (Shift+Option+F) formats the JSON.
 
