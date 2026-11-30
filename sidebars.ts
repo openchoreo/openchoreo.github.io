@@ -248,7 +248,10 @@ const sidebars: SidebarsConfig = {
             type: "doc",
             id: "platform-engineer-guide/scorecards/overview",
           },
-          items: ["platform-engineer-guide/scorecards/writing-checks"],
+          items: [
+            "platform-engineer-guide/scorecards/writing-checks",
+            "platform-engineer-guide/scorecards/portal-assistant-check-authoring",
+          ],
         },
         {
           type: "category",
