@@ -129,7 +129,7 @@ Some fields of a list entry are left out when their source can't be read. A path
 
 ### Passing When No Environment Matches
 
-`everyFact` fails when the path selects nothing. "Every production environment is ready" would then fail every line that isn't in production yet. Wrap the condition in `any` with one that passes in that case:
+`everyFact` fails when the path selects nothing. "Every production environment is ready" would then fail every line deployed only to non-production environments. Wrap the condition in `any` with one that passes in that case:
 
 ```json
 {
@@ -152,7 +152,7 @@ Some fields of a list entry are left out when their source can't be read. A path
 }
 ```
 
-This is the starter check "Production deployments are ready". Keep a gate fact outside the `any`, in an enclosing `all`, so the fallback can't pass on partial data.
+This is the starter check "Production deployments are ready". A line with no active release binding has no `openchoreoEnvironmentDeployments` at all, so the check shows no result for it instead of passing, and no fallback in the `any` can change that. Keep a gate fact outside the `any`, in an enclosing `all`, so the fallback can't pass on partial data.
 
 ## When a Check Shows No Result
 
@@ -203,4 +203,4 @@ The OpenChoreo portal seeds these checks, published, the first time it starts ag
 
 None of the starter checks reads code scanning, Dependabot or secret scanning facts. The two GitHub checks read repository facts, which the collector reads from public `github.com` repositories without a token. On a branch with classic protection, though, the approving review count and possibly the force-push setting need a token with the Administration read permission, and without one those checks show no result. See [GitHub Facts](./overview.mdx#github-facts).
 
-Each starter check is added once per database and never updated afterwards. A check you edit, unpublish or delete stays that way across restarts and upgrades, and a check already stored under a starter check's id is kept as it is. A later release that changes a starter check only changes it for databases that haven't been seeded yet. On the chart's default SQLite `emptyDir` database the starter checks come back as shipped after every restart, along with losing every other change. See [Keeping Checks Across Restarts](./overview.mdx#keeping-checks-across-restarts).
+Each starter check is added once per database and never updated afterwards. A check you edit, unpublish or delete stays that way across restarts and upgrades, and a check already stored under a starter check's id is kept as it is. A later release that changes a starter check only changes it for databases that haven't been seeded yet. On the chart's default SQLite `emptyDir` database the starter checks come back as shipped whenever the portal pod is replaced, along with losing every other change. See [Keeping Checks When the Pod Is Replaced](./overview.mdx#keeping-checks-across-restarts).

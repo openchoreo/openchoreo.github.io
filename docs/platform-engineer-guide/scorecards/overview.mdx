@@ -60,13 +60,13 @@ export const scorecardsDisable = `helm upgrade openchoreo-control-plane ${versio
 
 With the flag off, the portal doesn't load the Tech Insights backend, so no collector runs and no check is evaluated. The sidebar item goes away, and the page and the entity tab say Scorecards is turned off. Stored checks and facts stay in the database and come back when you turn the flag on again.
 
-## Keeping Checks Across Restarts
+## Keeping Checks When the Pod Is Replaced {#keeping-checks-across-restarts}
 
-Checks you write, edit or publish are stored in the portal's database. The chart's default database is SQLite on an `emptyDir` volume, which is wiped when the pod restarts. Every authored check is lost then, and the starter checks are seeded again as shipped. Use PostgreSQL, or SQLite with a persistent volume, for any portal where people author checks. See [Database Configuration](../backstage-configuration.mdx#database-configuration).
+Checks you write, edit or publish are stored in the portal's database. The chart's default database is SQLite on an `emptyDir` volume, which survives a container restart but is wiped when the pod is replaced, for example by an upgrade, a rollout or a reschedule. Every authored check is lost then, and the starter checks are seeded again as shipped. Use PostgreSQL, or SQLite with a persistent volume, for any portal where people author checks. See [Database Configuration](../backstage-configuration.mdx#database-configuration).
 
 ## Starter Checks
 
-The OpenChoreo portal seeds a set of published starter checks the first time it starts against a database. They cover secrets and pinned images, component type templates, branch protection, builds, production readiness and alerting. You can edit, unpublish or delete them like any other check, and those changes are kept across restarts and upgrades. The list is in [Writing Checks](./writing-checks.mdx#starter-checks).
+The OpenChoreo portal seeds a set of published starter checks the first time it starts against a database. They cover secrets and pinned images, component type templates, branch protection, builds, production readiness and alerting. You can edit, unpublish or delete them like any other check, and on a persistent database those changes are kept across restarts and upgrades. The list is in [Writing Checks](./writing-checks.mdx#starter-checks).
 
 ## GitHub Facts
 

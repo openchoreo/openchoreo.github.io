@@ -511,7 +511,7 @@ Backstage requires a database to store catalog entities, user settings, and plug
 
 ### Default Configuration (SQLite)
 
-By default, Backstage uses SQLite with an `emptyDir` volume, which means data is lost when the pod restarts:
+By default, Backstage uses SQLite with an `emptyDir` volume, which means data is lost when the pod is replaced:
 
 ```yaml
 backstage:
