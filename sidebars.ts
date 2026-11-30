@@ -335,6 +335,7 @@ const sidebars: SidebarsConfig = {
               ],
             },
             "platform-engineer-guide/cluster-agent-rbac",
+            "platform-engineer-guide/post-quantum-cryptography",
             {
               type: "doc",
               id: "platform-engineer-guide/resource-tree-rules",
