@@ -17,6 +17,22 @@ OpenChoreo implements GitOps through the four [OpenGitOps](https://opengitops.de
 3. **Pulled Automatically**: GitOps agents (such as Flux CD) automatically pull the desired state declarations from the Git repository
 4. **Continuously Reconciled**: Software agents continuously observe the actual system state and attempt to apply the desired state
 
+## Adopting Existing Configuration
+
+When a cluster already has OpenChoreo resources, Use `occ export` to generate a YAML snapshot of supported resources and start managing that configuration through Git. This provides a practical path to GitOps adoption while preserving a reviewable history of subsequent changes.
+
+```bash
+occ export -o ./gitops
+```
+
+By default, export uses the mono-repository layout described below. To create separate platform and application directory trees, use `occ export -o ./gitops --multi-repo`; the command creates `platform/` and `applications/` directories under the output path.
+
+Users can also locally apply all exported YAML files recursively by running `occ apply -f .` from the root of the exported GitOps directory. See the [`occ apply`](../../reference/cli-reference.md#apply).
+
+Export reads the live cluster and writes files, while Flux or another GitOps controller continuously reconciles the cluster from Git. Review the generated files, commit them, and then configure a reconciler to watch the appropriate paths. See [Using Flux CD](./using-flux-cd.mdx) for a Flux setup.
+
+Re-exporting synchronizes managed manifests with the live cluster: changed manifests are replaced, and manifests for resources that no longer exist are removed. Unrelated files are preserved, but local edits to managed manifests can be overwritten. Review the diff before committing, especially when re-exporting an established repository. For command options and release-history behavior, see [`occ export`](../../reference/cli-reference.md#export).
+
 ## Repository Organization Patterns
 
 OpenChoreo is designed to work with any repository structure by adhering to core GitOps principles. Choose the pattern that best fits your team's size, structure, and governance requirements.
