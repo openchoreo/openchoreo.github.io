@@ -1,0 +1,149 @@
+---
+title: Scorecards
+description: Grade components, release lines and component types against checks you write in the portal, with tiers that roll up to projects, namespaces and groups.
+keywords:
+  - scorecards
+  - tech insights
+  - maturity
+  - checks
+  - production readiness
+---
+
+import CodeBlock from "@theme/CodeBlock";
+import { versions } from "../../_constants.mdx";
+
+# Scorecards
+
+:::warning[Alpha]
+Scorecards is an alpha feature. It is on by default, and stored checks, fact names and configuration may change incompatibly in a later release. To turn it off, set `backstage.features.scorecards.enabled` to `false`.
+:::
+
+Scorecards grades catalog entities in the portal against checks that platform engineers write. A check is a rule over facts, such as "the build branch is protected" or "every production deployment is ready". Collectors gather those facts on a schedule from OpenChoreo and GitHub. The portal evaluates the published checks against the latest facts whenever someone opens a scorecard, so a check you publish or change counts on the next page load, with no restart.
+
+Scorecards is built on the Backstage community [Tech Insights](https://github.com/backstage/community-plugins/tree/main/workspaces/tech-insights) plugins. Checks are stored in the portal's database and managed from the portal, not from `app-config`.
+
+## How Scoring Works
+
+Each check carries a tier (Bronze, Silver or Gold) and an optional category. An entity's tier is the highest tier any of its checks carries, lowered to just below the lowest tier with a failing check. Stone is the floor, for an entity that fails a Bronze check.
+
+| Checks on the entity                                     | Tier   |
+| -------------------------------------------------------- | ------ |
+| Every Bronze, Silver and Gold check passes               | Gold   |
+| Every Bronze and Silver check passes, a Gold check fails | Silver |
+| Only Bronze checks apply, and they all pass              | Bronze |
+| A Bronze check fails                                     | Stone  |
+
+Categories, such as Security, Reliability and Observability, group checks on the entity's scorecard and show a pass rate each. They don't affect the tier.
+
+No collector reports facts for projects, namespaces or groups, so they normally have no checks of their own. Their tier combines the results of everything beneath them, using the same rule, so one component that fails a Bronze check holds its project at Stone. A group covers the entities it owns and those of its child groups. A component's [release lines](../component-types/release-lines.md) are the exception. Each line gets its own tier, listed under the component on its Scorecards tab, and never counts towards the component or anything above it.
+
+A check has no result on an entity when a fact it reads wasn't collected for that entity, for example a GitHub check on a component whose repository the portal can't read. A check with no result is left off the entity's scorecard and doesn't count towards its tier. [Writing Checks](./writing-checks.mdx#when-a-check-shows-no-result) covers the causes and how to make such a check fail instead.
+
+## Where Scorecards Appear
+
+- The **Scorecards** page (`/scorecards`, in the sidebar) shows the pass rate across the catalog, a breakdown by kind, the checks table with the check editor, and the Data sources panel, which lists each collector with its schedule and last run.
+- The **Scorecards** tab on an entity page shows the entity's tier, its checks by category with how to pass each one, and for a project, namespace or group, the entities in it. In the OpenChoreo portal the tab appears on components, release lines, component types, projects, namespaces, groups, APIs and resources.
+
+The portal names Backstage's System and Domain kinds Project and Namespace, here as everywhere else.
+
+## Turning Scorecards Off
+
+Scorecards is on by default. To turn it off, set `backstage.features.scorecards.enabled` to `false` on the Control Plane chart:
+
+export const scorecardsDisable = `helm upgrade openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  --version ${versions.helmChart} \\
+  --namespace openchoreo-control-plane \\
+  --reuse-values \\
+  --set backstage.features.scorecards.enabled=false`;
+
+<CodeBlock language="bash">{scorecardsDisable}</CodeBlock>
+
+With the flag off, the portal doesn't load the Tech Insights backend, so no collector runs and no check is evaluated. The sidebar item goes away, and the page and the entity tab say Scorecards is turned off. Stored checks and facts stay in the database and come back when you turn the flag on again.
+
+## Keeping Checks Across Restarts
+
+Checks you write, edit or publish are stored in the portal's database. The chart's default database is SQLite on an `emptyDir` volume, which is wiped when the pod restarts. Every authored check is lost then, and the starter checks are seeded again as shipped. Use PostgreSQL, or SQLite with a persistent volume, for any portal where people author checks. See [Database Configuration](../backstage-configuration.mdx#database-configuration).
+
+## Starter Checks
+
+The OpenChoreo portal seeds a set of published starter checks the first time it starts against a database. They cover secrets and pinned images, component type templates, branch protection, builds, production readiness and alerting. You can edit, unpublish or delete them like any other check, and those changes are kept across restarts and upgrades. The list is in [Writing Checks](./writing-checks.mdx#starter-checks).
+
+## GitHub Facts
+
+The GitHub collectors read the repository and branch each component builds from, as recorded in its catalog annotations.
+
+`githubRepositoryFactRetriever`, which reports repository settings and branch protection, reads public repositories on `github.com` without credentials. GitHub then allows 60 requests an hour, which covers only a few repositories, and repositories the collector can't read get no facts, so checks on them show no result. Reading a branch's classic protection settings takes a token with the Administration read permission. Without one, the settings that the branch's rulesets don't settle on their own, such as the required number of approving reviews, are left out for a branch with classic protection, and checks on them show no result.
+
+The code scanning, Dependabot and secret scanning collectors need credentials. GitHub refuses those requests without them, even for public repositories, so for a GitHub host with no token configured these collectors make no requests. They log one warning per host on each run and report no facts, and checks on those facts show no result.
+
+To give the collectors a token, enable `backstage.integrations.github` and add the token to the portal's Secret (`backstage.secretName`) under the key that `backstage.integrations.github.tokenSecretKey` names (`github-token` by default):
+
+export const scorecardsGithub = `helm upgrade openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  --version ${versions.helmChart} \\
+  --namespace openchoreo-control-plane \\
+  --reuse-values \\
+  --set backstage.integrations.github.enabled=true`;
+
+<CodeBlock language="bash">{scorecardsGithub}</CodeBlock>
+
+For GitHub Enterprise Server, also set `backstage.integrations.github.host` and `backstage.integrations.github.apiBaseUrl` (`https://<host>/api/v3`). When `backstage.integrations.github` is off and [GitHub Actions](../workflows/external-ci.mdx) is enabled under `backstage.externalCI.githubActions`, the collectors read through that integration and its `github-actions-token` key instead. When both are enabled, `backstage.integrations.github` wins, since Backstage takes one integration per host.
+
+The token needs read access to each kind of alert you want facts for:
+
+| Collector                           | Fine-grained token permission | Classic token scope                                                                                  |
+| ----------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `githubCodeScanningFactRetriever`   | Code scanning alerts: read    | `security_events` (`public_repo` covers public repositories only)                                    |
+| `githubDependabotFactRetriever`     | Dependabot alerts: read       | `security_events` (`public_repo` covers public repositories only)                                    |
+| `githubSecretScanningFactRetriever` | Secret scanning alerts: read  | `repo` or `security_events`, and the token's user must administer the repository or its organization |
+
+The [facts reference](../../reference/scorecards/facts.md#github-facts) lists what each collector reports and what it does when a repository can't be read.
+
+## Access
+
+Two actions control the Scorecards page and the check editor:
+
+| Action              | Allows                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| `scorecards:view`   | The Scorecards page: scores across the catalog, every check including drafts, and the Data sources panel |
+| `scorecards:manage` | Creating, editing, deleting, publishing and dry-running checks, and starting a collector run             |
+
+By default only the [`platform-engineer`](../authorization.md#platform-engineer) role grants them, along with `admin`, which grants every action. Other users still see the Scorecards item in the sidebar. The page tells them they don't have permission and that each entity's own scorecard is on its page.
+
+An entity's Scorecards tab needs neither action. It follows access to the entity. Anyone who can see the entity in the catalog can see its scorecard and the facts behind it. The alerting facts hold only counts for this reason, never incident notes or alert rule queries.
+
+The collectors read OpenChoreo with the portal's service credentials, which the chart binds to the [`backstage-catalog-reader`](../authorization.md#backstage-catalog-reader) role. That role includes every grant the collectors use. If you replace it with a narrower role, the facts the missing grants cover are left out and the checks that read them show no result. The [facts reference](../../reference/scorecards/facts.md#retrievers) lists the grants each collector needs.
+
+## Configuration Reference
+
+### Control Plane
+
+| Value                                          | Default          | Description                                                                                                            |
+| ---------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `backstage.features.scorecards.enabled`        | `true`           | Show Scorecards in the portal and run its collectors. Maps to `OPENCHOREO_FEATURES_SCORECARDS_ENABLED`                 |
+| `backstage.integrations.github.enabled`        | `false`          | Configure the GitHub integration the GitHub collectors read through                                                    |
+| `backstage.integrations.github.host`           | `"github.com"`   | GitHub host, or your GitHub Enterprise Server hostname                                                                 |
+| `backstage.integrations.github.apiBaseUrl`     | `""`             | GitHub API base URL. Leave empty for `github.com`. For GitHub Enterprise Server, `https://<host>/api/v3`               |
+| `backstage.integrations.github.tokenSecretKey` | `"github-token"` | Key in `backstage.secretName` that holds the token. Set it to `github-actions-token` to reuse the GitHub Actions token |
+
+### Portal
+
+The portal's own configuration sets the rest. To change a value in a chart install, add it under [`backstage.appConfig`](../backstage-configuration.mdx#operator-extensions).
+
+| Key                                                  | Default in the OpenChoreo portal         | Description                                                                                                                                                                                 |
+| ---------------------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `techInsights.factRetrievers.<id>`                   | One entry per collector                  | `cadence` (cron) and `lifecycle` (how long facts are kept). A collector without an entry doesn't run. Defaults are in the [facts reference](../../reference/scorecards/facts.md#retrievers) |
+| `techInsights.dynamicChecks.openchoreoStarterChecks` | `true`                                   | Seed the starter checks into a database that hasn't had them                                                                                                                                |
+| `techInsights.scorecards.categories`                 | `[Security, Reliability, Documentation]` | Categories the check editor suggests. Authors can type others                                                                                                                               |
+| `techInsights.github.branchAnnotations`              | `[openchoreo.io/branch]`                 | Annotations that give the build branch to the repository and code scanning collectors. Set to `[]` to take the branch from the repository URL                                               |
+| `techInsights.github.codeScanning`                   | CodeQL only                              | The code scanners whose results are read. See the [facts reference](../../reference/scorecards/facts.md#code-scanning)                                                                      |
+
+For example, to collect GitHub repository facts every six hours instead of daily:
+
+```yaml
+backstage:
+  appConfig:
+    techInsights:
+      factRetrievers:
+        githubRepositoryFactRetriever:
+          cadence: "0 */6 * * *"
+```

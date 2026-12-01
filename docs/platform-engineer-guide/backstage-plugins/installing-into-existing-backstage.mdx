@@ -13,7 +13,7 @@ Two install paths are supported:
 - **New Frontend System (NFS)** — the default scaffold from `npx @backstage/create-app@latest`. Plugins are added as features to `createApp({ features: [...] })`, and every OpenChoreo entity tab and overview card auto-mounts. **No `EntityPage.tsx` edits.** This is the path you should follow unless you have a reason not to.
 - **Legacy frontend system** — for hosts scaffolded with `--legacy`, or older apps where you have heavy `EntityPage.tsx` customization you want to keep. See [Section 9 — Legacy frontend system (fallback)](#9-legacy-frontend-system-fallback).
 
-The guide is **organized by feature**. Sections 1–3 are setup. Section 4 (**Core**) is the only mandatory install — after finishing it you have a working OpenChoreo-aware Backstage with Domain/System/Component pages and the **Cell**, **Deploy**, and **Definition** tabs rendering real data. Sections 5–7 each add one optional tab pack on top of Core; you can install any subset independently.
+The guide is **organized by feature**. Sections 1–3 are setup. Section 4 (**Core**) is the only mandatory install — after finishing it you have a working OpenChoreo-aware Backstage with Domain/System/Component pages and the **Cell**, **Deploy**, and **Definition** tabs rendering real data. Sections 5–8 each add one optional pack on top of Core; you can install any subset independently.
 
 :::info
 
@@ -23,7 +23,7 @@ OpenChoreo plugins are published to the **public npm registry** under the [`@ope
 
 :::tip Release lines and dist-tags
 
-The install commands on this page pin `@openchoreo/<pkg>@^1.3.0`, which resolves to the newest stable `1.3.x`. Stable releases are published under the `latest` dist-tag and prereleases under `next`, so to track the cutting edge instead:
+The install commands on this page pin `@openchoreo/<pkg>@^1.3.0`, which resolves to the newest stable `1.3.x`, except Section 8, which needs `1.4.0`. Stable releases are published under the `latest` dist-tag and prereleases under `next`, so to track the cutting edge instead:
 
 ```bash
 yarn workspace app add @openchoreo/backstage-plugin@next
@@ -42,7 +42,7 @@ yarn workspace app add @openchoreo/backstage-plugin@next
 
 :::warning Backstage version — auto-mounting requires NFS
 
-Sections 4–7 rely on Backstage's **New Frontend System** (`@backstage/frontend-plugin-api` / `@backstage/frontend-defaults`), which is available from **Backstage `1.35`** onward and stable from **`1.40`+**. Adopters on Backstage `< 1.40` should skip to [Section 9 — Legacy frontend system (fallback)](#9-legacy-frontend-system-fallback), which manually mounts every OC tab into `EntityPage.tsx`. There's no separate doc for legacy — Section 9 covers the full recipe.
+Sections 4–8 rely on Backstage's **New Frontend System** (`@backstage/frontend-plugin-api` / `@backstage/frontend-defaults`), which is available from **Backstage `1.35`** onward and stable from **`1.40`+**. Adopters on Backstage `< 1.40` should skip to [Section 9 — Legacy frontend system (fallback)](#9-legacy-frontend-system-fallback), which manually mounts every OC tab into `EntityPage.tsx`. There's no separate doc for legacy — Section 9 covers the full recipe.
 
 Adopters on `1.40 ≤ Backstage < 1.51` may work but are untested. The pinned resolutions in [Section 2](#2-pin-backstage-versions) explicitly target the `1.51.0` line; older lines will need different pins. If you're on `1.51+`, you may need to `versions:bump --release 1.51.0` down to align; the same command works going up when we release against a newer line.
 
@@ -135,7 +135,7 @@ Versions `1.2.x` and earlier were migrated from GitHub Packages and have no atte
 
 Required. Delivers OpenChoreo sign-in, catalog sync (Domain/System/Component entities), and the **Cell**, **Deploy**, and **Definition** tabs on every entity page.
 
-After this section, a user signs in via the OpenChoreo IDP, lands in the catalog, and clicks into an entity to see live Cell/Deploy/Definition data. Sections 5–7 build on this foundation; do them in any order.
+After this section, a user signs in via the OpenChoreo IDP, lands in the catalog, and clicks into an entity to see live Cell/Deploy/Definition data. Sections 5–8 build on this foundation; do them in any order.
 
 :::tip Why sign-in is part of Core
 
@@ -686,24 +686,212 @@ Restart `yarn start`. Navigate to `http://localhost:3000/workflows` → see the 
 
 ---
 
-## 8. Troubleshooting
+## 8. Add Scorecards (optional) {#8-add-scorecards-optional}
 
-If anything misbehaves at any step, see [Troubleshooting](./troubleshooting.mdx) for the full failure-mode index, indexed by exact error message.
+Adds a `/scorecards` page and a **Scorecards** tab that grade entities against checks written in the portal, with fact collectors for OpenChoreo and GitHub. [Scorecards](../scorecards/overview.mdx) describes the feature. Built on top of Core.
 
-Common issues we've seen during external-app testing:
+Section 4 (Core) must be complete and verified first. Scorecards supports the New Frontend System only. The packages export no legacy plugin, so Section 9 has no Scorecards wiring.
 
-- **`TS2742: The inferred type of 'SidebarContent' cannot be named…`** — resolution drift after `versions:bump --release 1.51.0`. Section 2's resolutions include the three `frontend-plugin-api`-related pins that fix this.
-- **`ESModulesLinkingWarning: export 'BreadcrumbEntry' … was not found` + red "Compiled with problems" overlay** — the `@backstage/plugin-scaffolder: 1.37.0` pin in Section 2's resolutions fixes this. Under the covers, `1.38.x` imports `BreadcrumbEntry` from `frontend-plugin-api ^0.18`, which we're pinned to 0.17 for the reason above.
-- **`No QueryClient set, use QueryClientProvider to set one`** when clicking into an entity — `openChoreoAppModule` isn't in `features:`. The app-root query provider ships from there.
-- **`API_FACTORY_CONFLICT: API 'core.fetch' is already provided by plugin 'app'`** at app startup — the fetch/permission overrides were previously copy-pasted into `customAppModule`. Delete those `ApiBlueprint` calls; they now live in `openChoreoAppModule`.
-- **`Backend request failed, 404 Not Found … Template template:openchoreo-cluster/template-* not found`** at scaffolder submit — `Template` is missing from `catalog.rules` in `app-config.yaml`. See Section 4.4's allow-list.
-- **`Failed to get authentication token. Ensure you are logged in.`** at scaffolder submit — `openchoreoPluginAlpha` isn't installed (it ships the `openchoreo:inject-user-token` form decorator), or the user isn't signed in via OpenChoreo auth.
+:::info Available from 1.4.0
+
+The Scorecards packages are first published in `1.4.0`. Install them with the rest of the OpenChoreo plugin set on the same `1.4` line.
+
+:::
+
+### 8.1 Install packages
+
+```bash
+yarn workspace app add \
+  @openchoreo/backstage-plugin-tech-insights-scorecards@^1.4.0 \
+  @backstage-community/plugin-tech-insights-maturity@^0.9.2
+yarn workspace backend add \
+  @backstage-community/plugin-tech-insights-backend@^3.0.1 \
+  @openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks@^1.4.0 \
+  @openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo@^1.4.0 \
+  @openchoreo/backstage-plugin-tech-insights-backend-module-github@^1.4.0
+```
+
+The scorecards views read scores through the maturity plugin's API. `@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common`, which defines the check permissions, comes in as a dependency. Add it explicitly only if your own permission policy imports it.
+
+### 8.2 Wire the backend
+
+Append to `packages/backend/src/index.ts`. The loader reads the same `techInsights.scorecards.enabled` key as the frontend, with the same default, so the page and its backend are always on or off together:
+
+```ts title="packages/backend/src/index.ts"
+import {
+  coreServices,
+  createBackendFeatureLoader,
+} from "@backstage/backend-plugin-api";
+
+backend.add(
+  createBackendFeatureLoader({
+    deps: { config: coreServices.rootConfig },
+    *loader({ config }) {
+      if (!(
+        config.getOptionalBoolean("techInsights.scorecards.enabled") ?? true
+      )) {
+        return;
+      }
+      yield import("@backstage-community/plugin-tech-insights-backend");
+      yield import("@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks");
+      yield import("@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo");
+      yield import("@openchoreo/backstage-plugin-tech-insights-backend-module-github");
+    },
+  }),
+);
+```
+
+:::warning Don't add the jsonfc module
+
+The dynamic-checks module registers the fact checker itself, and Tech Insights keeps only the last checker registered. Adding `@backstage-community/plugin-tech-insights-backend-module-jsonfc` as well can replace it, and the checks stored in the portal then stop being evaluated.
+
+:::
+
+The OpenChoreo collectors read the OpenChoreo API with the service credentials under `openchoreo.auth` from Section 4.4. They need the grants listed in the [facts reference](../../reference/scorecards/facts.md#retrievers), which the default `backstage-catalog-reader` role has.
+
+### 8.3 Wire the frontend
+
+Append both features to `createApp({ features: [...] })`:
+
+```tsx title="packages/app/src/App.tsx"
+import scorecardsFeatures from "@openchoreo/backstage-plugin-tech-insights-scorecards/alpha";
+import techInsightsMaturityPlugin from "@backstage-community/plugin-tech-insights-maturity/alpha";
+
+export default createApp({
+  features: [
+    catalogPlugin,
+    openchoreoPluginAlpha,
+    openChoreoAppModule,
+    openChoreoEntityGroupsModule,
+    scorecardsFeatures, // <-- add
+    techInsightsMaturityPlugin, // <-- add
+    navModule,
+    customAppModule,
+  ],
+});
+```
+
+With [feature discovery](./feature-discovery.mdx), installing the two packages is enough. The maturity plugin is installed only for its API, so hide its own views in `app-config.yaml`:
+
+```yaml title="app-config.yaml"
+app:
+  extensions:
+    - page:tech-insights-maturity: false
+    - entity-content:tech-insights-maturity/maturity: false
+    - entity-content:tech-insights-maturity/summary: false
+    - entity-card:tech-insights-maturity/maturity-summary: false
+    # Optional: keep scores on the Scorecards tab rather than the Overview tab
+    - entity-card:tech-insights-scorecards/summary: false
+    # Show the tab on the OpenChoreo kinds the collectors cover, too
+    - entity-content:tech-insights-scorecards:
+        config:
+          filter:
+            kind:
+              $in:
+                - Component
+                - API
+                - Resource
+                - System
+                - Domain
+                - Group
+                - ClusterComponentType
+                - ComponentType
+                - ReleaseLine
+```
+
+The page and the tab link to each other through the tab's default path, `/scorecards`, so keep it. The [scorecards plugin README](https://github.com/openchoreo/backstage-plugins/tree/main/plugins/tech-insights-scorecards) lists every extension and its options.
+
+### 8.4 Configure
+
+Tech Insights runs only the collectors listed under `techInsights.factRetrievers`. These are the OpenChoreo portal's settings:
+
+```yaml title="app-config.yaml"
+techInsights:
+  scorecards:
+    enabled: true
+    # OpenChoreo's names for these kinds, used across the scorecards views
+    kindLabels:
+      System: Project
+      Domain: Namespace
+    categories: [Security, Reliability, Documentation]
+    # Score release lines apart from their component, listed under it
+    variants:
+      kind: ReleaseLine
+      parentKind: Component
+      mainLabel: main
+  factRetrievers:
+    openchoreoComponentTypeFactRetriever:
+      cadence: "0 * * * *"
+      lifecycle: { timeToLive: { days: 1 } }
+    openchoreoDeploymentFactRetriever:
+      cadence: "*/15 * * * *"
+      lifecycle: { timeToLive: { hours: 6 } }
+    openchoreoBuildFactRetriever:
+      cadence: "*/30 * * * *"
+      lifecycle: { timeToLive: { hours: 6 } }
+    openchoreoAlertingFactRetriever:
+      cadence: "*/30 * * * *"
+      lifecycle: { timeToLive: { hours: 6 } }
+    githubRepositoryFactRetriever:
+      cadence: "0 2 * * *"
+      lifecycle: { timeToLive: { days: 7 } }
+    githubCodeScanningFactRetriever:
+      cadence: "0 */6 * * *"
+      lifecycle: { timeToLive: { days: 3 } }
+    githubDependabotFactRetriever:
+      cadence: "0 */6 * * *"
+      lifecycle: { timeToLive: { days: 3 } }
+    githubSecretScanningFactRetriever:
+      cadence: "0 */6 * * *"
+      lifecycle: { timeToLive: { days: 3 } }
+  dynamicChecks:
+    # Seed OpenChoreo's starter checks, published, once per database
+    openchoreoStarterChecks: true
+```
+
+| Key                                                  | Purpose                                                                                     |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `techInsights.scorecards.enabled`                    | Turns the page, tab and backend on or off at deploy time. On when unset                     |
+| `techInsights.scorecards.kindLabels`                 | Display names for kinds. Kinds without an entry are split into words                        |
+| `techInsights.scorecards.categories`                 | Categories the check editor suggests                                                        |
+| `techInsights.scorecards.variants`                   | A kind scored apart from its parent. Leave it out if you don't use OpenChoreo release lines |
+| `techInsights.factRetrievers.<id>`                   | A collector's `cadence` and `lifecycle`. A collector without an entry doesn't run           |
+| `techInsights.dynamicChecks.openchoreoStarterChecks` | Seeds the [starter checks](../scorecards/writing-checks.mdx#starter-checks). Off when unset |
+
+The GitHub collectors read through Backstage's `integrations.github`, using a GitHub App installation for the repository owner when one is configured, else the host's token. Code scanning, Dependabot and secret scanning need credentials, and skip a host without them. See [GitHub Facts](../scorecards/overview.mdx#github-facts) for the permissions.
+
+Checks are stored in the backend database. On an in-memory database, or SQLite on storage that doesn't survive a restart, every authored check is lost on restart.
+
+#### Permissions
+
+Managing checks is guarded by two Backstage permissions from `@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common`:
+
+| Permission                           | Guards                                                                                                     | OpenChoreo action   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------- |
+| `tech-insights.dynamic-check.read`   | The `/scorecards` page: every check, drafts included, the Data sources panel and scores across the catalog | `scorecards:view`   |
+| `tech-insights.dynamic-check.manage` | Creating, editing, deleting, publishing and dry-running checks, and starting a collector run               | `scorecards:manage` |
+
+The OpenChoreo permission policy from Section 4.2 maps them to the OpenChoreo actions in the last column. If you compose your own policy, allow or deny each one there. An entity's Scorecards tab needs neither. It uses upstream's `tech-insights.check.read`, `tech-insights.check.run` and `tech-insights.fact-retriever.read`, which the OpenChoreo policy allows, and the backend serves an entity's facts and results only to users who can read the entity in the catalog.
+
+#### Running the GitHub collectors without OpenChoreo
+
+The GitHub module works on any Component with a GitHub source annotation. To use it in a portal without the OpenChoreo collectors, leave out the OpenChoreo module and its `factRetrievers` entries, the `variants` block, and `openchoreoStarterChecks`, which is off when unset. Most starter checks read OpenChoreo facts, so in such a portal they would sit in the checks table unable to be evaluated.
+
+### 8.5 Verify
+
+Restart `yarn start`. As a user with `scorecards:view`:
+
+1. `http://localhost:3000/scorecards` opens the Scorecards page and lists the starter checks. Optionally add a sidebar entry for it in `packages/app/src/modules/nav/Sidebar.tsx`, as for the workflows page in Section 7.3.
+2. The **Data sources** panel lists each collector with its schedule. Select **Collect now** on one to run it without waiting for its schedule.
+3. Open a component and select the **Scorecards** tab. Once the collectors have run, the component's checks appear with its tier.
+
+A check with no result for an entity is left off its tab. See [When a Check Shows No Result](../scorecards/writing-checks.mdx#when-a-check-shows-no-result).
 
 ---
 
 ## 9. Legacy frontend system (fallback) {#9-legacy-frontend-system-fallback}
 
-If your Backstage host is scaffolded with `--legacy` (or you have heavy `EntityPage.tsx` customization you want to keep), follow the legacy wiring below instead of Sections 4.3 through 7. Sections 1–3 and 4.1–4.2 (prereqs, resolutions, scope pre-approval, package install, backend wiring) are identical.
+If your Backstage host is scaffolded with `--legacy` (or you have heavy `EntityPage.tsx` customization you want to keep), follow the legacy wiring below instead of Sections 4.3 through 7. Scorecards (Section 8) has no legacy wiring. Sections 1–3 and 4.1–4.2 (prereqs, resolutions, scope pre-approval, package install, backend wiring) are identical.
 
 The legacy install registers each plugin's default export via `createApp({ apis, plugins, bindRoutes })` and manually mounts every entity tab into `components/catalog/EntityPage.tsx`.
 
@@ -814,3 +1002,18 @@ import {
 ```
 
 For the legacy opt-in tab packs (Observability / CI / Workflows), see [Entity views — Legacy wiring example](./entity-views.mdx#legacy-wiring). The wiring is the same as the 1.1.x install guide — `plugins: [..., openchoreoObservabilityPlugin]` plus the per-tab `<EntityLayout.Route>` blocks.
+
+---
+
+## 10. Troubleshooting
+
+If anything misbehaves at any step, see [Troubleshooting](./troubleshooting.mdx) for the full failure-mode index, indexed by exact error message.
+
+Common issues we've seen during external-app testing:
+
+- **`TS2742: The inferred type of 'SidebarContent' cannot be named…`** — resolution drift after `versions:bump --release 1.51.0`. Section 2's resolutions include the three `frontend-plugin-api`-related pins that fix this.
+- **`ESModulesLinkingWarning: export 'BreadcrumbEntry' … was not found` + red "Compiled with problems" overlay** — the `@backstage/plugin-scaffolder: 1.37.0` pin in Section 2's resolutions fixes this. Under the covers, `1.38.x` imports `BreadcrumbEntry` from `frontend-plugin-api ^0.18`, which we're pinned to 0.17 for the reason above.
+- **`No QueryClient set, use QueryClientProvider to set one`** when clicking into an entity — `openChoreoAppModule` isn't in `features:`. The app-root query provider ships from there.
+- **`API_FACTORY_CONFLICT: API 'core.fetch' is already provided by plugin 'app'`** at app startup — the fetch/permission overrides were previously copy-pasted into `customAppModule`. Delete those `ApiBlueprint` calls; they now live in `openChoreoAppModule`.
+- **`Backend request failed, 404 Not Found … Template template:openchoreo-cluster/template-* not found`** at scaffolder submit — `Template` is missing from `catalog.rules` in `app-config.yaml`. See Section 4.4's allow-list.
+- **`Failed to get authentication token. Ensure you are logged in.`** at scaffolder submit — `openchoreoPluginAlpha` isn't installed (it ships the `openchoreo:inject-user-token` form decorator), or the user isn't signed in via OpenChoreo auth.
