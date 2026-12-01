@@ -35,6 +35,8 @@ Two caveats:
 - **`openChoreoEntityGroupsModule` is deliberately not in the bundle.** It is recommended rather than required, and a host that pins its own entity tab groups should not have ours applied implicitly. If you want the canonical OpenChoreo tab order, keep listing it explicitly — see [Section 4.3 of the install guide](./installing-into-existing-backstage.mdx#43-wire-the-frontend).
 - **Listing features explicitly still works.** `openChoreoPlugin` and `openChoreoAppModule` remain named exports, and applying a module twice simply re-applies the same implementation.
 
+`@openchoreo/backstage-plugin-tech-insights-scorecards` is discovered too. Its `/alpha` default export carries only the Scorecards plugin, so also install `@backstage-community/plugin-tech-insights-maturity`, which discovery picks up separately. See [Section 8 of the install guide](./installing-into-existing-backstage.mdx#8-add-scorecards-optional).
+
 ## Backend
 
 Opting in takes **two** things — the loader in code, and `backend.packages` in config. The loader returns nothing at all when that config key is absent, so adding it alone is silently inert:

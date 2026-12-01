@@ -1,0 +1,206 @@
+---
+title: Writing Checks
+description: Write, test and publish Scorecards checks in the portal, with examples for plain facts, per-environment lists and gate facts, and the starter checks the portal ships.
+keywords:
+  - scorecards
+  - checks
+  - json-rules-engine
+  - starter checks
+---
+
+# Writing Checks
+
+Checks are written in the portal, on the **Scorecards** page, and take effect when you publish them. Creating or changing a check needs the `scorecards:manage` action, which the `platform-engineer` role grants. See [Access](./overview.mdx#access).
+
+## The Check Editor
+
+Select **New check** above the checks table, or edit an existing check from its row. The form has these fields:
+
+| Section          | Field               | What it does                                                                                                                                                |
+| ---------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| About            | Name, Description   | What the entity's scorecard shows for the check                                                                                                             |
+| Applies to       | Kinds               | The entity kinds the check runs against. Leave it empty to run against every entity the chosen collectors cover. Add ReleaseLine to judge release lines too |
+| Applies to       | Additional criteria | Optional catalog filter as JSON, such as `{"spec.lifecycle": "production"}`. Set kinds with **Kinds**, not here                                             |
+| Define the check | Fact retrievers     | The collectors whose facts the rule reads. Pick these first, since the rule editor suggests facts from them                                                 |
+| Define the check | Rule                | The json-rules-engine conditions, written as JSON. See the [check rules reference](../../reference/scorecards/check-rules.md)                               |
+| Test it          | Dry-run target      | An entity to evaluate the unsaved check against                                                                                                             |
+| Guidance         | How to pass         | Shown with the check on each entity's scorecard, such as the setting to change                                                                              |
+| Guidance         | Reference links     | Links shown with the check, each with a title and a URL                                                                                                     |
+| Classification   | Category            | Groups the check on the scorecard. Pick a suggested category or type a new one                                                                              |
+| Classification   | Maturity tier       | Bronze, Silver or Gold. Failing the check keeps the entity below this tier                                                                                  |
+
+In the rule editor, press Ctrl+Space (Cmd+I on macOS) to suggest facts, keys, operators and values from the selected collectors, including paths into list facts. Shift+Alt+F (Shift+Option+F) formats the JSON.
+
+A new check can be saved as a draft or published straight away. Drafts aren't evaluated and don't affect any score, so you can save a half-finished check and finish it later. **Publish** adds a check to every score at once. Saving changes to a published check applies them immediately too.
+
+### Dry Runs
+
+**Dry run** evaluates the check as it stands in the form against the dry-run target, without saving anything. It uses the same evaluator as published checks, so a dry run and the published result agree. The result is one of these:
+
+| Result                       | Meaning                                                                                                                                                            |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Passed                       | The rule passed on the entity                                                                                                                                      |
+| Failed                       | The rule failed. The table below the result shows each condition's fact, the value it read and whether it passed                                                   |
+| No result                    | The check doesn't apply or a fact is missing. The reasons say which: the kinds exclude the entity, a collector doesn't cover it, or a fact wasn't collected for it |
+| The check can't be evaluated | The check has a problem that would block publishing                                                                                                                |
+
+For a condition with a `path`, the dry run shows the value the path selected and the start of the underlying fact. A path that selects nothing is called out, since it decides an `everyFact` or `someFact` condition on its own.
+
+Use an entity you know should pass and one you know should fail. The collectors' latest facts are what the dry run reads, so a collector that hasn't run yet gives no result. Start a run with **Collect now** in the Data sources panel.
+
+### Problems That Block Publishing
+
+The editor checks a rule against the facts the installed collectors report. It refuses to publish a check with any of these problems:
+
+| Problem           | Cause                                                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Unknown retriever | A collector id in **Fact retrievers** has never registered with the portal                                          |
+| Unknown fact      | The rule reads a fact no selected collector reports. The message names the collector that does, if any              |
+| Invalid rule      | The rule isn't well formed, or uses an operator json-rules-engine doesn't know. The message points at the condition |
+
+A published check can develop a problem later, for example when a collector's newer version no longer reports a fact the rule reads. The checks table marks it, and it's left out of evaluation rather than breaking the other checks on the same entities.
+
+## Examples
+
+Each example shows the **Rule** field. The rule language is described in the [check rules reference](../../reference/scorecards/check-rules.md), and the facts in the [facts reference](../../reference/scorecards/facts.md).
+
+### A Plain Fact
+
+Require code owner review on each component's build branch. Set **Kinds** to Component and ReleaseLine, and **Fact retrievers** to `githubRepositoryFactRetriever`:
+
+```json
+{
+  "conditions": {
+    "all": [
+      {
+        "fact": "githubRequiresCodeOwnerReviews",
+        "operator": "equal",
+        "value": true
+      }
+    ]
+  }
+}
+```
+
+### A Per-Environment List
+
+`openchoreoEnvironmentDeployments` has one entry per environment where a component or release line is deployed. A condition picks entries with a JSONPath `path` and judges each with `everyFact:` or `someFact:`, so the check never names an environment. Every environment has its release synced to the data plane:
+
+```json
+{
+  "conditions": {
+    "all": [
+      {
+        "fact": "openchoreoEnvironmentDeployments",
+        "path": "$[*].isReleaseSynced",
+        "operator": "everyFact:equal",
+        "value": true
+      }
+    ]
+  }
+}
+```
+
+### A Check With a Gate Fact
+
+Some fields of a list entry are left out when their source can't be read. A path such as `$[*].imageRegistry` then selects only the environments that report the field, and the check would pass on those alone. A gate fact closes that gap. `openchoreoReleasesResolved` is present only when every environment's release was read, so requiring it turns partial data into no result instead of a pass. Every environment runs images from an approved registry:
+
+```json
+{
+  "conditions": {
+    "all": [
+      {
+        "fact": "openchoreoEnvironmentDeployments",
+        "path": "$[*].imageRegistry",
+        "operator": "everyFact:in",
+        "value": ["registry.example.com", "ghcr.io"]
+      },
+      {
+        "fact": "openchoreoReleasesResolved",
+        "operator": "equal",
+        "value": true
+      }
+    ]
+  }
+}
+```
+
+`imageRegistry` is also left out of an environment whose release names no image, and this check doesn't judge such an environment. `openchoreoAlertCountsResolved` plays the same part for the alert and incident counts in `openchoreoEnvironmentAlerts`.
+
+### Passing When No Environment Matches
+
+`everyFact` fails when the path selects nothing. "Every production environment is ready" would then fail every line deployed only to non-production environments. Wrap the condition in `any` with one that passes in that case:
+
+```json
+{
+  "conditions": {
+    "any": [
+      {
+        "fact": "openchoreoEnvironmentDeployments",
+        "path": "$[*].isProduction",
+        "operator": "everyFact:equal",
+        "value": false
+      },
+      {
+        "fact": "openchoreoEnvironmentDeployments",
+        "path": "$[?(@.isProduction)].isReady",
+        "operator": "everyFact:equal",
+        "value": true
+      }
+    ]
+  }
+}
+```
+
+This is the starter check "Production deployments are ready". A line with no active release binding has no `openchoreoEnvironmentDeployments` at all, so the check shows no result for it instead of passing, and no fallback in the `any` can change that. Keep a gate fact outside the `any`, in an enclosing `all`, so the fallback can't pass on partial data.
+
+## When a Check Shows No Result
+
+A check gives no result on an entity, and is left off its scorecard, when:
+
+- its kinds or additional criteria exclude the entity,
+- none of its collectors covers the entity's kind, for example the code scanning collector on a release line,
+- a collector hasn't run since the entity appeared, or skipped it, or
+- a fact the rule reads wasn't collected for the entity.
+
+The last case is deliberate. Collectors leave a fact out when they can't determine it, rather than guess, because a guessed value would pass or fail the check on data nobody has. A repository the portal can't read, a component OpenChoreo doesn't manage, or a missing grant for the portal's service credentials all leave facts out.
+
+When an entity should fail instead, write a separate check on the collector's `…Resolved` fact, for example `githubRepositoryResolved` equal `true`. A collector reports its resolved fact as `false` when it can't read the source, so that check fails. Putting the resolved fact in the same `all` as the counts doesn't work, since the whole rule is skipped when any fact it reads is missing.
+
+| Resolved fact                     | `false` when                                                         | Other facts then          |
+| --------------------------------- | -------------------------------------------------------------------- | ------------------------- |
+| `openchoreoComponentResolved`     | The component or release line isn't found in OpenChoreo              | Null, so most checks fail |
+| `openchoreoComponentTypeResolved` | The component type isn't found in OpenChoreo                         | Null, so most checks fail |
+| `openchoreoAlertingResolved`      | The component, or the release line, isn't found in OpenChoreo        | Left out                  |
+| `githubRepositoryResolved`        | The entity names no GitHub repository and branch the portal can read | Left out                  |
+| `githubCodeScanningResolved`      | The repository can't be read, or GitHub refuses code scanning for it | Left out                  |
+| `githubDependabotResolved`        | The repository's Dependabot alerts can't be read                     | Left out                  |
+| `githubSecretScanningResolved`    | The repository's secret scanning alerts can't be read                | Left out                  |
+
+A repository on a GitHub host with no token or GitHub App gets no code scanning, Dependabot or secret scanning facts at all, not even the resolved fact, so a check on the resolved fact shows no result there too.
+
+The dry run names the reason for a single entity. The [facts reference](../../reference/scorecards/facts.md) lists when each collector leaves facts out.
+
+## Starter Checks
+
+The OpenChoreo portal seeds these checks, published, the first time it starts against a database:
+
+| Check                                        | Tier   | Category      | Runs on                   | Reads                                                                                                |
+| -------------------------------------------- | ------ | ------------- | ------------------------- | ---------------------------------------------------------------------------------------------------- |
+| No plain-text secrets in env                 | Bronze | Security      | Components, release lines | `openchoreoEnvironmentDeployments` (`plainTextSecretEnvVarCount`), `openchoreoReleasesResolved`      |
+| Image is pinned to a version                 | Silver | Security      | Components, release lines | `openchoreoEnvironmentDeployments` (`isImagePinned`), `openchoreoReleasesResolved`                   |
+| Templates set resource limits                | Bronze | Reliability   | Component types with pods | `openchoreoTemplatesSetResourceLimits`                                                               |
+| Templates do not allow privileged containers | Bronze | Security      | Component types with pods | `openchoreoTemplatesAllowPrivileged`                                                                 |
+| Templates run containers as non-root         | Silver | Security      | Component types with pods | `openchoreoTemplatesRunAsNonRoot`                                                                    |
+| Build branch is protected                    | Silver | Security      | Components, release lines | `githubBranchProtected`, `githubAllowsForcePushes`                                                   |
+| Requires an approving review                 | Gold   | Security      | Components, release lines | `githubRequiredApprovingReviewCount`                                                                 |
+| Latest build succeeded                       | Bronze | Reliability   | Components, release lines | `openchoreoBuildLastSucceeded`                                                                       |
+| Production deployments are ready             | Silver | Reliability   | Components, release lines | `openchoreoEnvironmentDeployments` (`isProduction`, `isReady`)                                       |
+| Alert rules are configured                   | Silver | Observability | Components, release lines | `openchoreoConfiguredAlertRuleCount`                                                                 |
+| No unacknowledged production incidents       | Gold   | Reliability   | Components, release lines | `openchoreoEnvironmentAlerts` (`unacknowledgedIncidentsLast30Days`), `openchoreoAlertCountsResolved` |
+
+"Component types with pods" means ClusterComponentTypes and ComponentTypes whose workload type is `deployment`, `statefulset`, `cronjob` or `job`. Proxy types render no pods, so their container facts are always false and say nothing about them.
+
+None of the starter checks reads code scanning, Dependabot or secret scanning facts. The two GitHub checks read repository facts, which the collector reads from public `github.com` repositories without a token. On a branch with classic protection, though, the approving review count and possibly the force-push setting need a token with the Administration read permission, and without one those checks show no result. See [GitHub Facts](./overview.mdx#github-facts).
+
+Each starter check is added once per database and never updated afterwards. A check you edit, unpublish or delete stays that way across restarts and upgrades, and a check already stored under a starter check's id is kept as it is. A later release that changes a starter check only changes it for databases that haven't been seeded yet. On the chart's default SQLite `emptyDir` database the starter checks come back as shipped whenever the portal pod is replaced, along with losing every other change. See [Keeping Checks When the Pod Is Replaced](./overview.mdx#keeping-checks-across-restarts).
