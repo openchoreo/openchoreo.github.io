@@ -101,6 +101,15 @@ yarn tsc
 
 1.4.x also adds features that need no action to keep working but that you may want to adopt: [feature discovery](./feature-discovery.mdx), the [published OpenChoreo themes](./theming.mdx), and `openChoreoAppModule` bundled into the `@openchoreo/backstage-plugin/alpha` default export (see [the install guide](./installing-into-existing-backstage.mdx)).
 
+### OpenChoreo no longer overrides your fetch API {#fetch-api}
+
+Up to 1.3.x, `openChoreoAppModule` replaced your app's fetch API (`fetchApiRef`) for every plugin, and added the user's OpenChoreo token to every request. From 1.4.0 it doesn't touch `fetchApiRef`. OpenChoreo requests use their own `openChoreoFetchApiRef`, which the bundled tabs and cards already use. Check your app for two cases:
+
+- **Your own code calls an OpenChoreo backend** (`/api/openchoreo/*`, `/api/openchoreo-observability-backend/*`, …) with `fetchApiRef`. These calls now reach the backend without the user token, so the OpenChoreo API answers `401` and the Backstage route returns `500`. Switch them to `openChoreoFetchApiRef` from `@openchoreo/backstage-plugin-react`. See "Writing your own OpenChoreo API calls" (section 4.3.4) in [the install guide](./installing-into-existing-backstage.mdx).
+- **Your `customAppModule` still has a `fetchApiRef` override** copied from an earlier guide. Delete it. Depending on the module's `pluginId`, it either replaces the fetch API for every plugin in your app, or is rejected at startup with `API_FACTORY_CONFLICT`.
+
+Apps on the legacy frontend system keep `OpenChoreoFetchApi` in `apis.ts` as before. It is deprecated from 1.4.0.
+
 ## Step 5 — Check your configuration
 
 Backstage 1.52 to 1.57 changed some configuration your `app-config.yaml` may set:
