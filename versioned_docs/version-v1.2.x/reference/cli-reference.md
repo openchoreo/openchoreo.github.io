@@ -423,7 +423,7 @@ occ apply -f <file|dir>
 
 **Flags:**
 
-- `-f, --file` - Path to a YAML file or directory containing resource definitions
+- `-f, --file` - Path to a YAML file or a directory containing resource definitions
 
 **Examples:**
 
