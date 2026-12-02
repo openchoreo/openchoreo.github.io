@@ -103,26 +103,26 @@ const sidebars: SidebarsConfig = {
             "platform-engineer-guide/namespace-management",
             "platform-engineer-guide/container-registry-configuration",
             "platform-engineer-guide/identity-configuration",
-            "platform-engineer-guide/backstage-configuration",
-            "platform-engineer-guide/backstage-ownership",
-            "platform-engineer-guide/backstage-scaffolder-templates",
             "platform-engineer-guide/secret-management",
-            "platform-engineer-guide/audit-logging",
             "platform-engineer-guide/local-development-setup",
           ],
         },
         {
           type: "category",
-          label: "Backstage Plugins",
+          label: "Developer Portal",
           description:
-            "Install OpenChoreo plugins into your existing Backstage app",
+            "Configure the bundled Backstage portal, or install the OpenChoreo plugins into your own Backstage app",
           link: {
             type: "doc",
             id: "platform-engineer-guide/backstage-plugins/overview",
           },
           items: [
+            "platform-engineer-guide/backstage-configuration",
+            "platform-engineer-guide/backstage-ownership",
+            "platform-engineer-guide/backstage-scaffolder-templates",
             "platform-engineer-guide/backstage-plugins/migration-1.1-to-1.2",
             "platform-engineer-guide/backstage-plugins/installing-into-existing-backstage",
+            "platform-engineer-guide/backstage-plugins/custom-portal",
             "platform-engineer-guide/backstage-plugins/feature-discovery",
             "platform-engineer-guide/backstage-plugins/catalog-sync",
             "platform-engineer-guide/backstage-plugins/entity-views",
@@ -143,6 +143,8 @@ const sidebars: SidebarsConfig = {
             "platform-engineer-guide/component-types/schema-syntax",
             "platform-engineer-guide/component-types/patching-syntax",
             "platform-engineer-guide/component-types/validation-rules",
+            "platform-engineer-guide/component-types/release-lines",
+            "platform-engineer-guide/component-types/pod-rollouts",
           ],
         },
         {
@@ -192,12 +194,49 @@ const sidebars: SidebarsConfig = {
         {
           type: "category",
           label: "Observability",
-          description: "Configure monitoring alerts and notification channels",
+          description:
+            "Logs, metrics, traces, alerting and insights from the observability plane",
+          link: {
+            type: "doc",
+            id: "platform-engineer-guide/observability/overview",
+          },
           items: [
-            "platform-engineer-guide/observability-alerting",
-            "platform-engineer-guide/platform-logs",
-            "platform-engineer-guide/cost-insights",
-            "platform-engineer-guide/delivery-insights",
+            {
+              type: "category",
+              label: "Logs",
+              link: {
+                type: "doc",
+                id: "platform-engineer-guide/observability/logs",
+              },
+              items: ["platform-engineer-guide/observability/platform-logs"],
+            },
+            "platform-engineer-guide/observability/metrics",
+            {
+              type: "category",
+              label: "Traces",
+              link: {
+                type: "doc",
+                id: "platform-engineer-guide/observability/traces",
+              },
+              items: [
+                "platform-engineer-guide/observability/raw-trace-queries",
+              ],
+            },
+            {
+              type: "category",
+              label: "Alerting",
+              link: {
+                type: "doc",
+                id: "platform-engineer-guide/observability/alerting",
+              },
+              items: [
+                "platform-engineer-guide/observability/notification-channels",
+              ],
+            },
+            "platform-engineer-guide/observability/audit-logging",
+            "platform-engineer-guide/observability/observer-external-idp",
+            "platform-engineer-guide/observability/cost-insights",
+            "platform-engineer-guide/observability/delivery-insights",
           ],
         },
         {
@@ -289,12 +328,14 @@ const sidebars: SidebarsConfig = {
               },
               items: [
                 "platform-engineer-guide/upgrades/overview",
+                "platform-engineer-guide/upgrades/v1.3-to-v1.4",
                 "platform-engineer-guide/upgrades/v1.2-to-v1.3",
                 "platform-engineer-guide/upgrades/v1.1-to-v1.2",
                 "platform-engineer-guide/upgrades/v1.0-to-v1.1",
               ],
             },
             "platform-engineer-guide/cluster-agent-rbac",
+            "platform-engineer-guide/post-quantum-cryptography",
             {
               type: "doc",
               id: "platform-engineer-guide/resource-tree-rules",
@@ -340,6 +381,11 @@ const sidebars: SidebarsConfig = {
             "developer-guide/workload/overview",
             {
               type: "doc",
+              id: "developer-guide/workload/descriptor",
+              label: "Workload Descriptor",
+            },
+            {
+              type: "doc",
               id: "developer-guide/dependencies/endpoints",
               label: "Endpoint Dependencies",
             },
@@ -366,7 +412,6 @@ const sidebars: SidebarsConfig = {
           },
           items: [
             "developer-guide/workflows/ci/overview",
-            "developer-guide/workflows/ci/workload-descriptor",
             "developer-guide/workflows/ci/auto-build",
             "developer-guide/workflows/ci/private-repository",
           ],
@@ -385,7 +430,24 @@ const sidebars: SidebarsConfig = {
             "developer-guide/deploying-applications/deploy-and-promote",
             "developer-guide/deploying-applications/project-releases",
             "developer-guide/deploying-applications/environment-overrides",
-            "developer-guide/deploying-applications/logs-and-troubleshooting",
+            "developer-guide/deploying-applications/release-lines",
+          ],
+        },
+        {
+          type: "category",
+          label: "Monitor and Troubleshoot",
+          description:
+            "Logs, events, metrics, traces, alerts and incidents of your components",
+          link: {
+            type: "doc",
+            id: "developer-guide/monitor-and-troubleshoot/overview",
+          },
+          items: [
+            "developer-guide/monitor-and-troubleshoot/logs-and-events",
+            "developer-guide/monitor-and-troubleshoot/metrics",
+            "developer-guide/monitor-and-troubleshoot/traces",
+            "developer-guide/monitor-and-troubleshoot/alerts-and-incidents",
+            "developer-guide/monitor-and-troubleshoot/troubleshooting",
           ],
         },
       ],
@@ -404,6 +466,8 @@ const sidebars: SidebarsConfig = {
         "tutorials/deploy-with-configurations",
         "tutorials/component-alerts-and-incidents",
         "tutorials/configure-budget-alert-and-cost-analysis",
+        "tutorials/identify-and-fix-root-cause-with-sre-agent",
+        "tutorials/maintain-provisioned-resources",
       ],
     },
     {
@@ -491,6 +555,11 @@ const sidebars: SidebarsConfig = {
                   type: "doc",
                   id: "reference/api/application/component",
                   label: "Component",
+                },
+                {
+                  type: "doc",
+                  id: "reference/api/application/releaseline",
+                  label: "ReleaseLine",
                 },
                 {
                   type: "doc",

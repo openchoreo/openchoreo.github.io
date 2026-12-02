@@ -119,7 +119,7 @@ helm template openchoreo-control-plane ${versions.helmSource}/openchoreo-control
 helm template openchoreo-data-plane ${versions.helmSource}/openchoreo-data-plane \\
 --version ${versions.helmChart} -f your-dp-values.yaml
 helm template openchoreo-workflow-plane ${versions.helmSource}/openchoreo-workflow-plane \\
---version ${versions.helmChart} -f your-wp-values.yaml
+--version ${versions.helmChart} -f your-wp-values.yaml --set argo-workflows.images.tag=v4.0.15
 helm template openchoreo-observability-plane ${versions.helmSource}/openchoreo-observability-plane \\
 --version ${versions.helmChart} -f your-op-values.yaml
 helm template cert-manager oci://quay.io/jetstack/charts/cert-manager \\
@@ -127,7 +127,7 @@ helm template cert-manager oci://quay.io/jetstack/charts/cert-manager \\
 helm template external-secrets oci://ghcr.io/external-secrets/charts/external-secrets \\
 --version 2.0.1 --set installCRDs=true
 helm template kgateway oci://cr.kgateway.dev/kgateway-dev/charts/kgateway \\
---version v2.3.1
+--version v2.3.11
 helm template openbao oci://ghcr.io/openbao/charts/openbao \\
 --version 0.25.6 -f values-openbao.yaml
 helm template thunder oci://ghcr.io/asgardeo/helm-charts/thunder \\
@@ -136,7 +136,7 @@ helm template thunder oci://ghcr.io/asgardeo/helm-charts/thunder \\
 
 # Images spawned at RUNTIME never appear in helm template output. Add them:
 
-echo "cr.kgateway.dev/kgateway-dev/envoy-wrapper:v2.3.1" >> images.txt`}
+echo "cr.kgateway.dev/kgateway-dev/envoy-wrapper:v2.3.11" >> images.txt`}
 
 </CodeBlock>
 
@@ -221,8 +221,8 @@ helm pull ${versions.helmSource}/openchoreo-observability-plane --version ${vers
 
 helm pull oci://quay.io/jetstack/charts/cert-manager --version v1.19.4
 helm pull oci://ghcr.io/external-secrets/charts/external-secrets --version 2.0.1
-helm pull oci://cr.kgateway.dev/kgateway-dev/charts/kgateway-crds --version v2.3.1
-helm pull oci://cr.kgateway.dev/kgateway-dev/charts/kgateway --version v2.3.1
+helm pull oci://cr.kgateway.dev/kgateway-dev/charts/kgateway-crds --version v2.3.11
+helm pull oci://cr.kgateway.dev/kgateway-dev/charts/kgateway --version v2.3.11
 helm pull oci://ghcr.io/openbao/charts/openbao --version 0.25.6
 helm pull oci://ghcr.io/asgardeo/helm-charts/thunder --version 0.28.0
 
@@ -315,10 +315,10 @@ segment, because the chart's default registry value is
 `cr.kgateway.dev/kgateway-dev`:
 
 ```bash
-helm upgrade --install kgateway-crds ./kgateway-crds-v2.3.1.tgz \
+helm upgrade --install kgateway-crds ./kgateway-crds-v2.3.11.tgz \
   --namespace openchoreo-control-plane --create-namespace
 
-helm upgrade --install kgateway ./kgateway-v2.3.1.tgz \
+helm upgrade --install kgateway ./kgateway-v2.3.11.tgz \
   --namespace openchoreo-control-plane \
   --set image.registry=$REGISTRY/kgateway-dev
 ```
@@ -397,8 +397,13 @@ runtime, so the override covers those too:
   --set argo-workflows.controller.image.registry=\$REGISTRY \\
   --set argo-workflows.executor.image.registry=\$REGISTRY \\
   --set argo-workflows.server.image.registry=\$REGISTRY \\
-  --set argo-workflows.crds.full=false`}
+  --set argo-workflows.crds.full=false \\
+  --set argo-workflows.images.tag=v4.0.15`}
 </CodeBlock>
+
+:::note
+`argo-workflows.images.tag=v4.0.15` replaces the chart's default Argo Workflows v4.0.8, which still trusts the compromised eMudhra certificate authorities. Set it on the `helm template` command that builds the image list as well, so you mirror v4.0.15.
+:::
 
 :::warning `argo-workflows.crds.full=false` is required
 At its default (`true`), the subchart installs its CRDs with a pre-install

@@ -1,8 +1,6 @@
 import infoqPreview from '@site/blog/assets/previews/infoq-article-2026.png';
-import brightbasePreview from '@site/blog/assets/previews/brightbase-article-2026.png';
 import zerotrustPreview from '@site/blog/assets/previews/zero-trust-2026.png';
 import stackademicPreview from '@site/blog/assets/previews/stackademic-article.webp';
-import article163Preview from '@site/blog/assets/previews/163-article-2026.png';
 import condeintechnologyPreview from '@site/blog/assets/previews/codeintechnology-article-2026.jpg';
 import bestidpitnextPreview from '@site/blog/assets/previews/bestidp-itnext-article-2026.webp';
 import demistifyingAbdelPreview from '@site/blog/assets/previews/demystifying-abdel-article-2026.webp';
@@ -17,6 +15,10 @@ import agentReadyIdpWebinarPreview from '@site/blog/assets/previews/agent-ready-
 import agentSandboxVsSubstratePreview from '@site/blog/assets/previews/agent-sandbox-vs-substrate-sameera-2026.png';
 import platformForAgentsPreview from '@site/blog/assets/previews/platform-for-agents-sameera-2026.png';
 import sreAgentRashadPreview from '@site/blog/assets/previews/sre-agent-rashad-article-2026.png';
+import kgatewayGatewayLayerPreview from '@site/blog/assets/previews/kgateway-openchoreo-gateway-2026-logos.png';
+import suseK8sNotIdpPreview from '@site/blog/assets/previews/suse-k8s-not-idp-2026.png';
+import openobservePreview from '@site/blog/assets/previews/openobserve-openchoreo-2026.png';
+import cncfOpenTelemetryPreview from '@site/blog/assets/previews/cncf-opentelemetry-tracing-2026.png';
 
 export interface ExternalArticle {
   title: string;
@@ -31,24 +33,25 @@ export interface ExternalArticle {
 const externalArticles: ExternalArticle[] = [
   {
     title:
+      'OpenTelemetry-powered distributed tracing and Kubernetes events in OpenChoreo',
+    url: 'https://www.cncf.io/blog/2026/10/27/opentelemetry-powered-distributed-tracing-and-kubernetes-events-in-openchoreo/',
+    description:
+      'OpenChoreo uses the OpenTelemetry Collector to power distributed tracing and to persist Kubernetes events with added metadata, keeping them available after the API server discards them.',
+    date: '2026-10-27',
+    category: 'community',
+    source: 'CNCF',
+    image: cncfOpenTelemetryPreview,
+  },
+  {
+    title:
       'OpenChoreo 1.0 Brings AI Agents and GitOps to Kubernetes Developer Platforms',
     url: 'https://www.infoq.com/news/2026/04/openchoreo-10/',
     description:
-      "OpenChoreo, the open-source internal developer platform built on Kubernetes, has shipped its 1.0 release and been accepted into the CNCF Sandbox. The project originated as the open-source counterpart to WSO2's commercial Choreo SaaS platform.",
+      "OpenChoreo, the open-source internal developer platform built on Kubernetes, has shipped its 1.0 release and been accepted into the CNCF Sandbox. The project originated as the open-source counterpart to Choreo Labs' commercial SaaS Internal Developer platform.",
     date: '2026-04-10',
     category: 'community',
     source: 'InfoQ',
     image: infoqPreview,
-  },
-  {
-    title: 'OpenChoreo 1.0: A Game Changer for Kubernetes Platforms',
-    url: 'https://bright-base.com/openchoreo-1-0-kubernetes-game-changer-oiczs',
-    description:
-      'The launch of OpenChoreo 1.0 is not just another software update; it represents a significant milestone in the evolution of developer platforms built on Kubernetes. This open-source internal developer platform has been officially accepted into the CNCF.',
-    date: '2026-04-12',
-    category: 'community',
-    source: 'Bright Base',
-    image: brightbasePreview,
   },
   {
     title: 'Zero Trust Networking for OpenChoreo with Istio Ambient Mesh',
@@ -70,17 +73,6 @@ const externalArticles: ExternalArticle[] = [
     category: 'community',
     source: 'Stackademic',
     image: stackademicPreview,
-  },
-  {
-    title:
-      'OpenChoreo 1.0 Released: Integrating AI Agents into the Kubernetes Development Layer (Translated)',
-    url: 'https://www.163.com/dy/article/KRK6EB0T05561FZR.html',
-    description:
-      "A group of engineers spent three years breaking down the core capabilities of an enterprise-grade internal developer platform into open-source components. Now they've officially delivered.",
-    date: '2026-04-28',
-    category: 'community',
-    source: '163.com',
-    image: article163Preview,
   },
   {
     title:
@@ -177,6 +169,16 @@ const externalArticles: ExternalArticle[] = [
     image: jenkinsCiIdpPreview,
   },
   {
+    title: 'How OpenChoreo builds a modular gateway layer with kgateway',
+    url: 'https://kgateway.dev/blog/how-kgateway-powers-the-openchoreo-gateway-layer/',
+    description:
+      'OpenChoreo builds its gateway layer on the Kubernetes Gateway API, with kgateway as the default implementation handling traffic for system services, user applications, and the mTLS tunnels between planes — and its policies surfaced to developers through OpenChoreo Traits.',
+    date: '2026-09-12',
+    category: 'community',
+    source: 'kgateway',
+    image: kgatewayGatewayLayerPreview,
+  },
+  {
     title:
       "Why Raw Kubernetes Logs Aren't Enough for Internal Developer Platforms",
     url: 'https://fluentbit.io/blog/2026/09/24/why-raw-kubernetes-logs-arent-enough-for-internal-developer-platforms/',
@@ -226,6 +228,26 @@ const externalArticles: ExternalArticle[] = [
     category: 'community',
     source: 'Medium',
     image: sreAgentRashadPreview,
+  },
+  {
+    title: "Why Kubernetes Alone Isn't an Internal Developer Platform",
+    url: 'https://www.suse.com/blog/why-kubernetes-alone-isnt-an-internal-developer-platform/',
+    description:
+      'Kubernetes orchestrates infrastructure but stops short of the self-service experience developers need. A five-layer enterprise model pairs SUSE Rancher Prime for cluster and infrastructure management with OpenChoreo for the application-level abstractions, translating developer intent into Kubernetes resources across managed clusters.',
+    date: '2026-10-09',
+    category: 'community',
+    source: 'SUSE',
+    image: suseK8sNotIdpPreview,
+  },
+  {
+    title: 'OpenChoreo Chooses OpenObserve for Cloud-Native Logging and Tracing',
+    url: 'https://openobserve.ai/blog/openchoreo-and-openobserve/',
+    description:
+      'How OpenChoreo integrates with OpenObserve for logging and tracing, so platform teams can query application logs and distributed traces from Backstage, the CLI and MCP, without running a heavy commercial observability stack.',
+    date: '2026-04-01',
+    category: 'community',
+    source: 'OpenObserve',
+    image: openobservePreview,
   },
 ];
 

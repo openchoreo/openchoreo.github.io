@@ -1,6 +1,7 @@
 import { themes as prismThemes } from 'prism-react-renderer';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import fs from 'fs';
 import path from 'path';
 import versions from './versions.json';
 import ecosystemEntries from './src/data/marketplace-plugins.json';
@@ -14,7 +15,10 @@ import { itemSlug, itemPath } from './src/utils/ecosystemItems';
 const ecosystemLegacyPaths = new Map<string, string[]>(
   ecosystemEntries.map((entry) => [
     itemPath(entry),
-    [...new Set([entry.id, itemSlug(entry)])].map((s) => `/ecosystem/item/${s}`),
+    [
+      ...new Set([entry.id, itemSlug(entry)].map((s) => `/ecosystem/item/${s}`)),
+      ...(entry.id === itemSlug(entry) ? [] : [`/ecosystem/${entry.id}`]),
+    ],
   ]),
 );
 
@@ -23,6 +27,60 @@ const ecosystemLegacyPaths = new Map<string, string[]>(
 // prepended to versions.json while a stable release stays the default.
 const lastVersion = 'v1.3.x';
 const latestVersion = lastVersion;
+
+// Docs pages that moved: maps a page's current id to the ids it had before, so
+// links to the old URLs keep working. A docs version that still has the page at
+// its old path keeps serving it there; the redirect only applies to versions
+// where the old page is gone.
+const movedDocs = new Map<string, string[]>([
+  [
+    'platform-engineer-guide/observability/overview',
+    ['platform-engineer-guide/observability-alerting'],
+  ],
+  [
+    'platform-engineer-guide/observability/platform-logs',
+    ['platform-engineer-guide/platform-logs'],
+  ],
+  [
+    'platform-engineer-guide/observability/cost-insights',
+    ['platform-engineer-guide/cost-insights'],
+  ],
+  [
+    'platform-engineer-guide/observability/delivery-insights',
+    ['platform-engineer-guide/delivery-insights'],
+  ],
+  [
+    'platform-engineer-guide/observability/audit-logging',
+    ['platform-engineer-guide/audit-logging'],
+  ],
+  [
+    'developer-guide/monitor-and-troubleshoot/troubleshooting',
+    ['developer-guide/deploying-applications/logs-and-troubleshooting'],
+  ],
+]);
+
+// Old paths that should redirect to a moved docs page, in the same docs
+// version (/docs/next/, /docs/<version>/ or the unprefixed latest version).
+function movedDocRedirects(existingPath: string): string[] {
+  const match = existingPath.match(/^\/docs\/(.+?)\/?$/);
+  if (!match) return [];
+  const [first, ...rest] = match[1].split('/');
+  const prefixed = first === 'next' || versions.includes(first);
+  const oldIds = movedDocs.get(prefixed ? rest.join('/') : match[1]);
+  if (!oldIds) return [];
+
+  const version = prefixed ? first : lastVersion;
+  const contentDir =
+    version === 'next' ? 'docs' : `versioned_docs/version-${version}`;
+  const oldPageExists = (id: string) =>
+    ['.md', '.mdx'].some((ext) =>
+      fs.existsSync(path.join(__dirname, contentDir, id + ext)),
+    );
+  const trailingSlash = existingPath.endsWith('/') ? '/' : '';
+  return oldIds
+    .filter((id) => !oldPageExists(id))
+    .map((id) => `/docs/${prefixed ? `${first}/` : ''}${id}${trailingSlash}`);
+}
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -92,10 +150,18 @@ const config: Config = {
     [
       '@docusaurus/plugin-client-redirects',
       {
+        // Blog posts whose slug changed after publishing.
+        redirects: [
+          {
+            from: '/blog/building-an-internal-developer-platform-on-azure',
+            to: '/blog/how-to-build-an-internal-developer-platform-on-azure/',
+          },
+        ],
         // Docusaurus serves the latest docs version unprefixed (/docs/foo),
         // so /docs/<latestVersion>/foo 404s. For each real /docs/foo page,
         // register /docs/<latestVersion>/foo as an alias that redirects to it.
         // Reads latestVersion from versions.json, so no manual updates per release.
+        // Moved docs pages also get redirects from their old paths (movedDocs).
         createRedirects(existingPath: string) {
           // Routes reach this hook with a trailing slash (/ecosystem/foo/).
           const ecosystemLegacy = ecosystemLegacyPaths.get(
@@ -113,14 +179,15 @@ const config: Config = {
             );
           });
           const isLatestDocsPath = isDocsPath && !isVersionedDocsPath;
+          const moved = movedDocRedirects(existingPath);
 
-          if (!isLatestDocsPath) return undefined;
+          if (!isLatestDocsPath) return moved.length ? moved : undefined;
 
           const aliasWithLatestVersionPrefix = existingPath.replace(
             /^\/docs/,
             `/docs/${latestVersion}`,
           );
-          return [aliasWithLatestVersionPrefix];
+          return [aliasWithLatestVersionPrefix, ...moved];
         },
       },
     ],
@@ -162,6 +229,11 @@ const config: Config = {
             current: {
               noIndex: true,
             },
+            'v1.4.0-m.3': {
+              label: 'v1.4.0-m.3 (pre-release)',
+              banner: 'unreleased',
+              noIndex: true,
+            },
             'v1.3.x': {
               label: 'v1.3.x',
             },
@@ -176,8 +248,8 @@ const config: Config = {
               noIndex: true,
             },
             'v1.0.x': {
-              label: 'v1.0.x',
-              banner: 'none',
+              label: 'v1.0.x (EOL)',
+              banner: 'unmaintained',
               noIndex: true,
             },
           },
@@ -254,13 +326,16 @@ const config: Config = {
     },
   ],
 
-  clientModules: [path.join(__dirname, 'src/clientModules/gtagGuard.ts')],
+  clientModules: [
+    path.join(__dirname, 'src/clientModules/gtagGuard.ts'),
+    path.join(__dirname, 'src/clientModules/webVitals.ts'),
+  ],
 
   themeConfig: {
     announcementBar: {
-      id: 'release_v1_3_1',
+      id: 'release_v1_3_3',
       content:
-        '🎉️ OpenChoreo <a target="_blank" rel="noopener noreferrer" href="https://github.com/openchoreo/openchoreo/releases/tag/v1.3.1">v1.3.1</a> has been released! 🎉',
+        '🎉️ OpenChoreo <a target="_blank" rel="noopener noreferrer" href="https://github.com/openchoreo/openchoreo/releases/tag/v1.3.3">v1.3.3</a> has been released! 🎉',
       isCloseable: true,
     },
     docsearch: {
@@ -313,7 +388,21 @@ const config: Config = {
           type: 'docSidebar',
           sidebarId: 'docsSidebar',
           position: 'left',
-          label: 'Documentation',
+          label: 'Docs',
+        },
+        {
+          type: 'dropdown',
+          label: 'Learn',
+          position: 'left',
+          items: [
+            {
+              label: 'Self-paced courses',
+              href: 'https://training.linuxfoundation.org/?s=openchoreo&filter=resources',
+              className: 'navbar-no-external-icon',
+            },
+            { label: 'Enterprise training programs', to: '/enterprise/#training' },
+            { label: 'Community support', to: '/slack' },
+          ],
         },
         { to: '/ecosystem', label: 'Ecosystem', position: 'left' },
         { to: '/blog', label: 'Blog', position: 'left' },

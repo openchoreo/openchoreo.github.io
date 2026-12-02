@@ -107,11 +107,11 @@ const technologies: Technology[] = [
     className: styles.invertInDarkMode,
   },
   {
-    name: "WSO2",
+    name: "Choreo Labs",
     description:
-      "OpenChoreo's battle-tested architecture and concepts were donated to the community by WSO2. WSO2 also provides optional modules for identity and API management in OpenChoreo.",
+      "OpenChoreo's battle-tested architecture and concepts were donated to the community by Choreo Labs (formerly WSO2). Choreo Labs also provides optional modules for identity and API management in OpenChoreo.",
     logo: "/img/logos/tech-logo-wso2.webp",
-    link: "https://wso2.com/choreo/",
+    link: "https://choreolabs.com/engineering-platform/developer-platform/",
     className: styles.invertInDarkMode,
   },
   {
@@ -213,7 +213,7 @@ const stackLogos: StackLogo[] = [
   {
     name: "API gateways",
     logos: [
-      { src: "/img/logos/ecosystem-logo-wso2.webp", name: "WSO2" },
+      { src: "/img/logos/ecosystem-logo-choreo-labs.webp", name: "Choreo Labs" },
       { src: "/img/logos/tech-logo-kgateway.svg", name: "kgateway" },
       { src: "/img/logos/ecosystem-logo-apisix.webp", name: "Apache APISIX" },
     ],
@@ -224,7 +224,7 @@ const stackLogos: StackLogo[] = [
     name: "AI gateways",
     logos: [
       { src: "/img/logos/ecosystem-logo-agentgateway.webp", name: "agentgateway" },
-      { src: "/img/logos/ecosystem-logo-wso2.webp", name: "WSO2" },
+      { src: "/img/logos/ecosystem-logo-choreo-labs.webp", name: "Choreo Labs" },
       { src: "/img/logos/ecosystem-logo-envoy.webp", name: "Envoy" },
     ],
     x: 50,
