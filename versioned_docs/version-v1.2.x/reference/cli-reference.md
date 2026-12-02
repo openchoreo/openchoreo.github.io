@@ -418,12 +418,12 @@ Apply a configuration file to create or update OpenChoreo resources.
 **Usage:**
 
 ```bash
-occ apply -f <file>
+occ apply -f <file|dir>
 ```
 
 **Flags:**
 
-- `-f, --file` - Path to the YAML file containing resource definitions
+- `-f, --file` - Path to a YAML file or directory containing resource definitions
 
 **Examples:**
 
@@ -433,6 +433,9 @@ occ apply -f namespace.yaml
 
 # Apply a component configuration
 occ apply -f my-component.yaml
+
+# Apply resources from the current directory
+occ apply -f .
 ```
 
 ---
