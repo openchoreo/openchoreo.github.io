@@ -566,7 +566,7 @@ occ apply -f namespace.yaml
 # Apply a component configuration
 occ apply -f my-component.yaml
 
-# Apply resources from the current directory
+# Apply resources from the current directory and its subdirectories
 occ apply -f .
 ```
 
