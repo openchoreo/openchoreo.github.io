@@ -240,9 +240,10 @@ preRenderValidations:
   - rule: ${!has(parameters.containerName) || has(workload.container)}
     message: "Cannot mount volume: no container found in workload"
 
-  # Validate trait instance naming
-  - rule: ${trait.instanceName.matches("^[a-z]([a-z0-9-]*[a-z0-9])?$")}
-    message: "Trait instanceName must be lowercase DNS-compliant: start/end with alphanumeric, contain only lowercase letters, numbers, and hyphens"
+  # The schema already limits trait.instanceName to a DNS label of at most 63 characters.
+  # A Service named ${metadata.name}-${trait.instanceName} must fit in 63 characters as a whole.
+  - rule: ${size(metadata.name) + size(trait.instanceName) < 63}
+    message: "The trait instance name is too long for this component: the Service name built from it must be at most 63 characters"
 ```
 
 ### Common Patterns
