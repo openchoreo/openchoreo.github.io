@@ -598,6 +598,7 @@ Read-only access to core resources needed for the observability plane. Used by t
 - name: observer-resource-reader
   actions:
     - "component:view"
+    - "resource:view"
     - "releaseline:view"
     - "project:view"
     - "namespace:view"

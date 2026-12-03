@@ -5,22 +5,23 @@ description: See what OpenChoreo collects about your running components and wher
 
 # Monitor and Troubleshoot
 
-When your platform runs an observability plane, OpenChoreo collects the logs, Kubernetes events, metrics and traces of your components, raises the alerts you define, and can open incidents and AI root cause analysis reports for them. You read all of it by OpenChoreo concepts (project, component, environment and release line), without knowing where the data is stored.
+When your platform runs an observability plane, OpenChoreo collects the logs, Kubernetes events, metrics and traces of your components, raises the alerts you define, and can open incidents and AI root cause analysis reports for them. It also collects the logs, events and metrics of your [Resources](../dependencies/resources.md), such as databases and caches. You read all of it by OpenChoreo concepts (project, component, Resource, environment and release line), without knowing where the data is stored.
 
 ## What You Can Use
 
-| What                           | Backstage portal                                           | CLI                  | See                                                   |
-| ------------------------------ | ---------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
-| Logs                           | **Logs** tab on the component and the project              | `occ component logs` | [Logs and Events](./logs-and-events.md)               |
-| Kubernetes events              | **Events** tab on the component                            | -                    | [Logs and Events](./logs-and-events.md#events)        |
-| Resource and HTTP metrics      | **Metrics** tab on the component and the project           | -                    | [Metrics](./metrics.md)                               |
-| Traces                         | **Traces** tab on the project                              | -                    | [Traces](./traces.md)                                 |
-| Alerts                         | **Alerts** tab on the component                            | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |
-| Incidents and RCA reports      | **Incidents** and **RCA Reports** tabs on the project      | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |
-| Network flows (wirelogs)       | **Wirelogs** tab on the component                          | -                    | [Troubleshooting](./troubleshooting.md#network-flows) |
-| Deployment and resource status | **Deploy** tab and **View K8s Artifacts** on the component | `occ component get`  | [Troubleshooting](./troubleshooting.md)               |
+| What                           | Backstage portal                                               | CLI                  | See                                                   |
+| ------------------------------ | -------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
+| Logs                           | **Logs** tab on the component, the project and the Resource    | `occ component logs` | [Logs and Events](./logs-and-events.md)               |
+| Kubernetes events              | **Events** tab on the component and the Resource               | -                    | [Logs and Events](./logs-and-events.md#events)        |
+| CPU and memory metrics         | **Metrics** tab on the component, the project and the Resource | -                    | [Metrics](./metrics.md)                               |
+| HTTP metrics                   | **Metrics** tab on the component and the project               | -                    | [Metrics](./metrics.md#http-metrics)                  |
+| Traces                         | **Traces** tab on the project                                  | -                    | [Traces](./traces.md)                                 |
+| Alerts                         | **Alerts** tab on the component                                | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |
+| Incidents and RCA reports      | **Incidents** and **RCA Reports** tabs on the project          | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |
+| Network flows (wirelogs)       | **Wirelogs** tab on the component                              | -                    | [Troubleshooting](./troubleshooting.md#network-flows) |
+| Deployment and resource status | **Deploy** tab and **View K8s Artifacts** on the component     | `occ component get`  | [Troubleshooting](./troubleshooting.md)               |
 
-The [Observability Plane MCP server](../../reference/mcp-servers.mdx#observability-plane-mcp-server) gives AI assistants the same logs, events, metrics, traces, alerts and incidents.
+The [Observability Plane MCP server](../../reference/mcp-servers.mdx#observability-plane-mcp-server) gives AI assistants the same logs, events, metrics, traces, alerts and incidents of your components.
 
 ## Before You Start
 

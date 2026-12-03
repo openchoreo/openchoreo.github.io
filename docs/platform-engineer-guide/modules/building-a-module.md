@@ -161,6 +161,29 @@ Reference implementations: [observability-logs-opensearch](https://github.com/op
 
 When a module gains platform logs support, the pull request that adds it updates this table.
 
+##### Resource Logs and Events
+
+A logs module can also serve the logs and Kubernetes events of a [Resource](../resource-types.md#logs-events-and-metrics), such as a database or a cache, for the Resource's **Logs** and **Events** tabs in the Backstage portal. Resource support is optional, but a module that doesn't provide it must say so explicitly.
+
+The logging adapter:
+
+- Implements `POST /api/v1alpha1/resources/logs/query` and `POST /api/v1alpha1/resources/events/query` from the [Logging Adapter API](../observability-logging-adapter-api).
+- **Answers `501 Not Implemented` if it doesn't support Resources, never an empty `200`**, so clients can tell an unsupported module from a Resource with no data. The Observer treats a `404` or `405` from an adapter that predates these operations the same way, and answers `501` to its own clients.
+- Matches log records on the pod labels, and events on the labels of the event's object, using all three of `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid`. The search scope carries the three UIDs, and the adapter answers `400` for a scope that omits one rather than run a broader query.
+- Names the Resource of each record in `metadata.resourceName` and `metadata.resourceUid`.
+
+The module's collector:
+
+- Keeps the pod's labels on every log record, and the object's labels on every event, including `openchoreo.dev/resource` and `openchoreo.dev/resource-uid`. A store that maps label fields explicitly must map these two, and existing indices need them added on upgrade.
+
+Reference implementation: [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch).
+
+| Logs module                     | Resource logs and events             |
+| ------------------------------- | ------------------------------------ |
+| `observability-logs-opensearch` | Supported (0.9.0+, not released yet) |
+
+When a module gains Resource support, the pull request that adds it updates this table.
+
 ##### Observability Metrics Module
 
 Like the logs module, a metrics module follows the same adapter pattern. The module must provide two components:
@@ -176,6 +199,24 @@ The metrics adapter must:
 - Support alert rule management endpoints for creating, updating, and deleting alert rules in the metrics backend.
 
 The module's Helm chart should deploy both the backend and the adapter, and configure the adapter's service endpoint so the Observer can discover and communicate with it.
+
+##### Resource Metrics
+
+A metrics module can also serve the CPU and memory metrics of a [Resource](../resource-types.md#logs-events-and-metrics), for the Resource's **Metrics** tab in the Backstage portal. Resource support is optional, but a module that doesn't provide it must say so explicitly.
+
+The metrics adapter:
+
+- Implements `POST /api/v1alpha1/resources/metrics/query` from the [Metrics Adapter API](../observability-metrics-adapter-api). Only `metric: resource` applies to Resources, which have no HTTP metrics.
+- **Answers `501 Not Implemented` if it doesn't support Resources, never an empty `200`.** The Observer treats a `404` or `405` from an adapter that predates the operation the same way.
+- Selects the Resource's pods by all three of `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid`, answers `400` for a scope that omits one, and returns their CPU and memory usage, requests, and limits.
+
+The module's metrics pipeline exposes those pod labels to queries. With kube-state-metrics, that means listing `openchoreo.dev/resource-uid` in the pods entry of `metricLabelsAllowlist`, as the Prometheus module does.
+
+| Metrics module                     | Resource metrics             |
+| ---------------------------------- | ---------------------------- |
+| `observability-metrics-prometheus` | Supported (not released yet) |
+
+When a module gains Resource support, the pull request that adds it updates this table.
 
 ##### Observability Tracing Module
 
