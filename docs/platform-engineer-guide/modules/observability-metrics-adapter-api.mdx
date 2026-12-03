@@ -12,4 +12,6 @@ This is the OpenAPI specification that a metrics adapter must implement to integ
 
 For an overview of the adapter pattern and how it fits into the observability architecture, see [Building an Observability Module](../building-a-module#observability-modules).
 
+The Resource operation (`POST /api/v1alpha1/resources/metrics/query`) is optional. An adapter that doesn't serve the metrics of Resources answers it with `501`. See [Resource Metrics](../building-a-module#resource-metrics).
+
 <SwaggerUI specUrl="https://raw.githubusercontent.com/openchoreo/openchoreo/main/openapi/observability-metrics-adapter.yaml" />

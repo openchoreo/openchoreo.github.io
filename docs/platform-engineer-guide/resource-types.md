@@ -130,8 +130,8 @@ spec:
               app: ${metadata.name}
           template:
             metadata:
-              labels:
-                app: ${metadata.name}
+              # Platform labels on the pods let the Resource's portal tabs find their logs and metrics.
+              labels: '${oc_merge(metadata.labels, {"app": metadata.name})}'
             spec:
               containers:
                 - name: valkey
@@ -306,6 +306,30 @@ spec:
 ```
 
 The binding controller renders the ResourceType template with the combined Resource parameters and environment overrides, produces a `RenderedRelease` applied to the data plane, and resolves declared outputs into `status.outputs` so consuming workloads can read them.
+
+## Logs, Events, and Metrics
+
+When the platform runs an [observability plane](./observability/overview.mdx), the Backstage portal shows the logs, Kubernetes events, and CPU and memory metrics of a Resource on its **Logs**, **Events**, and **Metrics** tabs, one environment at a time. The observability modules find this data by label. `${metadata.labels}` carries the Resource's `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid` labels, and the modules match on those three.
+
+| Tab         | What it shows                                                     | Where the labels must be                               |
+| ----------- | ----------------------------------------------------------------- | ------------------------------------------------------ |
+| **Logs**    | The container logs of the Resource's pods                         | The pod template                                       |
+| **Events**  | The Kubernetes events whose object carries the labels             | Each object, and the pod template for the pods' events |
+| **Metrics** | CPU and memory usage, requests, and limits of the Resource's pods | The pod template                                       |
+
+A label on a Deployment or StatefulSet is not copied to its pods, so merge the platform labels into the pod template's own labels, as the [example](#resourcetype-example) does:
+
+```yaml
+template:
+  metadata:
+    labels: '${oc_merge(metadata.labels, {"app": metadata.name})}'
+```
+
+Leave the selector on the template's own labels. The selector of an existing Deployment or StatefulSet can't change, so adding the platform labels to it breaks the next update of Resources that are already deployed.
+
+Pods that a provisioner creates from the rendered objects, such as the pods of a database operator, carry the labels only if the provisioner copies them. A Resource whose infrastructure runs outside the cluster, such as a managed cloud database, has no pods, so its tabs show no logs or metrics. Resources have no HTTP metrics.
+
+Showing a Resource's signals also needs observability modules that support Resources. See [Building a Module](./modules/building-a-module.md#resource-logs-and-events).
 
 ## CEL Surface for Resource Templates
 

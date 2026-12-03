@@ -24,11 +24,11 @@ Each MCP server is independently accessible and requires separate configuration.
 ### Using Both MCP Servers Together
 
 :::tip Recommended Configuration
-For the best experience, configure **both** the Control Plane and Observability Plane MCP servers together. Observability tools accept resource names (namespace, project, component, environment) as parameters — use the Control Plane MCP server to list and discover these names, then pass them directly to Observability tools.
+For the best experience, configure **both** the Control Plane and Observability Plane MCP servers together. Observability tools accept names (namespace, project, component or Resource, environment) as parameters — use the Control Plane MCP server to list and discover these names, then pass them directly to Observability tools.
 
 **Example workflow:**
 
-1. Use Control Plane MCP (`list_namespaces`, `list_projects`, `list_components`, `list_environments`) to discover resource names
+1. Use Control Plane MCP (`list_namespaces`, `list_projects`, `list_components`, `list_resources`, `list_environments`) to discover these names
 2. Use those names with Observability Plane MCP tools (`query_component_logs`, `query_traces`, `query_http_metrics`, `query_alerts`) to fetch observability data
    :::
 
@@ -302,10 +302,12 @@ These tools are namespace-scoped by default; pass `scope: "cluster"` to operate 
 The Observability Plane MCP server provides tools covering logs, traces, metrics, alerts, incidents, audit logs, platform logs and FinOps cost insights:
 
 - `query_component_logs` — Query runtime application logs for components (services, APIs, workers, scheduled tasks); filter by project, component, environment, time range, log levels, and search phrases
+- `query_resource_logs` — Query the runtime logs of one [Resource](../developer-guide/dependencies/resources.md) in one environment; takes `project`, `resource` and `environment`, and filters by time range, log levels and search phrases
 - `query_component_events` — Query Kubernetes events of components, such as scheduling, scaling, image pulls and job completions. Filter by project, component, environment and time range
+- `query_resource_events` — Query the Kubernetes events of one Resource in one environment; takes `project`, `resource` and `environment`, and filters by time range
 - `query_workflow_logs` — Query CI/CD workflow run logs capturing build, test, and deployment pipeline execution details; filter by workflow run name and task name
 - `query_http_metrics` — Query HTTP request and latency metrics; returns time-series data for request counts (total, successful, unsuccessful) and latency percentiles (p50, p90, p99)
-- `query_resource_metrics` — Query CPU and memory resource usage metrics; returns time-series data for usage, requests, and limits — useful for capacity planning and detecting memory leaks
+- `query_resource_metrics` — Query CPU and memory usage metrics of components, or of one Resource with the `resource` argument; returns time-series data for usage, requests, and limits — useful for capacity planning and detecting memory leaks
 - `query_traces` — Query distributed traces; returns a list of traces with summary information including trace ID, span count, root span details, and duration
 - `query_trace_spans` — Query all spans within a specific distributed trace by trace ID; returns span details with timing, parent span, and service information
 - `get_span_details` — Get full details for a specific span including attributes, resource attributes, parent span ID, and timing details
@@ -319,6 +321,8 @@ The Observability Plane MCP server provides tools covering logs, traces, metrics
 - `query_platform_logs` — Query platform logs: everything one observability plane collects, addressed by raw Kubernetes coordinates, including OpenChoreo's own components, the third-party infrastructure deployed alongside them and user workloads; filter by cluster, Kubernetes namespace, pod, container, pod label selector (e.g. `openchoreo.dev/plane=controlplane`), log levels and a search phrase within a time range; optionally returns a breakdown of which clusters, namespaces, pods or containers produced the matches. Requires the cluster-scoped `platformlogs:view` permission. See [Platform Logs](../platform-engineer-guide/observability/platform-logs.mdx)
 
 For a component with [release lines](../developer-guide/deploying-applications/release-lines.md), the component-scoped tools take a `release_line` argument that restricts the result to one line. `query_component_logs`, `query_component_events`, `query_http_metrics`, `query_resource_metrics`, `query_traces`, `query_trace_spans`, `query_costs` and `query_recommendations` need `project`, `component` and `environment` with it. `query_alerts`, `query_incidents`, `query_dora_metrics` and `query_dora_deployments` need `project` and `component`. `main` selects the component's main line. Without `release_line`, a query covers the component's main line, and `all_release_lines` covers every line of the component. Each record from `query_component_logs` names its line in `metadata.releaseLineName` and `metadata.releaseLineUid`, which are left out for the main line. Logs, events, metrics, traces, costs, and recommendations of one line, or of every line, need observability modules that support release lines.
+
+For a [Resource](../developer-guide/dependencies/resources.md), `query_resource_logs` and `query_resource_events` require `project`, `resource` and `environment`. `query_resource_metrics` needs the same three when `resource` is set, and then can't take `component`, `release_line` or `all_release_lines`. In that tool's name, "resource" means CPU and memory; its `resource` argument names the Resource. Resources have no HTTP metrics, traces, alerts, incidents or costs. The logs, events and metrics of a Resource need observability modules that support Resources. With a module that doesn't, the tool reports that the adapter does not support resource scopes. See [Building a Module](../platform-engineer-guide/modules/building-a-module.md#resource-logs-and-events).
 
 ## Configuring MCP Toolsets
 

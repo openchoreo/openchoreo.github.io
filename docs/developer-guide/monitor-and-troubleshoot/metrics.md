@@ -1,6 +1,6 @@
 ---
 title: Metrics
-description: Follow the CPU and memory usage of your components, and their HTTP request rates and latency, in the Backstage portal.
+description: Follow the CPU and memory usage of your components and Resources, and the HTTP request rates and latency of your components, in the Backstage portal.
 ---
 
 # Metrics
@@ -29,9 +29,13 @@ HTTP metrics come from Cilium's network observability (Hubble). They appear only
 
 The **Metrics** tab on the project shows the same charts for the whole project, or for each component.
 
+## Metrics of a Resource
+
+The **Metrics** tab on a [Resource](../dependencies/resources.md), such as a database or a cache, shows the **CPU Usage** and **Memory Usage** charts of the pods the Resource runs in the selected environment. Filter by environment and time range. Resources have no HTTP metrics. If the charts stay empty, see [When a Resource Shows No Data](./logs-and-events.md#when-a-resource-shows-no-data).
+
 ## Other Ways to Read Metrics
 
-The Observability Plane MCP server's `query_resource_metrics` and `query_http_metrics` tools return the same metrics to AI assistants. See [MCP Servers](../../reference/mcp-servers.mdx#observability-plane-mcp-server).
+The Observability Plane MCP server's `query_resource_metrics` and `query_http_metrics` tools return the same metrics of a component or project to AI assistants. `query_resource_metrics` also returns the metrics of a Resource when you pass its `resource` argument. See [MCP Servers](../../reference/mcp-servers.mdx#observability-plane-mcp-server).
 
 ## What's Next
 

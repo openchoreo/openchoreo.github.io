@@ -16,4 +16,6 @@ The audit logs operation (`POST /api/v1alpha1/audit-logs/query`) is optional. An
 
 The platform logs operations (`POST /api/v1alpha1/platform-logs/query` and `POST /api/v1alpha1/platform-logs/filter-values`) are optional too. An adapter that doesn't serve platform logs answers them with `501`. See [Platform Logs](../building-a-module#platform-logs).
 
+The Resource operations (`POST /api/v1alpha1/resources/logs/query` and `POST /api/v1alpha1/resources/events/query`) are optional as well. An adapter that doesn't serve the logs and events of Resources answers them with `501`. See [Resource Logs and Events](../building-a-module#resource-logs-and-events).
+
 <SwaggerUI specUrl="https://raw.githubusercontent.com/openchoreo/openchoreo/main/openapi/observability-logs-adapter-api.yaml" />

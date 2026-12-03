@@ -10,8 +10,8 @@ Collected logs are enriched with Kubernetes metadata to support querying by Open
 
 ## Querying Logs
 
-The Observer API provides a REST API for querying logs of a specific OpenChoreo component or a workflow run using OpenChoreo concepts as filters.
-This can be accessed via the Backstage portal, OpenChoreo CLI or OpenChoreo MCP server.
+The Observer API provides a REST API for querying logs of a specific OpenChoreo component, Resource or workflow run using OpenChoreo concepts as filters.
+This can be accessed via the Backstage portal, OpenChoreo CLI or OpenChoreo MCP server. The logs and Kubernetes events of a Resource are available in the Backstage portal, and need a logs module that supports Resources. See [Logs, Events, and Metrics](../resource-types.md#logs-events-and-metrics) for how a ResourceType makes them findable.
 Observer handles the authentication and authorization based on OpenChoreo user identity.
 
 ## Platform Logs
