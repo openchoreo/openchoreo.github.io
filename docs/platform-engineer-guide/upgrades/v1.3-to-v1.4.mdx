@@ -31,6 +31,26 @@ helm upgrade openchoreo-control-plane oci://cr.openchoreo.dev/openchoreo/helm-ch
   --set global.imageRegistry=ghcr.io
 ```
 
+## Trait instance names must be DNS labels
+
+The v1.4 CRDs only accept a trait `instanceName` that is a DNS-1123 label of at most 63 characters: lowercase letters, digits and hyphens, starting and ending with a letter or digit. v1.3 accepted any non-empty name, such as `My Trait` or `my_trait`.
+
+The rule covers the trait instances of Components, ComponentTypes, and ClusterComponentTypes. Rename the invalid ones before you apply the v1.4 CRDs. After the upgrade:
+
+- A Component with an invalid name keeps running, but any change to its `spec.traits` is rejected until the name is fixed.
+- A ComponentType or ClusterComponentType with an invalid name keeps working until a Component that uses it gets a new release. Creating that ComponentRelease fails with the validation message. With `autoDeploy`, the Component reports `Ready=False` with reason `AutoDeployFailed`.
+
+To list the invalid names, with [jq](https://jqlang.org/) installed:
+
+```bash
+kubectl get components.openchoreo.dev,componenttypes.openchoreo.dev,clustercomponenttypes.openchoreo.dev -A -o json \
+  | jq -r '.items[] | . as $o | (.spec.traits // [])[]
+      | select((.instanceName | test("^[a-z0-9]([-a-z0-9]*[a-z0-9])?$") | not) or (.instanceName | length) > 63)
+      | "\($o.kind) \($o.metadata.namespace // "-")/\($o.metadata.name): \(.instanceName)"'
+```
+
+When you rename a Component's trait instance, also rename its key in `spec.traitEnvironmentConfigs` of the Component's ReleaseBindings. A key that matches no instance is ignored, so that environment's overrides would stop applying and the trait would use its defaults.
+
 ## Release lines
 
 v1.4 adds [release lines](../../developer-guide/deploying-applications/release-lines.md), which run several versions of a component side by side. The control plane CRDs add the ReleaseLine kind and the `releaseLine` owner fields. The v1.4 controller manager doesn't start without the ReleaseLine CRD, so apply the CRDs before you `helm upgrade` the control plane. Existing components keep their names, labels, and release hashes, so `helm upgrade` creates no new ComponentReleases for them.

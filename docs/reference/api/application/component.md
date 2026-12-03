@@ -69,12 +69,12 @@ Defines the workflow used to build the component. The referenced Workflow must b
 
 ### ComponentTrait
 
-| Field          | Type   | Required | Default | Description                                                                               |
-| -------------- | ------ | -------- | ------- | ----------------------------------------------------------------------------------------- |
-| `kind`         | string | No       | `Trait` | Kind of the trait resource: `Trait` (namespace-scoped) or `ClusterTrait` (cluster-scoped) |
-| `name`         | string | Yes      | -       | Name of the Trait resource to use (min: 1)                                                |
-| `instanceName` | string | Yes      | -       | Unique identifier for this trait instance within the component (min: 1)                   |
-| `parameters`   | object | No       | -       | Trait parameter values; schema is defined by the Trait resource                           |
+| Field          | Type   | Required | Default | Description                                                                                            |
+| -------------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------ |
+| `kind`         | string | No       | `Trait` | Kind of the trait resource: `Trait` (namespace-scoped) or `ClusterTrait` (cluster-scoped)              |
+| `name`         | string | Yes      | -       | Name of the Trait resource to use (min: 1)                                                             |
+| `instanceName` | string | Yes      | -       | Unique identifier for this trait instance within the component (DNS-1123 label, at most 63 characters) |
+| `parameters`   | object | No       | -       | Trait parameter values; schema is defined by the Trait resource                                        |
 
 ### Status Fields
 

@@ -80,7 +80,7 @@ Components of this type.
 | -------------------- | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `kind`               | string | No       | `Trait` | Kind of the referenced resource: `Trait` (namespace-scoped) or `ClusterTrait` (cluster-scoped)                                 |
 | `name`               | string | Yes      | -       | Name of the Trait or ClusterTrait                                                                                              |
-| `instanceName`       | string | Yes      | -       | Unique instance name within the component type                                                                                 |
+| `instanceName`       | string | Yes      | -       | Unique instance name within the component type (DNS-1123 label, at most 63 characters)                                         |
 | `parameters`         | object | No       | -       | Trait parameter values (can use CEL expressions referencing the ComponentType schema, e.g., `${parameters.storage.mountPath}`) |
 | `environmentConfigs` | object | No       | -       | Environment-specific override values for the trait                                                                             |
 
