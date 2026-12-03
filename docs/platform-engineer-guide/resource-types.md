@@ -327,6 +327,8 @@ template:
 
 Leave the selector on the template's own labels. The selector of an existing Deployment or StatefulSet can't change, so adding the platform labels to it breaks the next update of Resources that are already deployed.
 
+Changing the pod template of a ResourceType cuts a new ResourceRelease for each Resource of that type. When an environment's binding moves to that release, the pods of the Resource are replaced. A StatefulSet replaces them one at a time, so a Resource with one replica, like the example, is unavailable while its pod restarts. Promote it at a quiet time. A StatefulSet with the `OnDelete` update strategy doesn't replace its pods, so they get the labels only when you delete them.
+
 Pods that a provisioner creates from the rendered objects, such as the pods of a database operator, carry the labels only if the provisioner copies them. A Resource whose infrastructure runs outside the cluster, such as a managed cloud database, has no pods, so its tabs show no logs or metrics. Resources have no HTTP metrics.
 
 Showing a Resource's signals also needs observability modules that support Resources. See [Building a Module](./modules/building-a-module.md#resource-logs-and-events).

@@ -13,7 +13,8 @@ When your platform runs an observability plane, OpenChoreo collects the logs, Ku
 | ------------------------------ | -------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
 | Logs                           | **Logs** tab on the component, the project and the Resource    | `occ component logs` | [Logs and Events](./logs-and-events.md)               |
 | Kubernetes events              | **Events** tab on the component and the Resource               | -                    | [Logs and Events](./logs-and-events.md#events)        |
-| CPU, memory and HTTP metrics   | **Metrics** tab on the component, the project and the Resource | -                    | [Metrics](./metrics.md)                               |
+| CPU and memory metrics         | **Metrics** tab on the component, the project and the Resource | -                    | [Metrics](./metrics.md)                               |
+| HTTP metrics                   | **Metrics** tab on the component and the project               | -                    | [Metrics](./metrics.md#http-metrics)                  |
 | Traces                         | **Traces** tab on the project                                  | -                    | [Traces](./traces.md)                                 |
 | Alerts                         | **Alerts** tab on the component                                | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |
 | Incidents and RCA reports      | **Incidents** and **RCA Reports** tabs on the project          | -                    | [Alerts and Incidents](./alerts-and-incidents.md)     |

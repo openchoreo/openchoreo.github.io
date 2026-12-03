@@ -178,9 +178,9 @@ The module's collector:
 
 Reference implementation: [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch).
 
-| Logs module                     | Resource logs and events |
-| ------------------------------- | ------------------------ |
-| `observability-logs-opensearch` | Supported (0.9.0+)       |
+| Logs module                     | Resource logs and events             |
+| ------------------------------- | ------------------------------------ |
+| `observability-logs-opensearch` | Supported (0.9.0+, not released yet) |
 
 When a module gains Resource support, the pull request that adds it updates this table.
 
@@ -212,9 +212,9 @@ The metrics adapter:
 
 The module's metrics pipeline exposes those pod labels to queries. With kube-state-metrics, that means listing `openchoreo.dev/resource-uid` in the pods entry of `metricLabelsAllowlist`, as the Prometheus module does.
 
-| Metrics module                     | Resource metrics |
-| ---------------------------------- | ---------------- |
-| `observability-metrics-prometheus` | Supported        |
+| Metrics module                     | Resource metrics             |
+| ---------------------------------- | ---------------------------- |
+| `observability-metrics-prometheus` | Supported (not released yet) |
 
 When a module gains Resource support, the pull request that adds it updates this table.
 
