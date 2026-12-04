@@ -159,6 +159,15 @@ Examples demonstrating how to deploy components using the default ComponentTypes
   - Email and webhook notification channels
   - Incident creation and AI root cause analysis
 
+### Resources
+
+Samples that provision infrastructure from ResourceTypes and bind its outputs into workloads. [Resource Provisioning Capabilities](../platform-engineer-guide/resource-capabilities.mdx) lists which capability each one shows.
+
+- **<GitHubSampleLink path="getting-started/cluster-resource-types">Getting-Started ClusterResourceTypes</GitHubSampleLink>** – In-cluster `postgres`, `valkey`, and `nats` types with generated credentials and an optional admin UI
+- **<GitHubSampleLink path="from-image/doclet">Doclet</GitHubSampleLink>** – Services that consume a postgres and a nats Resource through environment variables
+- **<GitHubSampleLink path="local-development">Local Development with `occ remote`</GitHubSampleLink>** – Resource dependencies tunnelled to localhost, including a ConfigMap output mounted as a file
+- **<GitHubSampleLink path="llm/ollama-cpu">Self-Hosted Language Model on CPU</GitHubSampleLink>** – An Ollama type that serves a model through an OpenAI-compatible API
+
 ### Release Lines
 
 - **<GitHubSampleLink path="release-lines">Release Lines</GitHubSampleLink>** – A component's main line and a `next` line, built from two branches and running side by side
