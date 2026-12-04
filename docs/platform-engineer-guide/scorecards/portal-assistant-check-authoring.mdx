@@ -17,7 +17,9 @@ import PortalRequired from "../../_partials/_portal-required.mdx";
 
 <PortalRequired />
 
-The Portal Assistant can write a check for you from plain words, or change an existing one. It drafts the rule from the facts your collectors report, validates it and tests it on an entity you pick. Nothing is saved until you choose a save option on its card, and the save runs as you.
+The Portal Assistant can write a check for you from plain words, or change an existing one. It drafts the rule from the facts your collectors report, validates it and tests it on an entity you pick. Nothing is saved until you choose a save option on its card.
+
+On the **Scorecards** page it appears in two places: **Generate with AI** in the **Create check** menu, and **Edit with AI** when you edit a check. Both follow `backstage.features.assistant.enabled`. With it off, **Create check** opens the form directly and **Edit with AI** isn't shown.
 
 A check the assistant saves is an ordinary check. You can open it in the check editor, change it and publish it as described in [Writing Checks](./writing-checks.mdx).
 
@@ -27,11 +29,9 @@ A check the assistant saves is an ordinary check. You can open it in the check e
 - The [Portal Assistant](../../ai/portal-assistant.mdx) is installed, with `backstage.features.assistant.enabled` set to `true`.
 - You have the actions listed under [Access](#access).
 
-## Turning It On
+## Connecting to the Check Tools
 
-With the Portal Assistant enabled, the Scorecards page offers it in two places: **Generate with AI** in the **Create check** menu, and **Edit with AI** when you edit a check. Both follow `backstage.features.assistant.enabled`. With it off, **Create check** opens the form directly and **Edit with AI** isn't shown.
-
-The assistant reaches checks through tools the portal serves over MCP, and the chart connects the two. When `portalAssistant.config.backstageMcpUrl` is empty, which is the default, and `backstage.enabled` and `backstage.features.scorecards.enabled` are both `true`, the chart points the Portal Assistant at the portal's in-cluster Service:
+The assistant reaches checks through tools the portal serves over MCP, and the chart connects the two. When `portalAssistant.config.backstageMcpUrl` is empty, which is the default, and `backstage.enabled` and `backstage.features.scorecards.enabled` are both `true`, the chart points the Portal Assistant at the portal's Service in the release namespace. With the default release name, namespace and port, that's:
 
 ```text
 http://backstage.openchoreo-control-plane.svc.cluster.local:7007/api/mcp-actions/v1/check-authoring
@@ -58,17 +58,21 @@ kubectl -n openchoreo-control-plane get configmap portal-assistant-config \
   -o jsonpath='{.data.BACKSTAGE_MCP_URL}'
 ```
 
-Then open the **Scorecards** page, choose **Create check** and **Generate with AI**, and ask for a check. The Portal Assistant logs whether it reached the check tools:
+Then open the **Scorecards** page, choose **Create check** and **Generate with AI**, and ask for a check. The Portal Assistant logs whether it reached the check tools. This reads every replica:
 
 ```bash
-kubectl -n openchoreo-control-plane logs deployment/portal-assistant | grep "Backstage MCP tools"
+kubectl -n openchoreo-control-plane logs -l app.kubernetes.io/component=portal-assistant \
+  --prefix --tail=-1 | grep "Backstage MCP tools"
 ```
 
-`Backstage MCP tools bound to the user's token` means it reached them. `Backstage MCP tools with the user's token failed` means it couldn't, and the chat has no check tools.
+`Backstage MCP tools bound to the user's token` means it reached them. `Backstage MCP tools with the user's token failed` means it couldn't, and the chat has no check tools. Both lines are logged only for a check-authoring chat that arrived with your token, so no line at all means your token didn't reach the assistant.
 
 ## The Check Tools
 
-The portal serves the check tools through the Backstage MCP Actions backend, which loads with Scorecards. Its configuration ships in the portal's own config and needs no change:
+The portal serves the check tools through the Backstage MCP Actions backend, which loads with Scorecards. Its configuration ships in the portal's own config, so chart users need no change.
+
+<details>
+<summary>The shipped MCP Actions configuration</summary>
 
 ```yaml
 backend:
@@ -85,48 +89,45 @@ mcpActions:
           - id: "tech-insights:*"
 ```
 
-If you add to the portal's config, don't set `backend.actions.filter`. The MCP server and the scaffolder read the same list of actions, so a global filter hides actions from both.
+</details>
 
-| Tool                                                                | What it does                                        | Run by                   |
-| ------------------------------------------------------------------- | --------------------------------------------------- | ------------------------ |
-| `tech-insights.list-checks`, `tech-insights.get-check`              | Read checks                                         | The assistant            |
-| `tech-insights.list-fact-schemas`, `tech-insights.get-entity-facts` | Read the facts the collectors report                | The assistant            |
-| `tech-insights.validate-check`                                      | Check an unsaved rule with the editor's validator   | The assistant            |
-| `tech-insights.dry-run-check`                                       | Evaluate an unsaved rule on one entity              | The assistant            |
-| `tech-insights.create-check`, `tech-insights.update-check`          | Save a new check as a draft, or save changes to one | The confirm step, as you |
-| `tech-insights.publish-check`, `tech-insights.unpublish-check`      | Put a check in or out of scoring                    | The confirm step, as you |
+`backend.actions.filter` applies to every consumer of the actions service, the scaffolder and the MCP server alike, so a filter that leaves out `tech-insights:*` removes the check tools.
+
+| Tool                                                                | What it does                                        | Called by             |
+| ------------------------------------------------------------------- | --------------------------------------------------- | --------------------- |
+| `tech-insights.list-checks`, `tech-insights.get-check`              | Read checks                                         | The model             |
+| `tech-insights.list-fact-schemas`, `tech-insights.get-entity-facts` | Read the facts the collectors report                | The model             |
+| `tech-insights.validate-check`                                      | Check an unsaved rule with the editor's validator   | The model             |
+| `tech-insights.dry-run-check`                                       | Evaluate an unsaved rule on one entity              | The model             |
+| `tech-insights.create-check`, `tech-insights.update-check`          | Save a new check as a draft, or save changes to one | Only the confirm step |
+| `tech-insights.publish-check`, `tech-insights.unpublish-check`      | Put a check in or out of scoring                    | Only the confirm step |
 
 The model never gets the four save tools. Only the Portal Assistant's confirm step runs them, after you choose a save option on the card.
 
 ## How the Assistant Signs In
 
-There's no static token. When you chat about a check or choose a save option, the portal's Portal Assistant backend verifies your sign-in and issues a short-lived token on your behalf. Only the MCP Actions backend accepts it, and other chats don't get one. Every tool call runs as you, so the assistant can only read or change what your own permissions allow.
+There's no static token. When you chat about a check or choose a save option, the portal's Portal Assistant backend verifies your sign-in and issues a short-lived token on your behalf. Only the MCP Actions backend accepts it, and other chats don't get one. Every tool call, the model's and the confirm step's, runs as you, so the assistant can only read or change what your own permissions allow.
 
 The chat itself is authorized as described in [Authentication and Authorization](../../ai/portal-assistant.mdx#authentication-and-authorization).
 
 ## Running More Than One Replica
 
-The card the assistant shows is signed, so a save runs exactly the change you saw. The Portal Assistant signs it with `PORTAL_ASSISTANT_ACTION_SECRET`. When that's empty, which is the chart's default, each pod uses its own random secret. That's fine for one replica, the default for `portalAssistant.replicas`. With more, a card can only be saved on the pod that made it. After a restart, a card made before it can't be saved, so ask the assistant for a new one.
+The card the assistant shows is signed, so a save runs exactly the change you saw. The Portal Assistant signs it with the `PORTAL_ASSISTANT_ACTION_SECRET` environment variable, which the chart doesn't set. Without it, each pod uses its own random secret. That's fine for one replica, the default for `portalAssistant.replicas`, except that a restart invalidates cards made before it. With more replicas, a card can only be saved on the pod that made it.
 
-To run more than one replica, create a secret of at least 32 bytes:
+With the secret set, a card works on every replica and across restarts until it expires. The secret must be at least 32 bytes, or the Portal Assistant doesn't start.
+
+The chart loads every key of the `portalAssistant.llm.secretName` Secret as an environment variable, so the simplest way is to add the key to that Secret, `portal-assistant-secret` in [Enabling the Portal Assistant](../../ai/portal-assistant.mdx#enabling-the-portal-assistant):
 
 ```bash
-kubectl create secret generic portal-assistant-action-secret \
-  -n openchoreo-control-plane \
-  --from-literal=PORTAL_ASSISTANT_ACTION_SECRET="$(openssl rand -base64 48)"
+kubectl -n openchoreo-control-plane patch secret portal-assistant-secret \
+  --type merge \
+  -p "{\"stringData\":{\"PORTAL_ASSISTANT_ACTION_SECRET\":\"$(openssl rand -base64 48)\"}}"
 ```
 
-Then pass it to every replica through `portalAssistant.extraEnvs`:
+Then raise `portalAssistant.replicas` and restart the Portal Assistant so it reads the key:
 
-```yaml
-portalAssistant:
-  replicas: 2
-  extraEnvs:
-    - name: PORTAL_ASSISTANT_ACTION_SECRET
-      valueFrom:
-        secretKeyRef:
-          name: portal-assistant-action-secret
-          key: PORTAL_ASSISTANT_ACTION_SECRET
+```bash
+kubectl -n openchoreo-control-plane rollout restart deployment/portal-assistant
 ```
 
 ## Access
@@ -137,7 +138,9 @@ portalAssistant:
 | `scorecards:view`         | The Scorecards page, and the tools that read checks and facts |
 | `scorecards:manage`       | The tools that validate, test and save checks                 |
 
-By default only the [`platform-engineer`](../authorization.md#platform-engineer) role grants all three, along with `admin`. The `developer` and `sre` roles grant `portal-assistant:invoke` but no Scorecards action, so they can't write checks with the assistant. The save tools also need a signed-in user, so a service account can read and test checks through them but can't save one.
+By default only the [`platform-engineer`](../authorization.md#platform-engineer) role grants all three, along with `admin`. The `developer` and `sre` roles grant `portal-assistant:invoke` but no Scorecards action, so they can't write checks with the assistant.
+
+The portal issues the assistant's token only for a signed-in user, so a service account gets no check tools through the assistant. Called directly over MCP, the save tools also refuse anyone but a signed-in user.
 
 ## Writing a New Check
 
@@ -146,61 +149,58 @@ On the **Scorecards** page, open **Create check** and choose **Generate with AI*
 - **New to checks** walks you through an example, "Default branch must be protected", one step at a time. The example is for practice. After you test it, the card offers to show the areas you can write checks for, or to describe your own check, instead of saving it.
 - **Describe your own check** takes what you want to make sure of in plain words, such as "repos must be private".
 
-The assistant drafts the check's name, description, fact retriever, category, maturity tier and rule. It uses only facts from the collectors the portal has registered, and it validates the rule with the editor's validator before showing it. The assistant replies with a card that shows what the rule checks in plain words, and the rule as JSON with **Copy rule**.
+The assistant drafts the check's name, description, fact retriever, category, maturity tier and rule, and validates the rule with the editor's validator before showing it. A rule that names a fact no collector reports fails validation, so its card can't be tested or saved. The assistant replies with a card that shows what the rule checks in plain words, and the rule, with **Copy rule** to paste it into the editor.
 
 If a check with the same rule, the same name or the same facts already exists, the assistant shows that check instead and recommends changing it, so you don't end up with two checks that test the same thing. The card's first button moves the chat to that check. **Create a separate check** carries on with the new one.
 
 ## Editing a Check
 
-Open a check for editing from the checks table and choose **Edit with AI**. The assistant opens on that check with its current rule in plain words, and offers **Explain this rule** or **Describe your change**, such as "require 3 approving reviews". Each check keeps its own chat, so opening **Edit with AI** on the same check again picks up where you left off.
+Open a check for editing from the checks table and choose **Edit with AI**. The assistant opens on that check with its current rule in plain words, and offers **Explain this rule** or **Describe your change**, such as "require 3 approving reviews". Reopening **Edit with AI** on the same check brings back its chat, unless you opened another chat in between or reloaded the page.
 
 An edit takes two steps:
 
 1. The assistant says what the rule checks now and what it understood you want, and asks you to confirm. When your words fit more than one rule, it offers each as a choice, for example whether 60 itself passes when you change a limit from 90 to 60. Choose **Yes, change it** or a choice, or **Keep the current rule**. A typed reply, even "yes", counts as a new request and is confirmed again.
-2. Once you confirm, the assistant writes the edited rule, validates it and shows the change on the card. It changes only what you confirmed and keeps every other condition as it is.
+2. Once you confirm, the assistant writes the edited rule, validates it and shows the change on the card. The rule it writes has to match the one you confirmed.
 
 If the check's name or description no longer matches the new rule, the card suggests new text. **Also apply the suggested text** is ticked, so the text is saved with the rule. Untick it to keep the current text.
 
+If someone changes the check after you open the chat, the card says "This check changed since you opened it, so this edit could undo that change. Reopen the check and ask again." Reopen the check and ask again.
+
 ## Testing Before You Save
 
-The card asks for a test before it offers to save, unless the assistant already tested the rule on an entity you named in the chat. Pick an entity under **Entity to test on** and choose **Test**. The test is a dry run, the same as [Dry run](./writing-checks.mdx#dry-runs) in the editor, so nothing is saved.
+The card asks for a test before it offers to save, unless the assistant already tested this rule in the same reply. Pick an entity under **Entity to test on** and choose **Test**. The test is a dry run, the same as [Dry run](./writing-checks.mdx#dry-runs) in the editor, so nothing is saved.
 
-The result is **Passed**, **Failed** or **Doesn't apply**, with a line for each fact: what the rule needs and what the entity has. A failed test doesn't stop you saving, since showing which entities fail is what a check is for. If the result isn't what you expected, tell the assistant what to change and it shows a new card.
+The result is **Passed**, **Failed** or **Doesn't apply**, with a line for each fact that shows what the rule needs and what the entity has. A failed test doesn't stop you saving, since a check exists to show which entities fail. If the result isn't what you expected, tell the assistant what to change and it shows a new card.
 
 ## Saving
 
 After the test, the card offers two save options:
 
-| The check is           | Options                                                                                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A new check or a draft | **Save as draft**: scores don't change yet. **Save and publish**: every entity's score includes it at once                                               |
-| Published              | **Save and keep published**: every entity's score uses the new rule at once. **Save as draft (unpublish)**: it stops counting until you publish it again |
+| The check is           | Option                        | What happens                                   |
+| ---------------------- | ----------------------------- | ---------------------------------------------- |
+| A new check or a draft | **Save as draft**             | Scores don't change yet                        |
+| A new check or a draft | **Save and publish**          | Every entity's score includes it at once       |
+| Published              | **Save and keep published**   | Every entity's score uses the new rule at once |
+| Published              | **Save as draft (unpublish)** | It stops counting until you publish it again   |
 
-The save runs as you and saves exactly the change the card shows. The checks reload with it, and you can open the saved check in the editor like any other. Drafts and publishing work as described in [The Check Editor](./writing-checks.mdx#the-check-editor).
+The save applies exactly the change the card shows. The checks reload with it, and you can open the saved check in the editor like any other. Drafts and publishing work as described in [The Check Editor](./writing-checks.mdx#the-check-editor). The assistant never saves, publishes or unpublishes a check by itself, and it can't delete one. Delete a check from the checks table.
 
-A card whose rule passed validation says **Rule is valid**. A card whose rule failed validation lists the problems, can't be tested or saved, and offers only **Dismiss**. Tell the assistant what to fix instead.
+A card expires 5 minutes after the assistant shows it. A card whose rule passed validation says **Rule is valid**. A card whose rule failed validation lists the problems, can't be tested or saved, and offers only **Dismiss**. Tell the assistant what to fix instead.
 
-If a save fails, the card says why. Two messages you may see:
+If a save fails, the card says why:
 
-| Message                                                            | What to do                                                                          |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| This check changed since this card was made, so nothing was saved. | Someone changed the check after the card was made. Ask the assistant for a new card |
-| Your Backstage sign-in didn't reach the assistant.                 | Reload the page and try again                                                       |
-
-## What the Assistant Won't Do
-
-The [Portal Assistant](../../ai/portal-assistant.mdx) stays read-only. Check authoring doesn't change that: the model has no save tool, and only your choice on the card saves.
-
-- It never saves, publishes or unpublishes a check by itself, and it can't delete one. Delete a check from the checks table.
-- It doesn't add a condition you didn't ask for, such as a guard or a related check. Ask for it if you want it.
-- In an edit, it doesn't write the new rule until you confirm, and it changes only what you confirmed.
-- It uses only facts the portal's collectors report, never a fact name it made up.
-- In an edit, it tests only on an entity you name, never one it picked.
+| Message                                                            | What to do                                                                                                                                            |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| This confirmation expired. Ask the assistant again.                | The card is more than 5 minutes old. Ask the assistant for a new card                                                                                 |
+| This confirmation isn't valid. Ask the assistant again.            | The card was made on another replica or before a restart. Ask for a new card, and see [Running More Than One Replica](#running-more-than-one-replica) |
+| This check changed since this card was made, so nothing was saved. | Someone changed the check after the card was made. Ask the assistant for a new card                                                                   |
+| Your Backstage sign-in didn't reach the assistant.                 | Reload the page and try again                                                                                                                         |
 
 ## Configuration Reference
 
-| Value                                                                 | Default                        | Description                                                                                                                                                                             |
-| --------------------------------------------------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `backstage.features.assistant.enabled`                                | `false`                        | Show the Portal Assistant in the portal, including **Generate with AI** and **Edit with AI**                                                                                            |
-| `portalAssistant.config.backstageMcpUrl`                              | `""`                           | Where the check tools are served. Empty uses the in-cluster portal Service when `backstage.enabled` and `backstage.features.scorecards.enabled` are `true`. Maps to `BACKSTAGE_MCP_URL` |
-| `PORTAL_ASSISTANT_ACTION_SECRET`, through `portalAssistant.extraEnvs` | Empty: a random secret per pod | Signs the confirm card. At least 32 bytes, and the same on every replica                                                                                                                |
+| Value                                    | Default | Description                                                                                                                                                                                             |
+| ---------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `backstage.features.assistant.enabled`   | `false` | Show the Portal Assistant in the portal, including **Generate with AI** and **Edit with AI**                                                                                                            |
+| `portalAssistant.config.backstageMcpUrl` | `""`    | Where the check tools are served. Empty uses the portal's Service in the release namespace when `backstage.enabled` and `backstage.features.scorecards.enabled` are `true`. Maps to `BACKSTAGE_MCP_URL` |
+
+The card signing secret isn't a chart value. It's the `PORTAL_ASSISTANT_ACTION_SECRET` environment variable, set as described in [Running More Than One Replica](#running-more-than-one-replica).
