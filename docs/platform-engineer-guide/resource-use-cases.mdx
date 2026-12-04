@@ -51,11 +51,11 @@ The `postgres-crossplane-advanced` ClusterResourceType, from the same module, ke
 
 ## Self-Hosted Language Model
 
-The `ollama-cpu` sample type runs [Ollama](https://ollama.com) in the data plane on CPU nodes and serves a model through an OpenAI-compatible API. The model is set on the Resource, and CPU, memory, and model storage are set per environment. Workloads bind `baseURL` and `model` to the environment variables that OpenAI SDKs read. CPU inference suits models up to about 3B parameters.
+The `ollama-cpu` sample type runs [Ollama](https://ollama.com) in the data plane on CPU nodes and serves a model through an OpenAI-compatible API. The model is set on the Resource, and CPU, memory, and model storage are set per environment. Workloads bind `baseURL` to `OPENAI_BASE_URL`, which OpenAI SDKs read on their own, and `model` to a variable that the application reads and passes in each request. CPU inference suits models up to about 3B parameters.
 
 ## Hosted Language Model
 
-The `external-llm` sample type connects workloads to OpenAI or another OpenAI-compatible API, such as a vLLM or LiteLLM server. It deploys nothing for the model. It copies the API key from the platform [secret store](./secret-management.mdx) into the data plane, with a different key per environment, and publishes `baseURL`, `model`, and `apiKey` as outputs. Because `ollama-cpu` publishes the same `baseURL` and `model` outputs, a workload moves between a self-hosted and a hosted model by changing which Resource it references.
+The `external-llm` sample type connects workloads to OpenAI or another OpenAI-compatible API, such as a vLLM or LiteLLM server. It deploys nothing for the model. It copies the API key from the platform [secret store](./secret-management.mdx) into the data plane, with a different key per environment, and publishes `baseURL`, `model`, and `apiKey` as outputs. Because `ollama-cpu` publishes the same `baseURL` and `model` outputs, a workload moves between a self-hosted and a hosted model by changing which Resource it references and adding or removing the `apiKey` binding, which only `external-llm` has. Bind `apiKey` to `OPENAI_API_KEY`, which OpenAI SDKs read on their own.
 
 ## Related Resources
 
