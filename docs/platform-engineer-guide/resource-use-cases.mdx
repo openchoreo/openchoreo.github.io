@@ -1,0 +1,64 @@
+---
+title: Resource Use Cases
+description: Infrastructure that ResourceTypes provision for workloads, from an in-cluster PostgreSQL database to managed cloud databases and language models, with the sample or module to start from
+---
+
+import Link from "@docusaurus/Link";
+import { versions } from "../_constants.mdx";
+
+export const GitHubSampleLink = ({ path, children }) => (
+  <Link
+    to={`https://github.com/openchoreo/openchoreo/${/\.[a-z]+$/.test(path) ? "blob" : "tree"}/${versions.githubRef}/samples/${path}`}
+  >
+    {children}
+  </Link>
+);
+
+# Resource Use Cases
+
+A platform engineer offers infrastructure to developers as a [ResourceType](../reference/api/platform/resourcetype.md) or [ClusterResourceType](../reference/api/platform/clusterresourcetype.md). A developer creates a [Resource](../reference/api/application/resource.md) of that type, OpenChoreo provisions it in each environment, and workloads read its connection details as environment variables. This page lists the use cases that the OpenChoreo samples and community modules cover. To write a type for something else, see [Authoring ResourceTypes](./resource-types.md).
+
+| Use case                                                                                        | ResourceType                              | Start from                                                                                                                     |
+| :---------------------------------------------------------------------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| [PostgreSQL in Kubernetes](#postgresql-in-kubernetes)                                           | `postgres`                                | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">Getting-started postgres type</GitHubSampleLink> |
+| [Managed databases and caches on AWS and Azure](#managed-databases-and-caches-on-aws-and-azure) | `postgres-crossplane`, `redis-crossplane` | [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)              |
+| [Day 2 operations on a managed database](#day-2-operations-on-a-managed-database)               | `postgres-crossplane-advanced`            | [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx)                                             |
+| [Self-hosted language model](#self-hosted-language-model)                                       | `ollama-cpu`                              | <GitHubSampleLink path="llm/ollama-cpu">Ollama on CPU sample</GitHubSampleLink>                                                |
+| [Hosted language model](#hosted-language-model)                                                 | `external-llm`                            | <GitHubSampleLink path="llm/external-llm">Existing model endpoint sample</GitHubSampleLink>                                    |
+
+## PostgreSQL in Kubernetes
+
+The `postgres` ClusterResourceType runs PostgreSQL as a single-replica StatefulSet in the data plane. It is part of the <GitHubSampleLink path="getting-started">getting-started resources</GitHubSampleLink>. External Secrets Operator generates the passwords in the data plane, so they never reach the control plane. Per environment, you can keep the data on a PersistentVolumeClaim and expose an Adminer web UI through the gateway. Workloads bind `host`, `port`, `database`, `username`, and `password`, or a single connection `url`.
+
+The <GitHubSampleLink path="from-image/doclet">Doclet</GitHubSampleLink> and <GitHubSampleLink path="from-image/url-shortener">URL Shortener</GitHubSampleLink> samples use it. The getting-started resources also include a `valkey` cache and a `nats` message broker that work the same way.
+
+## Managed Databases and Caches on AWS and Azure
+
+The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) provisions managed cloud services through [Crossplane](https://www.crossplane.io). Its ResourceTypes name no cloud: the Crossplane Composition installed on the data plane decides what to build.
+
+| ResourceType          | On AWS                                                                                                                                 | On Azure                                                                                                                                                     |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `postgres-crossplane` | [Amazon RDS for PostgreSQL](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/aws/README.md#postgresql) | [Azure Database for PostgreSQL Flexible Server](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/azure/README.md#postgresql) |
+| `redis-crossplane`    | [Amazon ElastiCache for Valkey](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/aws/README.md#redis)  | [Azure Managed Redis](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/azure/README.md#redis)                                |
+
+The module also has a [GCP backing](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/gcp/README.md). The size is set per environment, and the password stays in a data plane Secret. The PostgreSQL outputs have the same names as those of the in-cluster `postgres` type, so workloads bind them the same way. Deleting a binding deletes the cloud database, so set [`retainPolicy: Retain`](./resource-types.md#retainpolicy) on the bindings of environments whose data matters.
+
+## Day 2 Operations on a Managed Database
+
+The `postgres-crossplane-advanced` ClusterResourceType, from the same module, keeps a managed PostgreSQL database maintainable after it is provisioned. On an environment's binding, you scale CPU and memory, grow storage, tune server parameters, and set the maintenance window and network access. These changes apply to that environment straight away. On the Resource, you upgrade the major version or allow extensions. These changes cut a new release that reaches each environment when you promote it, so an upgrade reaches development before production.
+
+[Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx) walks through each operation on AWS, Azure, and GCP, and what it does to the running database.
+
+## Self-Hosted Language Model
+
+The `ollama-cpu` sample type runs [Ollama](https://ollama.com) in the data plane on CPU nodes and serves a model through an OpenAI-compatible API. The model is set on the Resource, and CPU, memory, and model storage are set per environment. Workloads bind `baseURL` to `OPENAI_BASE_URL`, which OpenAI SDKs read on their own, and `model` to a variable that the application reads and passes in each request. CPU inference suits models up to about 3B parameters.
+
+## Hosted Language Model
+
+The `external-llm` sample type connects workloads to OpenAI or another OpenAI-compatible API, such as a vLLM or LiteLLM server. It deploys nothing for the model. It copies the API key from the platform [secret store](./secret-management.mdx) into the data plane, with a different key per environment, and publishes `baseURL`, `model`, and `apiKey` as outputs. Because `ollama-cpu` publishes the same `baseURL` and `model` outputs, a workload moves between a self-hosted and a hosted model by changing which Resource it references and adding or removing the `apiKey` binding, which only `external-llm` has. Bind `apiKey` to `OPENAI_API_KEY`, which OpenAI SDKs read on their own.
+
+## Related Resources
+
+- [Authoring ResourceTypes](./resource-types.md) — Write a ResourceType for infrastructure not covered here
+- [Resource Dependencies (developer guide)](../developer-guide/dependencies/resources.md) — How developers bind Resource outputs into containers
+- [Examples Catalog](../getting-started/examples-catalog.mdx) — All OpenChoreo samples

@@ -185,12 +185,12 @@ metadata:
 spec:
   outputs:
     - name: host
-      value: ${"postgres-" + params.name + "." + context.namespace + ".svc.cluster.local"}
+      value: "${metadata.name}.${metadata.namespace}.svc.cluster.local"
     - name: port
       value: "5432"
     - name: password
       secretKeyRef:
-        name: ${params.name + "-credentials"}
+        name: "${metadata.name}-creds"
         key: password
 ```
 
@@ -360,7 +360,7 @@ Each resource template entry supports two optional CEL fields that shape its lif
 - `${parameters.tlsEnabled}` — conditionally emit a Certificate/Issuer for TLS
 - `${environmentConfigs.adminEnabled && has(gateway.ingress.external)}` — only emit the admin UI when explicitly enabled and the environment has external ingress
 
-**`readyWhen`** is a boolean expression evaluated after the rendered object has been applied. When it returns `true`, the entry contributes positively to the binding's `ResourcesReady` condition. When unset, the binding falls back to the per-Kind health heuristics in `RenderedRelease` (replica counts, condition probes). Use `readyWhen` when the default heuristic does not match your provisioner's signal:
+**`readyWhen`** is a boolean expression evaluated after the rendered object has been applied. When it returns `true`, the entry contributes positively to the binding's `ResourcesReady` condition. When unset, the binding falls back to the built-in health check for the object's kind. Built-in checks exist only for `Deployment`, `StatefulSet`, `Pod`, and `CronJob`. Every other kind, such as an `ExternalSecret`, a `PersistentVolumeClaim`, or a provisioner's custom resource, counts as ready as soon as it exists. Use `readyWhen` when readiness depends on the object's status:
 
 - `${applied.claim.status.conditions.exists(c, c.type == 'Ready' && c.status == 'True')}` — a Crossplane claim's `Ready` condition
 - `${applied.statefulset.status.readyReplicas == applied.statefulset.status.replicas && applied.statefulset.status.replicas > 0}` — explicit StatefulSet quorum
@@ -395,6 +395,7 @@ Patching (Trait-only) and CEL-based validation rules do not apply to ResourceTyp
 
 ## Next Steps
 
+- **[Resource Use Cases](./resource-use-cases.mdx)** — PostgreSQL, managed cloud databases, and language models provisioned through ResourceTypes, with a sample for each
 - **[Resource Dependencies (developer guide)](../developer-guide/dependencies/resources.md)** — How developers wire ResourceType outputs into containers
 
 ## Related Resources
