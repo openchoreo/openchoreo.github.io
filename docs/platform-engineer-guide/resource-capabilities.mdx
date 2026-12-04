@@ -1,0 +1,291 @@
+---
+title: Resource Provisioning Capabilities
+description: What ResourceTypes can provision and configure, how each capability behaves, and the sample that uses it
+---
+
+import Link from "@docusaurus/Link";
+import { versions } from "../_constants.mdx";
+
+export const GitHubSampleLink = ({ path, children }) => (
+  <Link
+    to={`https://github.com/openchoreo/openchoreo/${/\.[a-z]+$/.test(path) ? "blob" : "tree"}/${versions.githubRef}/samples/${path}`}
+  >
+    {children}
+  </Link>
+);
+
+# Resource Provisioning Capabilities
+
+A [ResourceType](../reference/api/platform/resourcetype.md) or [ClusterResourceType](../reference/api/platform/clusterresourcetype.md) is the template a platform engineer writes for one kind of infrastructure, such as a database, a cache, a message broker, a language model, or a managed cloud service. A developer creates a [Resource](../reference/api/application/resource.md) from the type. The Resource controller freezes the Resource and its type into an immutable [ResourceRelease](../reference/api/runtime/resourcerelease.md). A [ResourceReleaseBinding](../reference/api/platform/resourcereleasebinding.md) deploys one release to one environment: it renders the type's templates with that environment's settings, applies the result to the data plane, and publishes the type's outputs, which workloads bind as environment variables or files.
+
+This page lists what this model supports. Each capability links to the guide that covers it in detail and to a sample that uses it. To write a type, start with [Authoring ResourceTypes](./resource-types.md).
+
+## Capabilities at a Glance
+
+| Capability                                                                  | What it does                                                                              | Sample                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Namespaced and cluster-scoped types](#namespaced-and-cluster-scoped-types) | Offers a type in one namespace or in all of them                                          | All samples use ClusterResourceTypes                                                                                                                                                                                                      |
+| [Parameters and environment configs](#parameters-and-environment-configs)   | Separates settings that are the same everywhere from settings that differ per environment | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink>, <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink>                                                          |
+| [Templated manifests](#templated-manifests)                                 | Renders any Kubernetes object on the data plane with CEL                                  | All                                                                                                                                                                                                                                       |
+| [Conditional manifests](#conditional-manifests)                             | Renders an object only when a condition holds                                             | <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, nats</GitHubSampleLink>                                                                                                                                 |
+| [Outputs](#outputs)                                                         | Publishes values, Secret keys, and ConfigMap keys to consumers                            | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink>                                                                                                                                 |
+| [Outputs from provisioner status](#outputs-from-provisioner-status)         | Reads outputs from the status of the applied objects                                      | [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)                                                                                                                         |
+| [Binding outputs in a workload](#binding-outputs-in-a-workload)             | Delivers outputs to containers as environment variables or mounted files                  | <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink>, <GitHubSampleLink path="from-image/url-shortener">url-shortener</GitHubSampleLink>, <GitHubSampleLink path="local-development">local-development</GitHubSampleLink> |
+| [Readiness](#readiness)                                                     | Decides when a binding is ready                                                           | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink>, <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink>                                                          |
+| [Releases and promotion](#releases-and-promotion)                           | Moves a change from one environment to the next only when you promote it                  | <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink>, <GitHubSampleLink path="local-development">local-development</GitHubSampleLink>                                                                                     |
+| [Retention](#retention)                                                     | Decides whether a binding's data-plane objects survive its deletion                       | No sample uses `Retain`                                                                                                                                                                                                                   |
+| [Generated credentials](#generated-credentials)                             | Creates passwords on the data plane, so they never reach the control plane                | <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, nats</GitHubSampleLink>                                                                                                                                 |
+| [Credentials from the secret store](#credentials-from-the-secret-store)     | Copies a secret the platform team stored, such as an API key, into the data plane         | No sample yet                                                                                                                                                                                                                             |
+| [Admin UI through the gateway](#admin-ui-through-the-gateway)               | Exposes a management UI on the environment's external gateway                             | <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, nats</GitHubSampleLink>, <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink>                                                           |
+| [Persistent storage](#persistent-storage)                                   | Keeps data on a PersistentVolumeClaim across pod restarts                                 | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink>, <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink>                                                          |
+| [Managed cloud services](#managed-cloud-services)                           | Provisions infrastructure through a provisioner such as Crossplane                        | [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)                                                                                                                         |
+| [Language models](#language-models)                                         | Serves a language model through an OpenAI-compatible API                                  | <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink>                                                                                                                                                                     |
+| [Logs, events, and metrics](#logs-events-and-metrics)                       | Shows the Resource's signals in the portal                                                | <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, nats</GitHubSampleLink>                                                                                                                                 |
+| [Local development with occ remote](#local-development-with-occ-remote)     | Tunnels a Resource to a developer's machine                                               | <GitHubSampleLink path="local-development">local-development</GitHubSampleLink>                                                                                                                                                           |
+| [Access control](#access-control)                                           | Controls who can manage Resources, open tunnels, and read secret outputs                  | -                                                                                                                                                                                                                                         |
+
+## Define a Type
+
+### Namespaced and Cluster-Scoped Types
+
+A `ResourceType` is namespaced and is available to Resources in its own namespace. A `ClusterResourceType` is cluster-scoped and is available to Resources in every namespace. Both kinds have the same spec. A Resource names its type in `spec.type`, where `kind` defaults to `ResourceType`. `spec.type` cannot change after the Resource is created.
+
+All samples ship ClusterResourceTypes, so one copy serves every namespace. [Authoring ResourceTypes](./resource-types.md#resourcetype-example) shows a namespaced type.
+
+### Parameters and Environment Configs
+
+A type declares two OpenAPI v3 schemas. They decide which settings exist and where each one is set:
+
+|                    | `spec.parameters`                                                                        | `spec.environmentConfigs`                                              |
+| ------------------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Values set on      | `Resource.spec.parameters`                                                               | `ResourceReleaseBinding.spec.resourceTypeEnvironmentConfigs`           |
+| Applies to         | Every environment                                                                        | One environment                                                        |
+| Effect of a change | Cuts a new ResourceRelease. Each environment gets it when its binding is promoted to it. | Applies to that environment on the next reconcile, with no new release |
+
+Schema defaults from both schemas are applied before rendering. Parameters are checked against their schema when a release is cut: if they do not match, admission rejects the new ResourceRelease and `Resource.status.latestRelease` keeps naming the previous release.
+
+The <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink> type takes `database` and `initSQL` as parameters, and `memory`, `adminEnabled`, `persistenceEnabled`, `storageSize`, and `storageClassName` as environment configs. The <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink> bindings set `adminEnabled: true`, and the <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink> binding sets `cpu`, `memory`, and `contextLength`. The [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx) tutorial shows how changes in each place reach the environments.
+
+### Templated Manifests
+
+`spec.resources[]` lists the objects to render, each with a unique `id` and a `template`. A template can be any Kubernetes object, including a custom resource of an operator installed on the data plane. Templates use `${...}` CEL expressions with this context:
+
+- `metadata.*`: `name`, `namespace`, the names and UIDs of the Resource, project, environment, and data plane, and `labels` and `annotations`. `metadata.name` has the form `{resource}-{env}-{hash}` and is computed from the Resource and environment names, so it stays the same across releases. `metadata.namespace` is the data-plane namespace of the project and environment.
+- `parameters.*` and `environmentConfigs.*`: the values described above, with defaults applied.
+- `dataplane.*`: the data plane's `secretStore`, its own `gateway` settings, and its `observabilityPlaneRef`.
+- `gateway.*`: the effective gateway, with environment values taking precedence over data-plane values. `environment.gateway.*` holds the same value.
+
+The platform does not set a namespace or labels on rendered objects. Set `namespace: ${metadata.namespace}` and `labels: ${metadata.labels}` in each template. Templates can call OpenChoreo's CEL functions, such as `oc_omit()` to drop a field and `oc_merge()` to merge maps. See [Built-in Functions](../reference/cel/built-in-functions.md) and [CEL Surface for Resource Templates](./resource-types.md#cel-surface-for-resource-templates).
+
+The data plane's cluster agent applies the rendered objects with its own ServiceAccount. If the agent has no RBAC access to a custom resource kind, the object fails to apply and the binding reports `ResourcesReady=False` with reason `ResourceApplyFailed`. The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) ships a ClusterRole for its kinds that you can use as a model.
+
+When a ResourceType or ClusterResourceType is created or updated, admission rejects it if a schema is not valid OpenAPI v3, if a CEL expression does not compile against the context available to its field, if `includeWhen` or `readyWhen` does not return a boolean, or if an expression refers to `applied.<id>` for an `id` that is not declared in `spec.resources`.
+
+### Conditional Manifests
+
+`includeWhen` on a `resources[]` entry is a boolean CEL expression. When it is `false`, the entry is not rendered, and an object that an earlier render applied is removed from the data plane. `includeWhen` can use every context listed above, but not `applied.<id>`, because nothing has been applied when it runs.
+
+The getting-started <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, and nats</GitHubSampleLink> types render their admin UI objects only when `${environmentConfigs.adminEnabled && has(gateway.ingress.external)}` is true.
+
+## Publish Outputs
+
+### Outputs
+
+Outputs are the values a type publishes to consuming workloads. Each output picks one source kind:
+
+| Source kind       | Use it for                                                  | What reaches the control plane                         |
+| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------ |
+| `value`           | Non-sensitive data, such as a host, a port, or a model name | The resolved string, in the binding's `status.outputs` |
+| `secretKeyRef`    | Credentials, such as passwords, tokens, and composed DSNs   | Only the `{name, key}` of the data-plane Secret        |
+| `configMapKeyRef` | Non-sensitive data kept in a data-plane ConfigMap           | Only the `{name, key}` of the data-plane ConfigMap     |
+
+`value`, `name`, and `key` accept CEL. The binding resolves outputs after the objects are applied and sets `OutputsResolved` to `True` once every output evaluates.
+
+The <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink> type uses all three: `host` and `port` are values, `database` and `username` come from a ConfigMap, and `password` and `url` come from a Secret. See [Outputs](./resource-types.md#outputs).
+
+### Outputs From Provisioner Status
+
+Outputs and `readyWhen` can read `applied.<id>.status.*`, the status of the object rendered from entry `<id>` as the data plane reports it. Use it when a provisioner writes connection details to the status of its custom resource:
+
+```yaml
+outputs:
+  - name: host
+    value: ${applied.instance.status.address}
+  - name: port
+    value: ${string(applied.instance.status.port)}
+```
+
+The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) reads its PostgreSQL and Redis outputs this way.
+
+### Binding Outputs in a Workload
+
+A workload consumes a Resource through `spec.dependencies.resources[]`, naming the Resource in `ref`:
+
+- `envBindings` maps an output to an environment variable. A `value` output becomes a literal value; a `secretKeyRef` or `configMapKeyRef` output becomes a `valueFrom` reference, so the container reads the data-plane object directly.
+- `fileBindings` maps an output to a file path in the container. Only `secretKeyRef` and `configMapKeyRef` outputs can be mounted, because a `value` output has no data-plane object behind it.
+
+The Resource must be in the same project as the consuming component. The consumer's ReleaseBinding waits for the Resource's binding in the same environment: until that binding is ready and every referenced output has a value, `ResourceDependenciesReady` is `False` with reason `ResourceDependenciesPending`, and `status.pendingResourceDependencies` lists what is missing.
+
+The <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink> services bind the postgres and nats outputs as environment variables. The <GitHubSampleLink path="from-image/url-shortener">url-shortener</GitHubSampleLink> services bind the postgres `url` output as `POSTGRES_DSN`. The <GitHubSampleLink path="local-development">local-development</GitHubSampleLink> sample mounts a ConfigMap-backed output as a file. See [Resource Dependencies](../developer-guide/dependencies/resources.md).
+
+## Lifecycle
+
+### Readiness
+
+A binding reports four conditions: `Synced` (the release was rendered and handed to the data plane), `ResourcesReady`, `OutputsResolved`, and `Ready`, which is `True` only when the other three are.
+
+`ResourcesReady` checks every rendered entry. An entry with `readyWhen` is ready when its expression returns `true`. An entry without it uses the built-in health check for its kind. Built-in checks exist only for `Deployment`, `StatefulSet`, `Pod`, and `CronJob`. Every other kind, including `ExternalSecret`, `PersistentVolumeClaim`, `HTTPRoute`, and provisioner custom resources, counts as ready as soon as it exists. Add a `readyWhen` to entries whose status carries the real readiness signal:
+
+```yaml
+readyWhen: >-
+  ${has(applied.instance.status.conditions) &&
+    applied.instance.status.conditions.exists(c, c.type == "Ready" && c.status == "True")}
+```
+
+The <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink> type uses `readyWhen` on its StatefulSet's ready replicas. The <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink> type has no `readyWhen` and relies on the built-in StatefulSet check. See [includeWhen and readyWhen](./resource-types.md#includewhen-and-readywhen).
+
+### Releases and Promotion
+
+The Resource controller cuts a new ResourceRelease whenever the Resource's spec, the referenced type's spec, or the type's `openchoreo.dev/local-dev-addresses` annotation changes, and records it in `Resource.status.latestRelease`. Editing a type therefore cuts a new release for every Resource of that type. A release never changes after it is created.
+
+A binding deploys only the release named in its `spec.resourceRelease`. OpenChoreo never moves that pin. Until it is set, the binding stays pending with `Synced=False` and reason `ResourceReleaseNotSet`. To deploy the latest release to an environment, run `occ resource promote <resource> --env <environment>` or patch the binding, one environment at a time.
+
+The <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink> and <GitHubSampleLink path="local-development">local-development</GitHubSampleLink> samples apply their bindings without a pin and then promote them. See [Promoting a Release](../reference/api/platform/resourcereleasebinding.md#promoting-a-release).
+
+### Retention
+
+`retainPolicy` decides what happens to the data-plane objects when a binding is deleted. The binding's `spec.retainPolicy` takes precedence, then the type's `spec.retainPolicy` in the pinned release, then `Delete`.
+
+- `Delete`: deleting the binding removes the objects it applied.
+- `Retain`: the binding stays in `Terminating` with the `Finalizing` condition reason `RetainHold`, and the objects stay on the data plane. Set the binding's `spec.retainPolicy` to `Delete` to let the deletion finish.
+
+Deleting a Resource deletes its bindings whose effective policy is `Delete`. Bindings with `Retain` are left in place, and the Resource stays in `Terminating` until they are removed. A common setup keeps `Delete` on the type and sets `Retain` on production bindings.
+
+All sample bindings set `retainPolicy: Delete`. See [retainPolicy](./resource-types.md#retainpolicy) and [Retention and Deletion](../reference/api/platform/resourcereleasebinding.md#retention-and-deletion).
+
+## Data-Plane Patterns
+
+The patterns in this section are built from ordinary Kubernetes objects in a type's templates. They need no platform feature beyond the capabilities above, plus the operators named in each one.
+
+### Generated Credentials
+
+An [External Secrets Operator](./secret-management.mdx) `Password` generator and an `ExternalSecret` that reads it create a random password in a data-plane Secret. Publish it as a `secretKeyRef` output, so the value never reaches the control plane.
+
+- Set `refreshInterval: "0"` on the `ExternalSecret`. The generator returns a new value on every refresh, so a periodic refresh would replace a password the database already uses.
+- Use `target.template` to add derived keys to the same Secret, such as a connection URL with the password in it.
+- An `ExternalSecret` counts as ready as soon as it exists. Add a `readyWhen` on its `Ready` condition when nothing else waits for the Secret. In the samples, the pod that reads the Secret cannot start without it, so the StatefulSet's readiness covers it.
+
+The getting-started <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, and nats</GitHubSampleLink> types generate every password this way. The postgres `url` output is composed with `target.template`.
+
+### Credentials From the Secret Store
+
+To use a credential the platform team already holds, such as a hosted API key, render an `ExternalSecret` that reads it from the data plane's ClusterSecretStore. `${dataplane.secretStore}` is the store named in the DataPlane's `spec.secretStoreRef`. Taking the key from an environment config lets each environment use its own credential:
+
+```yaml
+- id: creds
+  readyWhen: >-
+    ${has(applied.creds.status.conditions) &&
+      applied.creds.status.conditions.exists(c, c.type == "Ready" && c.status == "True")}
+  template:
+    apiVersion: external-secrets.io/v1
+    kind: ExternalSecret
+    metadata:
+      name: ${metadata.name}-creds
+      namespace: ${metadata.namespace}
+      labels: ${metadata.labels}
+    spec:
+      refreshInterval: 1h
+      secretStoreRef:
+        name: ${dataplane.secretStore}
+        kind: ClusterSecretStore
+      target:
+        name: ${metadata.name}-creds
+        creationPolicy: Owner
+      data:
+        - secretKey: apiKey
+          remoteRef:
+            key: ${environmentConfigs.apiKeySecretKey}
+```
+
+The `readyWhen` keeps the binding from turning ready before the Secret is synced, and keeps it not ready when the key is missing from the store. See [Secret Management](./secret-management.mdx) for configuring the store.
+
+### Admin UI Through the Gateway
+
+A type can deploy a management UI, such as a database console, and expose it on the environment's external gateway with an `HTTPRoute`. The route's `parentRefs` take `gateway.ingress.external.name` and `gateway.ingress.external.namespace`, and its host names are built from the gateway listeners' `host`. Guard the objects with `includeWhen` so the UI exists only when an environment config enables it and the environment has an external gateway. `gateway.*` is always defined, so `has(gateway.ingress.external)` is `false` rather than an error when no gateway is configured. Publish the UI's URL as a `value` output.
+
+The getting-started <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, and nats</GitHubSampleLink> types render an admin UI when `adminEnabled` is `true`, and the <GitHubSampleLink path="from-image/doclet">doclet</GitHubSampleLink> bindings turn it on.
+
+### Persistent Storage
+
+A StatefulSet's `volumeClaimTemplates` give each pod a PersistentVolumeClaim that survives pod restarts and rolling updates. Make it optional with an environment config and `oc_omit()`, and take the size and storage class from environment configs as well.
+
+`volumeClaimTemplates` cannot change after the StatefulSet is created. Choose whether an environment uses storage before its first deploy: switching it on or off later fails to apply. To delete the claims together with the StatefulSet, set `persistentVolumeClaimRetentionPolicy.whenDeleted: Delete`.
+
+The <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">postgres</GitHubSampleLink> and <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink> types store data on an `emptyDir` by default and on a PersistentVolumeClaim when `persistenceEnabled` is `true`.
+
+### Managed Cloud Services
+
+A type does not have to run the infrastructure on the data plane. It can render a provisioner's custom resource, such as a Crossplane composite resource, an AWS Controllers for Kubernetes resource, or a cloud provider's operator resource, and let the provisioner create the cloud service. Such a type typically:
+
+- reads connection details from the custom resource's status into outputs, as in [Outputs From Provisioner Status](#outputs-from-provisioner-status)
+- sets a `readyWhen` on the custom resource's `Ready` condition, because without one the resource counts as ready as soon as it exists
+- needs an RBAC grant for the cluster agent, as described in [Templated Manifests](#templated-manifests)
+
+The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) provides PostgreSQL and Redis types backed by AWS, Azure, and GCP. The [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx) tutorial scales, tunes, and upgrades a PostgreSQL Resource provisioned through Crossplane.
+
+### Language Models
+
+A type can give workloads a language model behind an OpenAI-compatible API, published as `baseURL` and `model` outputs. Workloads then use the same environment variables they would use for a hosted provider, so application code does not depend on where the model runs.
+
+The <GitHubSampleLink path="llm/ollama-cpu">ollama-cpu</GitHubSampleLink> type runs Ollama on CPU nodes in a StatefulSet. An init container downloads the model named in the `model` parameter before the server starts, and the type also publishes `host` and `port` for local development. A type for a hosted endpoint renders no workload: it publishes the base URL and model as `value` outputs and copies the API key from the secret store, as in [Credentials From the Secret Store](#credentials-from-the-secret-store).
+
+## Operations and Access
+
+### Logs, Events, and Metrics
+
+When the platform runs an [observability plane](./observability/overview.mdx), the portal shows a Resource's container logs, Kubernetes events, and CPU and memory metrics, one environment at a time. The observability modules find this data through the labels in `${metadata.labels}`, so each pod template must carry them, for example `labels: '${oc_merge(metadata.labels, {"app": metadata.name})}'`. A Resource whose infrastructure runs outside the cluster has no pods, so it shows no logs or metrics.
+
+The getting-started <GitHubSampleLink path="getting-started/cluster-resource-types">postgres, valkey, and nats</GitHubSampleLink> types label their pods this way. See [Logs, Events, and Metrics](./resource-types.md#logs-events-and-metrics).
+
+### Local Development With occ remote
+
+`occ remote` runs a developer's code on their machine against an environment's real dependencies. For a Resource, it opens a tunnel to each address the type declares in the `openchoreo.dev/local-dev-addresses` annotation, and points the workload's host and port environment variables at the tunnel. Values from `secretKeyRef` and `configMapKeyRef` outputs are read on the data plane and sent over the tunnel, so they do not pass through the control plane. A type without the annotation still delivers its outputs; it has nothing to tunnel.
+
+The <GitHubSampleLink path="local-development">local-development</GitHubSampleLink> sample tunnels a postgres Resource and mounts a ConfigMap-backed output as a file. See [Local Development Addresses](./resource-types.md#local-development-addresses), [Local Development](../developer-guide/local-development.md), and [Enabling Local Development](./local-development-setup.mdx).
+
+### Access Control
+
+Resource operations are authorized with these actions:
+
+| Actions                                                                                                                          | Allows                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `resource:view`, `resource:create`, `resource:update`, `resource:delete`                                                         | Managing Resources                                                            |
+| `resource:connect`                                                                                                               | Opening an `occ remote` tunnel to a Resource                                  |
+| `resource:read-secrets`                                                                                                          | Reading the values of a Resource's Secret-backed outputs through `occ remote` |
+| `resourcereleasebinding:view`, `resourcereleasebinding:create`, `resourcereleasebinding:update`, `resourcereleasebinding:delete` | Deploying Resources to environments and promoting them                        |
+| `resourcerelease:view`, `resourcerelease:create`, `resourcerelease:delete`                                                       | Managing ResourceReleases                                                     |
+| `resourcetype:view`, `resourcetype:create`, `resourcetype:update`, `resourcetype:delete`                                         | Managing ResourceTypes                                                        |
+| `clusterresourcetype:view`, `clusterresourcetype:create`, `clusterresourcetype:update`, `clusterresourcetype:delete`             | Managing ClusterResourceTypes                                                 |
+
+`resource:connect` and `resource:read-secrets` are separate so that a role can open a tunnel to a database without receiving its password. Both can be restricted to one environment. See [Available Actions](./authorization/overview.md#available-actions) and [Restricting the actions to one environment](./local-development-setup.mdx#restricting-the-actions-to-one-environment).
+
+Resources, bindings, and types can also be managed with `occ` (`occ resource`, `occ resourcereleasebinding`, `occ resourcetype`, `occ clusterresourcetype`) and with the [control plane MCP server](../reference/mcp-servers.mdx#control-plane-mcp-server).
+
+## Samples
+
+| Sample                                                                                                                    | What it provisions                                                                        | Capabilities it shows                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| <GitHubSampleLink path="getting-started/cluster-resource-types">getting-started/cluster-resource-types</GitHubSampleLink> | `postgres`, `valkey`, and `nats` ClusterResourceTypes, applied with the default resources | Parameters, environment configs, all output kinds, generated credentials, admin UI, persistent storage, local-dev addresses, pod labels |
+| <GitHubSampleLink path="from-image/doclet">from-image/doclet</GitHubSampleLink>                                           | A project with a postgres and a nats Resource                                             | Environment variable bindings, per-environment configs, promotion                                                                       |
+| <GitHubSampleLink path="from-image/url-shortener">from-image/url-shortener</GitHubSampleLink>                             | A project with a postgres Resource initialized by `initSQL`                               | Parameters, a composed `url` output bound as one environment variable                                                                   |
+| <GitHubSampleLink path="gcp-microservices-demo">gcp-microservices-demo</GitHubSampleLink>                                 | A valkey Resource used as the cart service's Redis                                        | Environment variable bindings                                                                                                           |
+| <GitHubSampleLink path="local-development">local-development</GitHubSampleLink>                                           | A postgres Resource and a `config-bundle` ClusterResourceType                             | `occ remote` tunnels, `configMapKeyRef` outputs, file bindings, promotion                                                               |
+| <GitHubSampleLink path="llm/ollama-cpu">llm/ollama-cpu</GitHubSampleLink>                                                 | A self-hosted language model on CPU                                                       | Built-in StatefulSet readiness, persistent storage, local-dev addresses                                                                 |
+| [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)         | PostgreSQL and Redis on AWS, Azure, and GCP                                               | Managed cloud services, outputs from provisioner status, `readyWhen` on a custom resource                                               |
+
+## Related Resources
+
+- [Authoring ResourceTypes](./resource-types.md): how to write a type
+- [Resource Dependencies](../developer-guide/dependencies/resources.md): how workloads consume outputs
+- [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx): day 2 changes to a Resource
+- [ResourceType](../reference/api/platform/resourcetype.md), [ClusterResourceType](../reference/api/platform/clusterresourcetype.md), [Resource](../reference/api/application/resource.md), [ResourceRelease](../reference/api/runtime/resourcerelease.md), and [ResourceReleaseBinding](../reference/api/platform/resourcereleasebinding.md) API references

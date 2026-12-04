@@ -149,9 +149,22 @@ const sidebars: SidebarsConfig = {
           ],
         },
         {
-          type: "doc",
-          id: "platform-engineer-guide/resource-types",
+          type: "category",
           label: "Resource Types",
+          description:
+            "Provision infrastructure for workloads with ResourceTypes and publish its outputs",
+          items: [
+            {
+              type: "doc",
+              id: "platform-engineer-guide/resource-capabilities",
+              label: "Capabilities",
+            },
+            {
+              type: "doc",
+              id: "platform-engineer-guide/resource-types",
+              label: "Authoring ResourceTypes",
+            },
+          ],
         },
         {
           type: "doc",
