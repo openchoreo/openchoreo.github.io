@@ -156,8 +156,8 @@ const sidebars: SidebarsConfig = {
           items: [
             {
               type: "doc",
-              id: "platform-engineer-guide/resource-capabilities",
-              label: "Capabilities",
+              id: "platform-engineer-guide/resource-use-cases",
+              label: "Use Cases",
             },
             {
               type: "doc",

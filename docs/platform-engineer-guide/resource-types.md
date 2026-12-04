@@ -395,7 +395,7 @@ Patching (Trait-only) and CEL-based validation rules do not apply to ResourceTyp
 
 ## Next Steps
 
-- **[Resource Provisioning Capabilities](./resource-capabilities.mdx)** — What ResourceTypes support, with a sample for each capability
+- **[Resource Use Cases](./resource-use-cases.mdx)** — PostgreSQL, managed cloud databases, and language models provisioned through ResourceTypes, with a sample for each
 - **[Resource Dependencies (developer guide)](../developer-guide/dependencies/resources.md)** — How developers wire ResourceType outputs into containers
 
 ## Related Resources

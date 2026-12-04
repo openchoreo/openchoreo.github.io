@@ -161,12 +161,13 @@ Examples demonstrating how to deploy components using the default ComponentTypes
 
 ### Resources
 
-Samples that provision infrastructure from ResourceTypes and bind its outputs into workloads. [Resource Provisioning Capabilities](../platform-engineer-guide/resource-capabilities.mdx) lists which capability each one shows.
+Samples that provision infrastructure from ResourceTypes and bind its outputs into workloads. [Resource Use Cases](../platform-engineer-guide/resource-use-cases.mdx) describes what each type creates and how workloads use it.
 
 - **<GitHubSampleLink path="getting-started/cluster-resource-types">Getting-Started ClusterResourceTypes</GitHubSampleLink>** – In-cluster `postgres`, `valkey`, and `nats` types with generated credentials and an optional admin UI
 - **<GitHubSampleLink path="from-image/doclet">Doclet</GitHubSampleLink>** – Services that consume a postgres and a nats Resource through environment variables
 - **<GitHubSampleLink path="local-development">Local Development with `occ remote`</GitHubSampleLink>** – Resource dependencies tunnelled to localhost, including a ConfigMap output mounted as a file
 - **<GitHubSampleLink path="llm/ollama-cpu">Self-Hosted Language Model on CPU</GitHubSampleLink>** – An Ollama type that serves a model through an OpenAI-compatible API
+- **<GitHubSampleLink path="llm/external-llm">Existing Language Model Endpoint</GitHubSampleLink>** – A type that connects workloads to OpenAI or another OpenAI-compatible API, with the API key kept in the data plane
 
 ### Release Lines
 

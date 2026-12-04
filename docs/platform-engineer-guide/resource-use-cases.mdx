@@ -1,0 +1,238 @@
+---
+title: Resource Use Cases
+description: Infrastructure that ResourceTypes provision for workloads, from an in-cluster PostgreSQL database to managed cloud databases and language models, with the sample or module to start from
+---
+
+import Link from "@docusaurus/Link";
+import { versions } from "../_constants.mdx";
+
+export const GitHubSampleLink = ({ path, children }) => (
+  <Link
+    to={`https://github.com/openchoreo/openchoreo/${/\.[a-z]+$/.test(path) ? "blob" : "tree"}/${versions.githubRef}/samples/${path}`}
+  >
+    {children}
+  </Link>
+);
+
+# Resource Use Cases
+
+A platform engineer offers infrastructure to developers as a [ResourceType](../reference/api/platform/resourcetype.md) or [ClusterResourceType](../reference/api/platform/clusterresourcetype.md). A developer creates a [Resource](../reference/api/application/resource.md) of that type, OpenChoreo provisions it in each environment the Resource is deployed to, and workloads read its connection details, such as a host or a password, as environment variables.
+
+This page describes the infrastructure that the OpenChoreo samples and community modules provision. Each use case lists what gets created, the settings, the outputs that workloads bind, and the sample or module to start from. To write a type for something else, see [Authoring ResourceTypes](./resource-types.md).
+
+In the settings tables, **Resource** fields go under the Resource's `spec.parameters` and are the same in every environment. **Binding** fields go under `spec.resourceTypeEnvironmentConfigs` of the [ResourceReleaseBinding](../reference/api/platform/resourcereleasebinding.md) for one environment, so they can differ per environment.
+
+## Use Cases at a Glance
+
+| Use case                                                                                        | Where it runs                                                                         | ResourceType                              | Start from                                                                                                                     |
+| :---------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------ | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| [PostgreSQL in Kubernetes](#postgresql-in-kubernetes)                                           | A StatefulSet in the data plane                                                       | `postgres`                                | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">Getting-started postgres type</GitHubSampleLink> |
+| [Managed databases and caches on AWS and Azure](#managed-databases-and-caches-on-aws-and-azure) | Amazon RDS, Amazon ElastiCache, Azure Database for PostgreSQL, or Azure Managed Redis | `postgres-crossplane`, `redis-crossplane` | [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)              |
+| [Self-hosted language model](#self-hosted-language-model)                                       | An Ollama pod in the data plane, on CPU                                               | `ollama-cpu`                              | <GitHubSampleLink path="llm/ollama-cpu">Ollama on CPU sample</GitHubSampleLink>                                                |
+| [Hosted language model](#hosted-language-model)                                                 | OpenAI or another OpenAI-compatible API                                               | `external-llm`                            | <GitHubSampleLink path="llm/external-llm">Existing model endpoint sample</GitHubSampleLink>                                    |
+
+## PostgreSQL in Kubernetes
+
+The `postgres` ClusterResourceType runs PostgreSQL as a single-replica StatefulSet in the data plane. It is part of the <GitHubSampleLink path="getting-started">getting-started resources</GitHubSampleLink>, so a cluster set up with them already has it. By default the data is not persisted, which suits development and demos. Set `persistenceEnabled` to keep the data across pod restarts.
+
+### What It Creates
+
+For each environment:
+
+- A StatefulSet with one PostgreSQL pod, and a Service on port `5432` that is reachable inside the cluster.
+- Random passwords for the superuser and for an application user. External Secrets Operator generates them in the data plane, so they never reach the control plane.
+- A PersistentVolumeClaim for the data, only when `persistenceEnabled` is `true`. Otherwise the data is in an `emptyDir` and is lost when the pod restarts.
+- An [Adminer](https://www.adminer.org) web UI behind the environment's gateway, only when `adminEnabled` is `true` and the environment has an external gateway.
+
+### Settings
+
+| Field                | Set on   | Default | Purpose                                                                                                                                                       |
+| :------------------- | :------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `database`           | Resource | `appdb` | Name of the application database                                                                                                                              |
+| `initSQL`            | Resource | `""`    | SQL that runs once, when the database is first initialized, such as `CREATE TABLE` statements                                                                 |
+| `memory`             | Binding  | `256Mi` | Memory limit of the PostgreSQL container                                                                                                                      |
+| `persistenceEnabled` | Binding  | `false` | Store the data on a PVC. Set it before the first deployment: a StatefulSet's volume claims can't change after it is created, so a later change fails to apply |
+| `storageSize`        | Binding  | `1Gi`   | Size of the PVC, when persistence is on                                                                                                                       |
+| `storageClassName`   | Binding  | `""`    | Storage class of the PVC, when persistence is on. Empty uses the cluster default                                                                              |
+| `adminEnabled`       | Binding  | `false` | Deploy the Adminer web UI                                                                                                                                     |
+
+### Outputs
+
+| Output                      | Value                                                                             |
+| :-------------------------- | :-------------------------------------------------------------------------------- |
+| `host`, `port`              | The Service's in-cluster address and `5432`                                       |
+| `database`, `username`      | The database name and the application user, from a ConfigMap                      |
+| `password`                  | The application user's password, from a Secret                                    |
+| `url`                       | A full connection URL that includes the password, from a Secret                   |
+| `adminURL`, `adminPassword` | The Adminer URL and the password of its demo login, when `adminEnabled` is `true` |
+
+The URL Shortener sample binds the connection URL to one environment variable:
+
+```yaml
+spec:
+  dependencies:
+    resources:
+      - ref: snip-postgres
+        envBindings:
+          url: POSTGRES_DSN
+```
+
+Samples that use this type:
+
+- <GitHubSampleLink path="from-image/url-shortener">
+    URL Shortener
+  </GitHubSampleLink>
+  binds the `url` output.
+- <GitHubSampleLink path="from-image/doclet">Doclet</GitHubSampleLink> binds
+  `host`, `port`, `database`, `username`, and `password` to separate environment
+  variables, and enables the admin UI in its development environment.
+
+The getting-started resources include two more types that work the same way: `valkey`, a cache, and `nats`, a message broker.
+
+## Managed Databases and Caches on AWS and Azure
+
+The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) provisions managed cloud services through [Crossplane](https://www.crossplane.io). Its `postgres-crossplane` and `redis-crossplane` ClusterResourceTypes each create one Crossplane composite resource in the environment's data plane namespace. The Crossplane Composition installed on that data plane decides what to build, so the ResourceTypes name no cloud:
+
+| ResourceType          | On AWS                        | On Azure                                      | On GCP                   |
+| :-------------------- | :---------------------------- | :-------------------------------------------- | :----------------------- |
+| `postgres-crossplane` | Amazon RDS for PostgreSQL     | Azure Database for PostgreSQL Flexible Server | Cloud SQL for PostgreSQL |
+| `redis-crossplane`    | Amazon ElastiCache for Valkey | Azure Managed Redis                           | Memorystore for Redis    |
+
+### Settings
+
+| Field      | Set on                               | Default | Purpose                                                                                                                                            |
+| :--------- | :----------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `database` | Resource, `postgres-crossplane` only | `appdb` | Name of the application database                                                                                                                   |
+| `version`  | Resource, `postgres-crossplane` only | `"16"`  | PostgreSQL major version: `"15"`, `"16"`, or `"17"`                                                                                                |
+| `size`     | Binding                              | `small` | `small`, `medium`, or `large`. Each cloud maps it to its own instance class and storage. For example, `small` on AWS is `db.t4g.small` with 32 GiB |
+
+### Outputs
+
+`postgres-crossplane` publishes `host`, `port`, `database`, `username`, and `password`. `redis-crossplane` publishes `host`, `port`, and `password`. The host, port, and names come from the composite resource's status once the cloud service is reachable. The password stays in a Secret that the Composition writes in the data plane, and the `password` output only names that Secret.
+
+These five PostgreSQL outputs have the same names as those of the in-cluster `postgres` type, so a workload binds them the same way:
+
+```yaml
+spec:
+  dependencies:
+    resources:
+      - ref: orders-db
+        envBindings:
+          host: DB_HOST
+          port: DB_PORT
+          database: DB_NAME
+          username: DB_USER
+          password: DB_PASSWORD
+```
+
+### What to Expect
+
+- The binding stays not Ready until Crossplane reports the composite resource Ready, and workloads that depend on the Resource wait for it. In the module's tests, a new database took about ten minutes to reach the workload on Azure and about eleven minutes on AWS.
+- Deleting a binding deletes the cloud database or cache in that environment, because the ResourceTypes set `retainPolicy` to `Delete`. On AWS, the database's automated backups go with it, and no final snapshot is taken. Set [`retainPolicy: Retain`](./resource-types.md#retainpolicy) on the bindings of environments whose data matters.
+- On AWS, the databases and caches are created in the data plane's VPC, in its private subnets, with no public endpoint. On Azure, they have public endpoints: the PostgreSQL server admits the sources in the firewall rules you configure, and the Redis cache has no network restrictions.
+
+### Set It Up
+
+The [module README](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/README.md) covers the installation. On each data plane, you install Crossplane and the module's composition functions, grant the OpenChoreo cluster agent access to the module's composite resources, apply the composite resource definitions, and set up the cloud by following its guide:
+
+- [AWS](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/aws/README.md), where the Crossplane providers authenticate with EKS Pod Identity.
+- [Azure](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/azure/README.md), where they authenticate with AKS workload identity.
+- [GCP](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/gcp/README.md).
+
+Then apply the ResourceTypes on the control plane. To scale, tune, or upgrade a database after it is provisioned, follow [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx).
+
+## Self-Hosted Language Model
+
+The `ollama-cpu` sample type runs [Ollama](https://ollama.com) in the data plane on CPU nodes and serves a model through Ollama's OpenAI-compatible API. Workloads read the model's address from the same environment variables they would use for a hosted provider such as OpenAI, so application code doesn't change when the model moves.
+
+### What It Creates
+
+For each environment:
+
+- A StatefulSet with one Ollama pod. An init container downloads the model before the server starts.
+- A Service on port `11434`, reachable only inside the cluster.
+- A PersistentVolumeClaim for downloaded models, only when `persistenceEnabled` is `true`. Otherwise the pod downloads the model again each time it restarts.
+
+CPU inference is slow. A model with 0.5B to 1B parameters takes a few seconds per answer, and models above about 3B parameters are usually too slow to be useful.
+
+### Settings
+
+| Field                | Set on   | Default        | Purpose                                                                                                             |
+| :------------------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------ |
+| `model`              | Resource | `qwen2.5:0.5b` | Model tag from the [Ollama library](https://ollama.com/library), such as `llama3.2:1b` or `gemma3:1b`               |
+| `cpu`                | Binding  | `"1"`          | CPU request. No CPU limit is set, because a limit only slows inference down                                         |
+| `memory`             | Binding  | `2Gi`          | Memory request and limit. A 1B model needs about `2Gi`, and a 3B model about `4Gi`                                  |
+| `contextLength`      | Binding  | `4096`         | Maximum context window in tokens, prompt and answer together. A larger window uses more memory                      |
+| `persistenceEnabled` | Binding  | `false`        | Keep downloaded models on a PVC. Set it before the first deployment, for the same reason as for the `postgres` type |
+| `storageSize`        | Binding  | `5Gi`          | Size of the PVC, when persistence is on                                                                             |
+| `storageClassName`   | Binding  | `""`           | Storage class of the PVC, when persistence is on. Empty uses the cluster default                                    |
+
+### Outputs
+
+| Output         | Value                                                                                 |
+| :------------- | :------------------------------------------------------------------------------------ |
+| `baseURL`      | `http://<name>.<namespace>.svc.cluster.local:11434/v1`, for OpenAI-compatible clients |
+| `model`        | The model name to send in each request                                                |
+| `host`, `port` | The Service's address, for clients that build their own URL                           |
+
+OpenAI SDKs read `OPENAI_BASE_URL` on their own:
+
+```yaml
+spec:
+  dependencies:
+    resources:
+      - ref: demo-llm
+        envBindings:
+          baseURL: OPENAI_BASE_URL
+          model: LLM_MODEL
+```
+
+## Hosted Language Model
+
+The `external-llm` sample type connects workloads to a model that runs outside OpenChoreo, such as OpenAI, or a vLLM or LiteLLM server on your own network. It deploys nothing for the model. It copies the API key from the platform secret store into the data plane and publishes the base URL, the model, and a reference to the key as outputs.
+
+### What It Creates
+
+For each environment, one ExternalSecret. It reads the API key through the data plane's ClusterSecretStore and writes it to a Secret in the environment's data plane namespace. The binding turns Ready once the key has synced, and stays not Ready while the key is missing from the secret store. Store the key first, as [Secret Management](./secret-management.mdx) describes.
+
+### Settings
+
+| Field                  | Set on   | Default                     | Purpose                                                                                                                           |
+| :--------------------- | :------- | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| `baseURL`              | Resource | `https://api.openai.com/v1` | Base URL of the API, including the version path                                                                                   |
+| `model`                | Resource | None, required              | Model name to send in each request, such as `gpt-5-mini`                                                                          |
+| `apiKeySecretKey`      | Binding  | None, required              | Key in the secret store that holds the API key. Use a different key per environment to keep development and production keys apart |
+| `apiKeySecretProperty` | Binding  | `value`                     | Property of that secret that holds the API key                                                                                    |
+
+### Outputs
+
+| Output    | Value                                                                                                   |
+| :-------- | :------------------------------------------------------------------------------------------------------ |
+| `baseURL` | The base URL, for OpenAI-compatible clients                                                             |
+| `model`   | The model name to send in each request                                                                  |
+| `apiKey`  | A reference to the data plane Secret that holds the key. The key itself never reaches the control plane |
+
+OpenAI SDKs read `OPENAI_BASE_URL` and `OPENAI_API_KEY` on their own:
+
+```yaml
+spec:
+  dependencies:
+    resources:
+      - ref: external-llm
+        envBindings:
+          baseURL: OPENAI_BASE_URL
+          model: LLM_MODEL
+          apiKey: OPENAI_API_KEY
+```
+
+Ready only means that the key has synced. Nothing calls the provider, so a wrong `baseURL`, an unknown `model`, or a revoked key shows up only on the first request.
+
+`ollama-cpu` and `external-llm` publish the same `baseURL` and `model` outputs, so a workload switches between a self-hosted and a hosted model by changing `ref`. When it switches to `ollama-cpu`, remove the `apiKey` line from `envBindings`, because a binding to an output that the Resource doesn't have keeps the whole dependency pending. Set `OPENAI_API_KEY` to any value as a plain environment variable instead, because OpenAI SDKs fail when it is missing.
+
+## Related Resources
+
+- [Authoring ResourceTypes](./resource-types.md) — Write a ResourceType for infrastructure not covered here
+- [Resource Dependencies (developer guide)](../developer-guide/dependencies/resources.md) — How developers bind Resource outputs into containers
+- [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx) — Scale, tune, and upgrade a database provisioned through Crossplane
+- [Secret Management](./secret-management.mdx) — Set up the secret store that the `external-llm` type reads from
+- [Examples Catalog](../getting-started/examples-catalog.mdx) — All OpenChoreo samples
