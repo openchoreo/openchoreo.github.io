@@ -14,7 +14,7 @@ export default function HomepageHero(): ReactNode {
     <section className={styles.hero} data-section-bg="white">
       <div className={`container ${styles.heroContent}`}>
         <ThemedImage
-          alt="OpenChoreo Logo"
+          alt="OpenRiti Logo"
           className={styles.heroLogo}
           sources={{
             light: useBaseUrl("/img/openchoreo-logo.svg"),
@@ -23,7 +23,7 @@ export default function HomepageHero(): ReactNode {
         />
 
         <h1 className={styles.heroTagline}>
-          Build your internal developer platform with OpenChoreo
+          Build your internal developer platform with OpenRiti
         </h1>
         <p className={styles.heroSubtitle}>
           Go from zero to platform, or take what you have further.
@@ -31,14 +31,18 @@ export default function HomepageHero(): ReactNode {
           One IDP for humans and agents.
         </p>
 
-        <a
-          className={styles.heroCncf}
-          href="https://www.cncf.io/projects/openchoreo/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>A CNCF Sandbox Project</span>
-        </a>
+        <p className={styles.heroMeta}>
+          <span>Formerly OpenChoreo</span>
+          <span aria-hidden="true">·</span>
+          <a
+            className={styles.heroCncf}
+            href="https://www.cncf.io/projects/openchoreo/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>A CNCF Sandbox Project</span>
+          </a>
+        </p>
 
         {/* Call-to-action buttons */}
         <div className={styles.heroButtons}>
@@ -50,7 +54,7 @@ export default function HomepageHero(): ReactNode {
           </Button>
           <Button
             className={styles.heroButton}
-            to="https://openchoreo.dev/docs/"
+            to="/docs/"
           >
             Documentation
           </Button>

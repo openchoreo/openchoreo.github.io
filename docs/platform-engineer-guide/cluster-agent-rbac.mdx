@@ -6,7 +6,7 @@ sidebar_position: 7
 
 # Cluster Agent RBAC Configuration
 
-The cluster agent in OpenChoreo's data plane, workflow plane, and observability plane requires specific Kubernetes permissions to manage resources. By default, the cluster agent has permissions to manage OpenChoreo's built-in custom resources. However, if you need the cluster agent to manage additional custom resources (CRDs) that are not provided by OpenChoreo, you must grant additional RBAC permissions.
+The cluster agent in OpenRiti's data plane, workflow plane, and observability plane requires specific Kubernetes permissions to manage resources. By default, the cluster agent has permissions to manage OpenRiti's built-in custom resources. However, if you need the cluster agent to manage additional custom resources (CRDs) that are not provided by OpenRiti, you must grant additional RBAC permissions.
 
 ## Overview
 
@@ -21,7 +21,7 @@ Both the service account name and namespace can be customized via Helm values du
 You need to configure additional RBAC permissions if:
 
 - You're deploying components that use third-party custom resources (e.g., Istio VirtualServices, Knative Services, etc.)
-- Your workloads require the cluster agent to create, update, or manage CRDs that are not part of the OpenChoreo installation
+- Your workloads require the cluster agent to create, update, or manage CRDs that are not part of the OpenRiti installation
 - You receive permission errors in cluster agent logs indicating missing RBAC privileges
 - Your [release resource tree rules](./resource-tree-rules.mdx) name kinds the cluster agent cannot read
 
@@ -52,7 +52,7 @@ cannot create resource "customresources" in API group "example.com"
 
 ### Step 2: Create Additional ClusterRole
 
-Create a new `ClusterRole` with the required permissions. This keeps your custom permissions separate from the default OpenChoreo ClusterRole, making upgrades easier.
+Create a new `ClusterRole` with the required permissions. This keeps your custom permissions separate from the default OpenRiti ClusterRole, making upgrades easier.
 
 :::tip
 Ensure you use standard ASCII spaces for YAML indentation. Copy-pasting may introduce non-breaking spaces that cause kubectl parsing errors.
@@ -223,11 +223,11 @@ rules:
 
 1. **Principle of Least Privilege**: Only grant the minimum permissions required for your use case. Avoid using wildcards (`*`) for `apiGroups`, `resources`, or `verbs` unless absolutely necessary.
 
-2. **Separate ClusterRoles**: Keep custom permissions in separate `ClusterRole` resources rather than modifying the default OpenChoreo ClusterRole. This prevents your changes from being overwritten during Helm upgrades.
+2. **Separate ClusterRoles**: Keep custom permissions in separate `ClusterRole` resources rather than modifying the default OpenRiti ClusterRole. This prevents your changes from being overwritten during Helm upgrades.
 
 3. **Documentation**: Document which custom resources require additional permissions and why, to help with troubleshooting and maintenance.
 
-4. **Version Control**: Store your RBAC configuration files in version control alongside your OpenChoreo deployment manifests.
+4. **Version Control**: Store your RBAC configuration files in version control alongside your OpenRiti deployment manifests.
 
 5. **Testing**: Test permission changes in a non-production environment first to ensure they work as expected and don't grant excessive privileges.
 

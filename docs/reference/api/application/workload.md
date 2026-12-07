@@ -5,7 +5,7 @@ description: Runtime specification for a Component, including containers, endpoi
 
 # Workload
 
-A Workload defines the runtime specification for a Component in OpenChoreo, including container configuration,
+A Workload defines the runtime specification for a Component in OpenRiti, including container configuration,
 network endpoints, and dependencies on other services. It represents the actual deployment characteristics of a
 component, specifying the container to run, what ports to expose, and what dependencies to inject. Workloads are
 created automatically by build processes or can be defined manually for pre-built images.

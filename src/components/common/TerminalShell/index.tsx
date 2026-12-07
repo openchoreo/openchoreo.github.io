@@ -23,7 +23,7 @@ export default function TerminalShell({
           <span />
           <span />
         </div>
-        <div className={styles.title}>Claude Code, Codex, OpenCode, Gemini connected to OpenChoreo MCP Servers</div>
+        <div className={styles.title}>Claude Code, Codex, OpenCode, Gemini connected to OpenRiti MCP Servers</div>
       </div>
       <div className={clsx(styles.body, bodyClassName)}>{children}</div>
     </div>

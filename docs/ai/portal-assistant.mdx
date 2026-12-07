@@ -1,6 +1,6 @@
 ---
 title: Portal Assistant
-description: Configure the Portal Assistant in OpenChoreo for AI-powered chat over your platform and runtime telemetry.
+description: Configure the Portal Assistant in OpenRiti for AI-powered chat over your platform and runtime telemetry.
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -11,14 +11,14 @@ import PortalRequired from "../_partials/_portal-required.mdx";
 
 <PortalRequired />
 
-The Portal Assistant is an AI-powered, chat assistant for OpenChoreo. The Portal Assistant is read-only by contract. It can list, get, and query — it cannot create, update, delete, or trigger anything. Write-style requests are politely declined.
+The Portal Assistant is an AI-powered, chat assistant for OpenRiti. The Portal Assistant is read-only by contract. It can list, get, and query — it cannot create, update, delete, or trigger anything. Write-style requests are politely declined.
 
 ## Prerequisites
 
 Before enabling the Portal Assistant, ensure the following:
 
-- OpenChoreo Control Plane installed (this is where the Portal Assistant runs).
-- OpenChoreo Observability Plane installed if you want runtime-debug answers (the Portal Assistant's "what's going wrong in my logs?" path calls the Observer MCP).
+- OpenRiti Control Plane installed (this is where the Portal Assistant runs).
+- OpenRiti Observability Plane installed if you want runtime-debug answers (the Portal Assistant's "what's going wrong in my logs?" path calls the Observer MCP).
 - Backstage deployed and reachable — the Portal Assistant is a backend; users interact with it through Backstage's chat drawer.
 - An LLM API key from OpenAI (support for other providers coming soon)
 - (Optional) The [SRE Agent](./sre-agent.mdx) deployed if you want Tier-2 deep analysis from inside a chat.
@@ -107,7 +107,7 @@ If your Observer or SRE Agent live outside the cluster, also point the Portal As
 --set portalAssistant.config.rcaAgentApiUrl=http://rca-agent.example.com:11080
 ```
 
-When `rcaAgentApiUrl` is empty, the Portal Assistant simply does not register the SRE Agent MCP — chat keeps working with just the OpenChoreo + Observability tools.
+When `rcaAgentApiUrl` is empty, the Portal Assistant simply does not register the SRE Agent MCP — chat keeps working with just the OpenRiti + Observability tools.
 
 ### Step 3: Wire Backstage to call the Portal Assistant
 
@@ -175,7 +175,7 @@ With the feature flag enabled, the Portal Assistant surfaces from two places in 
 <details>
 <summary><strong>Exposing the Portal Assistant externally via HTTPRoute</strong></summary>
 
-By default, the Portal Assistant is only reachable in-cluster. To expose `/api/v1alpha1/portal-assistant/*` through the OpenChoreo Gateway, set a hostname:
+By default, the Portal Assistant is only reachable in-cluster. To expose `/api/v1alpha1/portal-assistant/*` through the OpenRiti Gateway, set a hostname:
 
 ```bash
 helm upgrade --install openchoreo-control-plane \
@@ -192,7 +192,7 @@ The chart renders an `HTTPRoute` for `/chat` (with `backendRequest: 450s` to all
 <details id="authentication-and-authorization">
 <summary><strong>Authentication and Authorization (External IdP)</strong></summary>
 
-By default, OpenChoreo configures ThunderID as the identity provider for the Portal Assistant with a pre-configured OAuth client (`openchoreo-backstage-client`) bound to the `backstage-catalog-reader` role — which is granted the `portal-assistant:invoke` action. Chat requests originate from Backstage with the end user's JWT; the Portal Assistant validates the JWT against the ThunderID JWKS and forwards it verbatim to the MCP servers, so the per-tool authorization is end-user scoped, not service-account scoped.
+By default, OpenRiti configures ThunderID as the identity provider for the Portal Assistant with a pre-configured OAuth client (`openchoreo-backstage-client`) bound to the `backstage-catalog-reader` role — which is granted the `portal-assistant:invoke` action. Chat requests originate from Backstage with the end user's JWT; the Portal Assistant validates the JWT against the ThunderID JWKS and forwards it verbatim to the MCP servers, so the per-tool authorization is end-user scoped, not service-account scoped.
 
 If you are using an external identity provider, configure the JWKS / issuer / audience on the Portal Assistant via the standard control-plane security values:
 
@@ -244,7 +244,7 @@ See [Identity Provider Configuration](../platform-engineer-guide/identity-config
 <details>
 <summary><strong>Subject types</strong></summary>
 
-The Portal Assistant decides which subject a request comes from using the same rules as the OpenChoreo API. The chart renders them from `openchoreoApi.config.security.subjects` into a `portal-assistant-auth-config` ConfigMap, mounted at `/etc/openchoreo/auth-config.yaml`.
+The Portal Assistant decides which subject a request comes from using the same rules as the OpenRiti API. The chart renders them from `openchoreoApi.config.security.subjects` into a `portal-assistant-auth-config` ConfigMap, mounted at `/etc/openchoreo/auth-config.yaml`.
 
 To change the claim a subject type is matched on, edit those values. For example, to match service accounts on `sub` instead of `client_id`:
 
@@ -260,6 +260,6 @@ openchoreoApi:
                 claim: "sub"
 ```
 
-The same values drive the OpenChoreo API, so the assistant and the API cannot disagree about who a caller is. See [Authorization](../platform-engineer-guide/authorization.md#subject-types).
+The same values drive the OpenRiti API, so the assistant and the API cannot disagree about who a caller is. See [Authorization](../platform-engineer-guide/authorization.md#subject-types).
 
 </details>

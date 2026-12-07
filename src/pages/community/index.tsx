@@ -22,7 +22,7 @@ const PAST_PREVIEW_COUNT = 3;
 const channels = [
   {
     title: 'Slack',
-    description: 'CNCF Slack - #openchoreo',
+    description: 'CNCF Slack - #openriti',
     cta: 'Join',
     href: '/slack',
     icon: SlackIcon,
@@ -184,14 +184,14 @@ export default function Community(): React.JSX.Element {
   return (
     <Layout
       title='Community'
-      description='Join the OpenChoreo community, explore events and resources, and help shape the project.'
+      description='Join the OpenRiti community, explore events and resources, and help shape the project.'
     >
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.container}>
             <h1>Community</h1>
             <p>
-              OpenChoreo is an open-source project driven by its community.
+              OpenRiti is an open-source project driven by its community.
               Learn, contribute, share your experiences, and collaborate with
               platform engineers from around the world.
             </p>
@@ -201,7 +201,7 @@ export default function Community(): React.JSX.Element {
           <div className={styles.container}>
             <h2>Events</h2>
             <p className={styles.sectionLead}>
-              Join the OpenChoreo community online and in person.
+              Join the OpenRiti community online and in person.
             </p>
 
             <div className={styles.filters} aria-label='Event filters'>
@@ -328,7 +328,7 @@ export default function Community(): React.JSX.Element {
           <div className={styles.container}>
             <h2>Resources</h2>
             <p className={styles.sectionLead}>
-              Help spread the word about OpenChoreo using community resources.
+              Help spread the word about OpenRiti using community resources.
             </p>
 
             <div className={styles.resourceMinimalGrid}>
@@ -362,7 +362,7 @@ export default function Community(): React.JSX.Element {
                 </div>
 
                 <p>
-                  Want to speak at a meetup or conference about OpenChoreo? Get
+                  Want to speak at a meetup or conference about OpenRiti? Get
                   assistance from the core team and get featured in our
                   community.
                 </p>
@@ -444,7 +444,7 @@ export default function Community(): React.JSX.Element {
               <div>
                 <h2>Adopters</h2>
                 <p className={styles.sectionLead}>
-                  See who's building with OpenChoreo and add your organization
+                  See who's building with OpenRiti and add your organization
                   to the list.
                 </p>
               </div>
@@ -452,7 +452,7 @@ export default function Community(): React.JSX.Element {
 
             <article className={styles.adoptersCard}>
               <div className={styles.adoptersContent}>
-                <h3>Using OpenChoreo?</h3>
+                <h3>Using OpenRiti?</h3>
                 <p>
                   Whether you're running it in production, piloting it, or just
                   exploring, we'd love to have you in the community.

@@ -22,7 +22,7 @@ const sidebars: SidebarsConfig = {
         {
           type: "doc",
           id: "overview/what-is-openchoreo",
-          label: "What is OpenChoreo",
+          label: "What is OpenRiti",
         },
         {
           type: "doc",
@@ -39,7 +39,7 @@ const sidebars: SidebarsConfig = {
         type: "generated-index",
         title: "Get Started",
         description:
-          "Choose the Quick Start to try OpenChoreo with just Docker, or install it on your own Kubernetes cluster",
+          "Choose the Quick Start to try OpenRiti with just Docker, or install it on your own Kubernetes cluster",
       },
       items: [
         "getting-started/quick-start-guide",
@@ -69,7 +69,7 @@ const sidebars: SidebarsConfig = {
         type: "generated-index",
         title: "Concepts",
         description:
-          "Understand the fundamental abstractions and relationships in OpenChoreo",
+          "Understand the fundamental abstractions and relationships in OpenRiti",
       },
       items: [
         "concepts/developer-abstractions",
@@ -92,7 +92,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "Platform Setup",
           description:
-            "Install, configure, and connect your OpenChoreo infrastructure",
+            "Install, configure, and connect your OpenRiti infrastructure",
           items: [
             "platform-engineer-guide/deployment-topology",
             "platform-engineer-guide/production-sizing",
@@ -111,7 +111,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "Developer Portal",
           description:
-            "Configure the bundled Backstage portal, or install the OpenChoreo plugins into your own Backstage app",
+            "Configure the bundled Backstage portal, or install the OpenRiti plugins into your own Backstage app",
           link: {
             type: "doc",
             id: "platform-engineer-guide/backstage-plugins/overview",
@@ -305,7 +305,7 @@ const sidebars: SidebarsConfig = {
         {
           type: "category",
           label: "Modules",
-          description: "Extend OpenChoreo with pluggable modules",
+          description: "Extend OpenRiti with pluggable modules",
           items: [
             "platform-engineer-guide/modules/overview",
             {
@@ -333,12 +333,12 @@ const sidebars: SidebarsConfig = {
               type: "category",
               label: "Upgrades",
               description:
-                "Upgrade policy and per-version upgrade guides for OpenChoreo",
+                "Upgrade policy and per-version upgrade guides for OpenRiti",
               link: {
                 type: "generated-index",
                 title: "Upgrades",
                 description:
-                  "Upgrade policy and per-version upgrade guides for OpenChoreo",
+                  "Upgrade policy and per-version upgrade guides for OpenRiti",
               },
               items: [
                 "platform-engineer-guide/upgrades/overview",
@@ -365,7 +365,7 @@ const sidebars: SidebarsConfig = {
       link: {
         type: "generated-index",
         title: "Developer Guide",
-        description: "Build, deploy, and operate applications on OpenChoreo",
+        description: "Build, deploy, and operate applications on OpenRiti",
       },
       items: [
         {
@@ -496,14 +496,14 @@ const sidebars: SidebarsConfig = {
         type: "generated-index",
         title: "Working with AI",
         description:
-          "AI assistants, MCP servers, and built-in agents for OpenChoreo",
+          "AI assistants, MCP servers, and built-in agents for OpenRiti",
       },
       items: [
         { type: "doc", id: "ai/overview", label: "Overview" },
         {
           type: "category",
           label: "MCP Servers",
-          description: "Connect AI assistants to OpenChoreo via MCP",
+          description: "Connect AI assistants to OpenRiti via MCP",
           items: ["ai/mcp-servers", "ai/mcp-prompt-scenarios"],
         },
         {
@@ -528,7 +528,7 @@ const sidebars: SidebarsConfig = {
         {
           type: "category",
           label: "Helm Charts",
-          description: "Configuration reference for OpenChoreo Helm charts",
+          description: "Configuration reference for OpenRiti Helm charts",
           link: {
             type: "generated-index",
             title: "Helm Charts",
@@ -544,7 +544,7 @@ const sidebars: SidebarsConfig = {
           type: "category",
           label: "API Reference",
           description:
-            "Kubernetes CRD specifications for all OpenChoreo resources",
+            "Kubernetes CRD specifications for all OpenRiti resources",
           link: {
             type: "generated-index",
             title: "API Reference",

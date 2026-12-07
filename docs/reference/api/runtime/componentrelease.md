@@ -5,7 +5,7 @@ description: Immutable snapshot of a component configuration for reproducible de
 
 # ComponentRelease
 
-A ComponentRelease represents an immutable snapshot of a component's configuration at a specific point in time in OpenChoreo. It captures the complete component specification including the ComponentType, Traits, parameters, and Workload template with the built image. ComponentReleases ensure reproducibility and enable rollback by preserving the exact state of a component when it was released.
+A ComponentRelease represents an immutable snapshot of a component's configuration at a specific point in time in OpenRiti. It captures the complete component specification including the ComponentType, Traits, parameters, and Workload template with the built image. ComponentReleases ensure reproducibility and enable rollback by preserving the exact state of a component when it was released.
 
 ## API Version
 

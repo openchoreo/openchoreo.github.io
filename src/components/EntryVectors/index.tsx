@@ -34,7 +34,7 @@ const valueProps: ValueProp[] = [
   {
     title: "Design golden paths for humans and agents",
     description:
-      "Turn platform best practices into reusable, governed, self-service workflows. Assemble OpenChoreo’s platform primitives and developer abstractions into golden paths for humans and AI agents.",
+      "Turn platform best practices into reusable, governed, self-service workflows. Assemble OpenRiti’s platform primitives and developer abstractions into golden paths for humans and AI agents.",
     icon: Route,
   },
   {
@@ -46,7 +46,7 @@ const valueProps: ValueProp[] = [
   {
     title: "A platform architecture that you can extend, scale and maintain",
     description:
-      "Adopt OpenChoreo incrementally and integrate with what you already have. Its modular, API-first architecture lets you evolve your tooling and scale from a single cluster to multi-cloud and hybrid-cloud environments.",
+      "Adopt OpenRiti incrementally and integrate with what you already have. Its modular, API-first architecture lets you evolve your tooling and scale from a single cluster to multi-cloud and hybrid-cloud environments.",
     icon: Blocks,
   },
   {
@@ -81,10 +81,10 @@ export default function EntryVectors(): ReactNode {
     <section
       className={styles.section}
       data-section-bg="white"
-      aria-label="Why OpenChoreo"
+      aria-label="Why OpenRiti"
     >
       <div className="container">
-        <SectionHeader title="What do you get with OpenChoreo?" />
+        <SectionHeader title="What do you get with OpenRiti?" />
         <div className={styles.grid}>
           {valueProps.map((item) => (
             <ValuePropTile key={item.title} item={item} />

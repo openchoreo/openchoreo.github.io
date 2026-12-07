@@ -159,7 +159,7 @@ Logs, events, metrics, traces, alerts, incidents, [delivery metrics](../../platf
 
 Each log record from the Observer API names its line in `metadata.releaseLineName` and `metadata.releaseLineUid`, and leaves both out for the main line. When the Logs tab of a component or a project covers more than one line, it adds a Release Line column, which you can turn off under Selected Fields. On a project's Logs tab, clicking the component name in a log entry opens the component's Logs tab filtered to the line that wrote the log entry.
 
-Wirelogs of a component cover only its main line. The OpenChoreo API's wirelogs stream takes a `releaseLine` or `allReleaseLines=true` next to the `component`, and the portal's Wirelogs tab has the same Release line filter. When the tab streams every line, it labels each of the component's pods with its line.
+Wirelogs of a component cover only its main line. The OpenRiti API's wirelogs stream takes a `releaseLine` or `allReleaseLines=true` next to the `component`, and the portal's Wirelogs tab has the same Release line filter. When the tab streams every line, it labels each of the component's pods with its line.
 
 In a GitOps repository, `occ componentrelease generate` and `occ releasebinding generate` with `--all` or `--project` cover every line of each component. With `--component`, they cover its main line, or the line that `--release-line` names. See the [CLI Reference](../../reference/cli-reference.md#componentrelease-generate).
 

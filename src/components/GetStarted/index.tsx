@@ -20,16 +20,16 @@ interface InstallOption {
 
 /**
  * Installation options data
- * We define two ways to get started with OpenChoreo
+ * We define two ways to get started with OpenRiti
  */
 const installOptions: InstallOption[] = [
   {
     title: "Quick start",
-    subtitle: "Run OpenChoreo locally with a single command.",
+    subtitle: "Run OpenRiti locally with a single command.",
     features: [
       "Comes with everything preinstalled.",
       "Safe to explore and easy to clean up when you're done.",
-      "~10 minutes to a hands-on experience with OpenChoreo.",
+      "~10 minutes to a hands-on experience with OpenRiti.",
     ],
     buttonText: "Quick Start Guide",
     buttonLink: "/docs/getting-started/quick-start-guide/",
@@ -37,7 +37,7 @@ const installOptions: InstallOption[] = [
   },
   {
     title: "Install on your cluster",
-    subtitle: "Set up OpenChoreo on your own Kubernetes cluster.",
+    subtitle: "Set up OpenRiti on your own Kubernetes cluster.",
     features: [
       "Use Helm to install the Control, Data, Workflow and Observability Planes.",
       "Works with k3d locally, or on any Kubernetes cluster (cloud or on-premise).",
@@ -76,13 +76,13 @@ function InstallCard({ option }: { option: InstallOption }) {
 
 /**
  * Main GetStarted Component
- * Renders the "Get started with OpenChoreo" section
+ * Renders the "Get started with OpenRiti" section
  */
 export default function GetStarted(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
-        <SectionHeader title="Get started with OpenChoreo"/>
+        <SectionHeader title="Get started with OpenRiti"/>
 
         {/* Installation Cards Grid */}
         <div className={styles.grid}>

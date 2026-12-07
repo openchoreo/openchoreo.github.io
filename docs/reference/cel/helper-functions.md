@@ -668,7 +668,7 @@ rules: >-
 
 - Returns a CEL optional, not a plain list, so always unwrap with `.orValue([])` or `.hasValue()`/`.value()`.
 - Reads from `workload.endpoints[endpointName].schema`; an endpoint with no schema yields an empty list.
-- Complete, runnable ComponentType examples ship in the OpenChoreo repo under `samples/component-types/component-grpc-service/` and `samples/component-types/component-http-openapi-service/`.
+- Complete, runnable ComponentType examples ship in the OpenRiti repo under `samples/component-types/component-grpc-service/` and `samples/component-types/component-http-openapi-service/`.
 
 ## Common Usage Patterns
 

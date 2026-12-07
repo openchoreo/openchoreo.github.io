@@ -5,7 +5,7 @@ description: Logical boundary for organizing related components, services, and r
 
 # Project
 
-A Project represents a cloud-native application composed of multiple components in OpenChoreo. It serves as the
+A Project represents a cloud-native application composed of multiple components in OpenRiti. It serves as the
 fundamental unit of isolation and provides a logical boundary for organizing related components, services, and
 resources.
 
@@ -36,7 +36,7 @@ metadata:
 | `parameters`            | object                                          | No       | -       | Project-level values validated against the referenced type's `parameters` schema and inlined into each ProjectRelease snapshot                                                  |
 
 :::note
-`type` is immutable after creation. The Project controller automatically cuts a new [ProjectRelease](../runtime/projectrelease.md) whenever the inlined type snapshot or the `parameters` values change. Projects created through the OpenChoreo API or the Backstage UI default `type` to the platform's `default` ClusterProjectType when no type is chosen; manifests applied directly must set it.
+`type` is immutable after creation. The Project controller automatically cuts a new [ProjectRelease](../runtime/projectrelease.md) whenever the inlined type snapshot or the `parameters` values change. Projects created through the OpenRiti API or the Backstage UI default `type` to the platform's `default` ClusterProjectType when no type is chosen; manifests applied directly must set it.
 :::
 
 ### DeploymentPipelineRef

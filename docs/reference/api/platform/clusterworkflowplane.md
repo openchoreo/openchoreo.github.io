@@ -5,9 +5,9 @@ description: Cluster-scoped Kubernetes workflow plane shared across namespaces t
 
 # ClusterWorkflowPlane
 
-A ClusterWorkflowPlane is a cluster-scoped variant of [WorkflowPlane](./workflowplane.md) that represents the infrastructure layer responsible for executing workflow workloads in OpenChoreo. Unlike the namespace-scoped WorkflowPlane, a ClusterWorkflowPlane is a cluster-scoped resource, making it suitable for shared workflow plane infrastructure scenarios.
+A ClusterWorkflowPlane is a cluster-scoped variant of [WorkflowPlane](./workflowplane.md) that represents the infrastructure layer responsible for executing workflow workloads in OpenRiti. Unlike the namespace-scoped WorkflowPlane, a ClusterWorkflowPlane is a cluster-scoped resource, making it suitable for shared workflow plane infrastructure scenarios.
 
-OpenChoreo uses **agent-based communication** where the control plane communicates with the workflow plane cluster through a WebSocket agent running in the ClusterWorkflowPlane cluster. The cluster agent establishes a secure WebSocket connection to the control plane's cluster gateway.
+OpenRiti uses **agent-based communication** where the control plane communicates with the workflow plane cluster through a WebSocket agent running in the ClusterWorkflowPlane cluster. The cluster agent establishes a secure WebSocket connection to the control plane's cluster gateway.
 
 ## API Version
 

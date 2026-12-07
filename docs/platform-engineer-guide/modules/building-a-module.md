@@ -1,49 +1,49 @@
 ---
 title: Building a Module
-description: A guide for module authors on how to create, package, and contribute new modules to extend OpenChoreo's platform capabilities.
+description: A guide for module authors on how to create, package, and contribute new modules to extend OpenRiti's platform capabilities.
 sidebar_position: 2
 ---
 
 # Building a Module
 
-This guide is for platform engineers and community contributors who want to build a new module for OpenChoreo. As described in the [Modules overview](../overview), there are two types of modules: **OpenChoreo Modules** and **Curated Backstage Modules**. The process for building each is different.
+This guide is for platform engineers and community contributors who want to build a new module for OpenRiti. As described in the [Modules overview](../overview), there are two types of modules: **OpenRiti Modules** and **Curated Backstage Modules**. The process for building each is different.
 
 ---
 
-## Building an OpenChoreo Module
+## Building an OpenRiti Module
 
-OpenChoreo Modules extend the platform runtime at one of the defined extensibility areas: API Gateway, CI, Observability, or GitOps.
+OpenRiti Modules extend the platform runtime at one of the defined extensibility areas: API Gateway, CI, Observability, or GitOps.
 
 ### Prerequisites
 
-Before building an OpenChoreo module, you should be familiar with:
+Before building an OpenRiti module, you should be familiar with:
 
 - Kubernetes and Helm charts
-- The OpenChoreo [architecture](../../../overview/architecture) and the plane you are targeting
+- The OpenRiti [architecture](../../../overview/architecture) and the plane you are targeting
 - The specific extensibility area your module integrates with (API Gateway, CI, Observability, or GitOps)
 
-### What Is an OpenChoreo Module?
+### What Is an OpenRiti Module?
 
-An OpenChoreo module is a Helm chart that:
+An OpenRiti module is a Helm chart that:
 
 1. **Installs the underlying tool** into the target Kubernetes cluster (data plane, workflow plane, or observability plane).
-2. **Wires it into OpenChoreo integration contracts**, so the control plane and other components can interact with it correctly.
+2. **Wires it into OpenRiti integration contracts**, so the control plane and other components can interact with it correctly.
 3. **Provides documentation** so operators know how to configure and use it.
 
-Modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository and are discoverable through the [OpenChoreo Modules Catalog](/modules).
+Modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository and are discoverable through the [OpenRiti Modules Catalog](/modules).
 
 ### Integration Requirements by Area
 
-Each extensibility area has specific integration requirements that your module must satisfy for OpenChoreo to work with it correctly.
+Each extensibility area has specific integration requirements that your module must satisfy for OpenRiti to work with it correctly.
 
 #### API Gateway Module
 
-An API Gateway module must provide a [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) compliant implementation. OpenChoreo's control plane creates `Gateway` and `HTTPRoute` resources to route traffic, and expects a compatible gateway controller to fulfill them.
+An API Gateway module must provide a [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) compliant implementation. OpenRiti's control plane creates `Gateway` and `HTTPRoute` resources to route traffic, and expects a compatible gateway controller to fulfill them.
 
 **Requirements:**
 
 - Install a `GatewayClass` resource that identifies the gateway implementation.
-- The gateway controller must accept `Gateway` resources and route traffic based on `HTTPRoute` objects created by OpenChoreo.
+- The gateway controller must accept `Gateway` resources and route traffic based on `HTTPRoute` objects created by OpenRiti.
 - Configure the gateway to be installed in the data plane namespace (by default `openchoreo-data-plane`).
 - Document any additional configuration required for TLS termination, external access, and traffic policies.
 
@@ -53,7 +53,7 @@ An API Gateway module must provide a [Kubernetes Gateway API](https://gateway-ap
 
 #### CI Module
 
-OpenChoreo currently uses **[Argo Workflows](https://argoproj.github.io/workflows/)** as its default and only natively supported CI engine. The `Workflow` CRD's `runTemplate` field directly embeds Argo Workflow specs (e.g., `apiVersion: argoproj.io/v1alpha1, kind: Workflow`), and there is no engine-agnostic CI module abstraction yet.
+OpenRiti currently uses **[Argo Workflows](https://argoproj.github.io/workflows/)** as its default and only natively supported CI engine. The `Workflow` CRD's `runTemplate` field directly embeds Argo Workflow specs (e.g., `apiVersion: argoproj.io/v1alpha1, kind: Workflow`), and there is no engine-agnostic CI module abstraction yet.
 
 Building a CI module today means creating `ClusterWorkflow` and `ClusterWorkflowTemplate` resources that define Argo Workflow templates, and installing Argo Workflows into the workflow plane cluster.
 
@@ -73,11 +73,11 @@ Support for alternative workflow engines (e.g., Tekton Pipelines) would require 
 
 #### Observability Modules
 
-There are 3 types of observability modules: logs, metrics, and tracing. Each module integrates a specific observability backend with the OpenChoreo platform.
+There are 3 types of observability modules: logs, metrics, and tracing. Each module integrates a specific observability backend with the OpenRiti platform.
 
 ##### The Adapter Pattern
 
-OpenChoreo uses an **adapter pattern** to decouple the Observer from specific backend implementations. The Observer is the platform component responsible for serving observability data to the rest of the platform (e.g., the Backstage portal and the platform API). Rather than coupling the Observer directly to each backend's native query API, each observability module provides an **adapter** — a lightweight service that translates between the Observer's standardized API and the backend's native interface.
+OpenRiti uses an **adapter pattern** to decouple the Observer from specific backend implementations. The Observer is the platform component responsible for serving observability data to the rest of the platform (e.g., the Backstage portal and the platform API). Rather than coupling the Observer directly to each backend's native query API, each observability module provides an **adapter** — a lightweight service that translates between the Observer's standardized API and the backend's native interface.
 
 ```mermaid
 flowchart LR
@@ -112,7 +112,7 @@ Reference implementation: [observability-logs-openobserve module](https://github
 
 ##### Audit Logs
 
-A logs module can also collect, store and serve OpenChoreo's [audit trail](../observability/audit-logging.mdx). Audit support is optional, but a module that doesn't provide it must say so explicitly.
+A logs module can also collect, store and serve OpenRiti's [audit trail](../observability/audit-logging.mdx). Audit support is optional, but a module that doesn't provide it must say so explicitly.
 
 The logging adapter:
 
@@ -138,7 +138,7 @@ When a module gains audit support, the pull request that adds it updates this ta
 
 ##### Platform Logs
 
-A logs module can also serve [platform logs](../observability/platform-logs.mdx): everything its collector stores, queried by raw Kubernetes coordinates instead of OpenChoreo concepts. Platform logs support is optional, but a module that doesn't provide it must say so explicitly.
+A logs module can also serve [platform logs](../observability/platform-logs.mdx): everything its collector stores, queried by raw Kubernetes coordinates instead of OpenRiti concepts. Platform logs support is optional, but a module that doesn't provide it must say so explicitly.
 
 The logging adapter:
 
@@ -148,7 +148,7 @@ The logging adapter:
 
 The module's collector:
 
-- Keeps the pod's labels on every record, so the `openchoreo.dev/plane` and `openchoreo.dev/plane-id` labels that the OpenChoreo plane charts set can be queried. Label keys vary per pod, so the store must index them without a fixed schema.
+- Keeps the pod's labels on every record, so the `openchoreo.dev/plane` and `openchoreo.dev/plane-id` labels that the OpenRiti plane charts set can be queried. Label keys vary per pod, so the store must index them without a fixed schema.
 - Stamps every record with a cluster name taken from a required, operator-set value (the reference modules use `fluentBitCustomizations.clusterInstance`), and refuses to install without it.
 - Stores platform logs with the container logs, so no separate destination or retention is needed.
 
@@ -271,20 +271,20 @@ The CI pipeline automatically discovers and runs `make unit-test` for every chan
 
 #### GitOps Module
 
-A GitOps module installs a continuous delivery tool that manages workload synchronization from a Git repository. OpenChoreo's controllers produce declarative resource manifests and expect the GitOps engine to apply and reconcile them in the target cluster.
+A GitOps module installs a continuous delivery tool that manages workload synchronization from a Git repository. OpenRiti's controllers produce declarative resource manifests and expect the GitOps engine to apply and reconcile them in the target cluster.
 
 **Requirements:**
 
 - Install the GitOps engine into the target cluster.
 - The engine must support reconciling Kubernetes manifests from a Git repository.
-- Provide a mechanism (CRD or API) through which OpenChoreo can configure sync targets (repository, path, branch, interval).
-- Expose sync status for OpenChoreo to surface to operators.
+- Provide a mechanism (CRD or API) through which OpenRiti can configure sync targets (repository, path, branch, interval).
+- Expose sync status for OpenRiti to surface to operators.
 
 **Reference**: See the [Flux CD getting started guide](../../gitops/overview) for the existing integration pattern.
 
 ---
 
-### Publishing an OpenChoreo Module
+### Publishing an OpenRiti Module
 
 Once your module is ready, follow these steps to publish it.
 
@@ -299,7 +299,7 @@ Fork the [openchoreo/community-modules](https://github.com/openchoreo/community-
 
 #### 2. Add an Entry to the Ecosystem Catalog
 
-To make your module discoverable in the [Ecosystem Catalog](/ecosystem), add an entry to `src/data/marketplace-plugins.json` in the [openchoreo/openchoreo.github.io](https://github.com/openchoreo/openchoreo.github.io) repository:
+To make your module discoverable in the [Ecosystem Catalog](/ecosystem), add an entry to `src/data/marketplace-plugins.json` in the [openriti-platform/openriti-platform.github.io](https://github.com/openriti-platform/openriti-platform.github.io) repository:
 
 ```json
 {
@@ -333,20 +333,20 @@ To make your module discoverable in the [Ecosystem Catalog](/ecosystem), add an 
 
 #### 3. Write Documentation
 
-If your module requires configuration steps beyond Helm chart installation, contribute a documentation page to the [openchoreo/openchoreo.github.io](https://github.com/openchoreo/openchoreo.github.io) repository under `docs/platform-engineer-guide/`.
+If your module requires configuration steps beyond Helm chart installation, contribute a documentation page to the [openriti-platform/openriti-platform.github.io](https://github.com/openriti-platform/openriti-platform.github.io) repository under `docs/platform-engineer-guide/`.
 
 At minimum, your module `README.md` should cover:
 
 - Prerequisites and compatibility requirements
 - Installation steps with example Helm values
-- Configuration options for integrating with OpenChoreo
+- Configuration options for integrating with OpenRiti
 - How to verify the module is working correctly
 
 ---
 
 ## Building a Curated Backstage Module
 
-Curated Backstage Modules are Backstage plugins that have been validated and bundled into the OpenChoreo Backstage portal. Because Backstage plugins are compiled into the portal at build time, contributing a Curated Backstage Module requires forking the portal, adding the plugin, and building a custom portal image.
+Curated Backstage Modules are Backstage plugins that have been validated and bundled into the OpenRiti Backstage portal. Because Backstage plugins are compiled into the portal at build time, contributing a Curated Backstage Module requires forking the portal, adding the plugin, and building a custom portal image.
 
 ### Prerequisites
 
@@ -359,7 +359,7 @@ Before building a Curated Backstage Module, you should be familiar with:
 
 ### How Curated Backstage Modules Work
 
-The OpenChoreo Backstage portal is a standard Backstage application that ships with a curated set of plugins pre-installed. To add a new Backstage plugin as a Curated Backstage Module:
+The OpenRiti Backstage portal is a standard Backstage application that ships with a curated set of plugins pre-installed. To add a new Backstage plugin as a Curated Backstage Module:
 
 1. Fork the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository.
 2. Install the desired Backstage plugin package into the portal.
@@ -412,18 +412,18 @@ docker push <your-registry>/<your-org>/backstage:<tag>
 
 #### 5. Deploy the Custom Portal
 
-Update your OpenChoreo Backstage deployment to use the new image. See [Backstage Configuration](../../backstage-configuration) for deployment details.
+Update your OpenRiti Backstage deployment to use the new image. See [Backstage Configuration](../../backstage-configuration) for deployment details.
 
-### Contributing to the OpenChoreo Portal
+### Contributing to the OpenRiti Portal
 
-If you believe a plugin should be included in the official OpenChoreo Backstage portal, open a pull request against the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository with the plugin integrated and a clear description of the use case it addresses.
+If you believe a plugin should be included in the official OpenRiti Backstage portal, open a pull request against the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository with the plugin integrated and a clear description of the use case it addresses.
 
-To make your module visible in the [Ecosystem Catalog](/ecosystem), also add an entry to `src/data/marketplace-plugins.json` in the [openchoreo/openchoreo.github.io](https://github.com/openchoreo/openchoreo.github.io) repository with `"category": "Backstage"`.
+To make your module visible in the [Ecosystem Catalog](/ecosystem), also add an entry to `src/data/marketplace-plugins.json` in the [openriti-platform/openriti-platform.github.io](https://github.com/openriti-platform/openriti-platform.github.io) repository with `"category": "Backstage"`.
 
 ## Getting Help
 
 If you have questions or need feedback on your module:
 
-- Join the [CNCF Slack (#openchoreo)](https://slack.cncf.io/) and reach out.
+- Join the [CNCF Slack (#openriti)](https://slack.cncf.io/) and reach out.
 - Open a [GitHub Discussion](https://github.com/openchoreo/openchoreo/discussions) for design questions or architectural feedback.
 - Browse existing modules in the [community-modules repository](https://github.com/openchoreo/community-modules) for reference implementations.

@@ -1,16 +1,16 @@
 ---
 title: Theming and branding
-description: The OpenChoreo light and dark themes in an external Backstage app, and re-branding them through app-config.
+description: The OpenRiti light and dark themes in an external Backstage app, and re-branding them through app-config.
 sidebar_position: 6
 ---
 
 # Theming and branding
 
-The OpenChoreo light and dark themes ship with the plugins. Any Backstage app that installs `@openchoreo/backstage-plugin` gets them registered automatically, so OpenChoreo surfaces render against the palette they were designed for instead of the stock Backstage one.
+The OpenRiti light and dark themes ship with the plugins. Any Backstage app that installs `@openchoreo/backstage-plugin` gets them registered automatically, so OpenRiti surfaces render against the palette they were designed for instead of the stock Backstage one.
 
 :::info Available from 1.4.0
 
-Before `1.4.0` the themes lived in the unpublished portal package. An external Backstage app on `1.3.x` renders OpenChoreo surfaces against the stock Backstage palette, and `app.branding` has no effect there.
+Before `1.4.0` the themes lived in the unpublished portal package. An external Backstage app on `1.3.x` renders OpenRiti surfaces against the stock Backstage palette, and `app.branding` has no effect there.
 
 :::
 
@@ -18,12 +18,12 @@ Before `1.4.0` the themes lived in the unpublished portal package. An external B
 
 `openChoreoAppModule` registers both themes as `ThemeBlueprint` extensions:
 
-| Extension id                 | Theme            |
-| ---------------------------- | ---------------- |
-| `theme:app/openchoreo-light` | OpenChoreo Light |
-| `theme:app/openchoreo-dark`  | OpenChoreo Dark  |
+| Extension id                 | Theme          |
+| ---------------------------- | -------------- |
+| `theme:app/openchoreo-light` | OpenRiti Light |
+| `theme:app/openchoreo-dark`  | OpenRiti Dark  |
 
-They are **additive** — your own themes stay in the picker, so users see both sets. Backstage's stock themes are `theme:app/light` and `theme:app/dark`; if you want only the OpenChoreo ones, switch the stock pair off (the OpenChoreo portal does exactly this):
+They are **additive** — your own themes stay in the picker, so users see both sets. Backstage's stock themes are `theme:app/light` and `theme:app/dark`; if you want only the OpenRiti ones, switch the stock pair off (the OpenRiti portal does exactly this):
 
 ```yaml title="app-config.yaml"
 app:
@@ -32,11 +32,11 @@ app:
     - theme:app/dark: false
 ```
 
-Either OpenChoreo theme can be turned off the same way — see [Feature discovery](./feature-discovery.mdx#turning-extensions-off).
+Either OpenRiti theme can be turned off the same way — see [Feature discovery](./feature-discovery.mdx#turning-extensions-off).
 
 ## Re-branding through config
 
-`app.branding` lets you re-brand without a fork or a rebuild. Every value is optional; omit the block entirely for the stock OpenChoreo look.
+`app.branding` lets you re-brand without a fork or a rebuild. Every value is optional; omit the block entirely for the stock OpenRiti look.
 
 ```yaml title="app-config.yaml"
 app:
@@ -51,7 +51,7 @@ app:
         primaryColor: "#2dd4bf"
 ```
 
-**What applies where matters.** `theme.light.primaryColor` and `theme.dark.primaryColor` apply anywhere the OpenChoreo themes are registered, including your own Backstage app — they drive the primary palette, links, sidebar selection, header gradients, and graph accents. `name`, `iconLogo`, and `fullLogo` drive the **OpenChoreo portal's** sidebar and sign-in card only; a host that supplies its own app shell will not see them change anything.
+**What applies where matters.** `theme.light.primaryColor` and `theme.dark.primaryColor` apply anywhere the OpenRiti themes are registered, including your own Backstage app — they drive the primary palette, links, sidebar selection, header gradients, and graph accents. `name`, `iconLogo`, and `fullLogo` drive the **OpenRiti portal's** sidebar and sign-in card only; a host that supplies its own app shell will not see them change anything.
 
 This block is unrelated to `app.title` (the browser window title) and `organization.name` (Backstage's org components). There is deliberately no fallback chaining between them, so set whichever you actually mean.
 

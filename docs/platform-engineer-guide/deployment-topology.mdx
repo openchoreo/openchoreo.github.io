@@ -1,16 +1,16 @@
 ---
 title: Deployment Topology
-description: Prerequisites and deployment topology for OpenChoreo in production.
+description: Prerequisites and deployment topology for OpenRiti in production.
 sidebar_position: 1
 ---
 
 # Deployment Topology
 
-OpenChoreo uses a multi-plane architecture that separates concerns between control, runtime, build, and observability. This guide covers the prerequisites, topology options, and how planes connect.
+OpenRiti uses a multi-plane architecture that separates concerns between control, runtime, build, and observability. This guide covers the prerequisites, topology options, and how planes connect.
 
 ## Prerequisites
 
-Before deploying OpenChoreo to production, ensure your environment meets the following requirements.
+Before deploying OpenRiti to production, ensure your environment meets the following requirements.
 
 ### Kubernetes Cluster
 
@@ -31,15 +31,15 @@ For development or testing, a single-node cluster with 8 GB RAM and 4 CPU cores 
 
 Install the following tools on your workstation:
 
-| Tool                                                       | Version | Notes                                                         |
-| ---------------------------------------------------------- | ------- | ------------------------------------------------------------- |
-| [kubectl](https://kubernetes.io/docs/tasks/tools/)         | 1.34+   | Kubernetes CLI                                                |
-| [Helm](https://helm.sh/docs/intro/install/)                | 3.12+   | Package manager                                               |
-| [cert-manager](https://cert-manager.io/docs/installation/) | 1.12+   | Required on all clusters where OpenChoreo planes are deployed |
+| Tool                                                       | Version | Notes                                                       |
+| ---------------------------------------------------------- | ------- | ----------------------------------------------------------- |
+| [kubectl](https://kubernetes.io/docs/tasks/tools/)         | 1.34+   | Kubernetes CLI                                              |
+| [Helm](https://helm.sh/docs/intro/install/)                | 3.12+   | Package manager                                             |
+| [cert-manager](https://cert-manager.io/docs/installation/) | 1.12+   | Required on all clusters where OpenRiti planes are deployed |
 
 ### LoadBalancer Requirements
 
-OpenChoreo services require LoadBalancer with the ability to dynamically assign IPs. In production, each plane exposing services on port 443 needs a separate IP address (since multiple services cannot share the same IP:port combination).
+OpenRiti services require LoadBalancer with the ability to dynamically assign IPs. In production, each plane exposing services on port 443 needs a separate IP address (since multiple services cannot share the same IP:port combination).
 
 If only a single IP is available, ports can be customized per service. Refer to the [Helm Charts Reference](../reference/helm/control-plane.mdx) for port configuration options.
 
@@ -47,10 +47,10 @@ If only a single IP is available, ports can be customized per service. Refer to 
 
 **Control Plane:**
 
-| Port | Purpose                                         |
-| ---- | ----------------------------------------------- |
-| 443  | Backstage UI, OpenChoreo API, Identity Provider |
-| 80   | HTTP to HTTPS redirect (optional)               |
+| Port | Purpose                                       |
+| ---- | --------------------------------------------- |
+| 443  | Backstage UI, OpenRiti API, Identity Provider |
+| 80   | HTTP to HTTPS redirect (optional)             |
 
 **Data Plane:**
 
@@ -155,7 +155,7 @@ Cluster-Scoped Resources
 
 ### Cluster Agent Connectivity
 
-OpenChoreo planes communicate via **Cluster Agents** using WebSocket connections. The agent runs in each remote plane and establishes an outbound connection to the Control Plane's Cluster Gateway.
+OpenRiti planes communicate via **Cluster Agents** using WebSocket connections. The agent runs in each remote plane and establishes an outbound connection to the Control Plane's Cluster Gateway.
 
 **Single-Cluster Mode:**
 Communication happens via Kubernetes ClusterIP services - no external networking required between planes.
@@ -300,9 +300,9 @@ Central Control Plane with Data Planes across regions. Each Data Plane has a uni
 
 ### Namespaces
 
-Kubernetes **Namespace**s are used to group resources. OpenChoreo resources such as Environment, DataPlane, WorkflowPlane, ObservabilityPlane are created within a namespace.
+Kubernetes **Namespace**s are used to group resources. OpenRiti resources such as Environment, DataPlane, WorkflowPlane, ObservabilityPlane are created within a namespace.
 
-OpenChoreo identifies and manages namespaces using the label `openchoreo.dev/control-plane: true`. The control plane discovers namespaces, performs list/get operations, and organizes platform resources based on this label. During installation, a default namespace is automatically created and labeled, enabling immediate use for organizing platform resources.
+OpenRiti identifies and manages namespaces using the label `openchoreo.dev/control-plane: true`. The control plane discovers namespaces, performs list/get operations, and organizes platform resources based on this label. During installation, a default namespace is automatically created and labeled, enabling immediate use for organizing platform resources.
 
 **Creating Additional Namespaces**
 
@@ -355,7 +355,7 @@ Both DataPlane and WorkflowPlane can reference an ObservabilityPlane or ClusterO
 
 ### Cluster-Scoped Plane Resources
 
-OpenChoreo supports cluster-scoped variants of plane resources:
+OpenRiti supports cluster-scoped variants of plane resources:
 
 - **ClusterDataPlane** - A cluster-scoped DataPlane that can be referenced by Environments. See the [ClusterDataPlane API Reference](../reference/api/platform/clusterdataplane.md).
 - **ClusterWorkflowPlane** - A cluster-scoped WorkflowPlane that can be referenced by Projects. See the [ClusterWorkflowPlane API Reference](../reference/api/platform/clusterworkflowplane.md).

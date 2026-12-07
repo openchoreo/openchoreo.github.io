@@ -1,12 +1,12 @@
 ---
 title: v1.1 to v1.2
-description: Upgrade an OpenChoreo installation from v1.1 to v1.2 across all planes, including the Project.spec.type migration on the control plane.
+description: Upgrade an OpenRiti installation from v1.1 to v1.2 across all planes, including the Project.spec.type migration on the control plane.
 sidebar_position: 3
 ---
 
 # Upgrading from v1.1 to v1.2
 
-This guide covers upgrading an OpenChoreo installation from v1.1 to v1.2 across every plane. Review the [upgrade overview](./overview.mdx) — including the upgrade policy and backup recommendations — before you begin, and upgrade the **control plane first**.
+This guide covers upgrading an OpenRiti installation from v1.1 to v1.2 across every plane. Review the [upgrade overview](./overview.mdx) — including the upgrade policy and backup recommendations — before you begin, and upgrade the **control plane first**.
 
 :::warning Breaking change on the control plane
 v1.2 introduces the project release lifecycle (`ProjectType`, `ClusterProjectType`, `ProjectRelease`, `ProjectReleaseBinding`) and makes `Project.spec.type` a required, immutable field. Upgrading the control plane requires a **staged migration** — do not run a plain `helm upgrade` on the control plane. See [Upgrading the Control Plane](#upgrading-the-control-plane). The data and workflow planes upgrade normally.
@@ -399,7 +399,7 @@ Error: UPGRADE FAILED: execution error at (openchoreo-observability-plane/templa
 ```
 
 This affects **only** installations that relied on the old defaults. If you set these values explicitly at v1.1 install time, `--reset-then-reuse-values` carries them forward and the upgrade proceeds unchanged. If you did not, supply real values on upgrade.
-The same change also cleared the default CORS origins (`cors.allowedOrigins`) on these APIs to `[]`: which does not fail the upgrade, but it disables CORS, so any browser client that calls the Observer cross-origin — for example the OpenChoreo Backstage Console — is blocked until you restore the origins.
+The same change also cleared the default CORS origins (`cors.allowedOrigins`) on these APIs to `[]`: which does not fail the upgrade, but it disables CORS, so any browser client that calls the Observer cross-origin — for example the OpenRiti Backstage Console — is blocked until you restore the origins.
 For a single-cluster or local install, all three fields take the values the v1.1 chart used to default to:
 
 | Field                                      | v1.1 default                                 | If left unset in v1.2                                                  |
@@ -432,7 +432,7 @@ If you enable the RCA or FinOps agents, add their `openchoreoApiUrl` and `cors.a
 
 ### Community module versions
 
-If you use the default logs, metrics, and traces modules at the versions from the OpenChoreo v1.1 documentation, upgrade them to the versions compatible with v1.2 as well.
+If you use the default logs, metrics, and traces modules at the versions from the OpenRiti v1.1 documentation, upgrade them to the versions compatible with v1.2 as well.
 
 - Observability Logs OpenSearch module: v0.4.1 -> v0.5.3
 

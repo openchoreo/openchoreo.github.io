@@ -1,11 +1,11 @@
 ---
 title: Overview
-description: See what OpenChoreo collects about your running components and where to read it, from logs and metrics to traces, alerts and incidents.
+description: See what OpenRiti collects about your running components and where to read it, from logs and metrics to traces, alerts and incidents.
 ---
 
 # Monitor and Troubleshoot
 
-When your platform runs an observability plane, OpenChoreo collects the logs, Kubernetes events, metrics and traces of your components, raises the alerts you define, and can open incidents and AI root cause analysis reports for them. It also collects the logs, events and metrics of your [Resources](../dependencies/resources.md), such as databases and caches. You read all of it by OpenChoreo concepts (project, component, Resource, environment and release line), without knowing where the data is stored.
+When your platform runs an observability plane, OpenRiti collects the logs, Kubernetes events, metrics and traces of your components, raises the alerts you define, and can open incidents and AI root cause analysis reports for them. It also collects the logs, events and metrics of your [Resources](../dependencies/resources.md), such as databases and caches. You read all of it by OpenRiti concepts (project, component, Resource, environment and release line), without knowing where the data is stored.
 
 ## What You Can Use
 

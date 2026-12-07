@@ -70,7 +70,7 @@ A line-safe type:
 - Labels pods and selects them with `metadata.podSelectors`, not `metadata.labels`. A line's pods must not carry `openchoreo.dev/component-uid`, which the main line's selectors match.
 - Applies the same rules to the traits it embeds or allows. Trait templates receive the same `metadata` values.
 
-OpenChoreo names the objects it generates itself the same way, such as network policies, the ConfigMaps and Secrets derived from a Workload, and a line's Workload, ComponentReleases and ReleaseBindings.
+OpenRiti names the objects it generates itself the same way, such as network policies, the ConfigMaps and Secrets derived from a Workload, and a line's Workload, ComponentReleases and ReleaseBindings.
 
 ## Build Workflows
 

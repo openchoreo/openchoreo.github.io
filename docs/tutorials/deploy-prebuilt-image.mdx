@@ -1,6 +1,6 @@
 ---
 title: Deploy a Prebuilt Container Image
-description: Deploy your existing container images to OpenChoreo from public or private registries without using the Workflow Plane.
+description: Deploy your existing container images to OpenRiti from public or private registries without using the Workflow Plane.
 sidebar_position: 5
 ---
 
@@ -9,11 +9,11 @@ import { versions } from "../_constants.mdx";
 
 # Deploy a Prebuilt Container Image
 
-This guide walks you through deploying a prebuilt container image to OpenChoreo. This is useful when you have existing container images built by external CI/CD pipelines and want to deploy them without using OpenChoreo's Workflow Plane.
+This guide walks you through deploying a prebuilt container image to OpenRiti. This is useful when you have existing container images built by external CI/CD pipelines and want to deploy them without using OpenRiti's Workflow Plane.
 
 ## Overview
 
-OpenChoreo supports deploying applications from prebuilt container images, commonly referred to as "Bring Your Own Image" (BYOI). You can deploy images from:
+OpenRiti supports deploying applications from prebuilt container images, commonly referred to as "Bring Your Own Image" (BYOI). You can deploy images from:
 
 - **Public registries** - No additional configuration needed
 - **Private registries** - Requires setting up image pull credentials
@@ -22,8 +22,8 @@ OpenChoreo supports deploying applications from prebuilt container images, commo
 
 Before you begin, ensure you have:
 
-- **OpenChoreo installed** in your Kubernetes cluster
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenChoreo installation
+- **OpenRiti installed** in your Kubernetes cluster
+- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster (for the Kubernetes-level checks in this guide)
 - **A container image** to deploy
 
@@ -116,7 +116,7 @@ Deploying from a private registry requires three steps before you can create you
 ### Step 1 — Store Registry Credentials
 
 :::note
-This example uses the `default` ClusterSecretStore included with the default OpenChoreo installation. For production environments, see [Secret Management](../platform-engineer-guide/secret-management.mdx) to configure a proper secret backend.
+This example uses the `default` ClusterSecretStore included with the default OpenRiti installation. For production environments, see [Secret Management](../platform-engineer-guide/secret-management.mdx) to configure a proper secret backend.
 :::
 
 **Generate the auth string** (base64-encoded `username:password` or `username:access-token`):
@@ -267,7 +267,7 @@ curl http://development-default.openchoreoapis.localhost:19080/my-private-app-ht
 
 ## Summary
 
-You've learned how to deploy prebuilt container images using the OpenChoreo BYOI (Bring Your Own Image) flow from both public and private registries.
+You've learned how to deploy prebuilt container images using the OpenRiti BYOI (Bring Your Own Image) flow from both public and private registries.
 
 ## Next Steps
 

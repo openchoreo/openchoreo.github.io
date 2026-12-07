@@ -1,6 +1,6 @@
 ---
 title: Delivery Insights
-description: Understand where OpenChoreo's DORA delivery metrics come from, and read them from the portal, the API or MCP.
+description: Understand where OpenRiti's DORA delivery metrics come from, and read them from the portal, the API or MCP.
 sidebar_position: 12
 keywords:
   - DORA
@@ -15,7 +15,7 @@ keywords:
 
 # Delivery Insights
 
-Delivery Insights reports the four DORA metrics — Deployment Frequency, Lead Time for Changes, Change Failure Rate and Mean Time to Recovery — for the components OpenChoreo deploys, at namespace, project or component scope, sliced by environment.
+Delivery Insights reports the four DORA metrics — Deployment Frequency, Lead Time for Changes, Change Failure Rate and Mean Time to Recovery — for the components OpenRiti deploys, at namespace, project or component scope, sliced by environment.
 
 ## DORA Metrics
 
@@ -43,7 +43,7 @@ The Observer folds delivery events and incidents into durable facts on a timer, 
 
 ## Lead Time Needs Commit Provenance
 
-Lead Time for Changes measures from when a commit was authored. OpenChoreo cannot discover that timestamp on its own, so whatever produces the Workload has to record it:
+Lead Time for Changes measures from when a commit was authored. OpenRiti cannot discover that timestamp on its own, so whatever produces the Workload has to record it:
 
 ```yaml
 spec:
@@ -96,7 +96,7 @@ except lead time.
 
 ### External CI
 
-A pipeline outside OpenChoreo passes the same four values as flags on
+A pipeline outside OpenRiti passes the same four values as flags on
 `occ workload create`:
 
 ```bash
@@ -113,7 +113,7 @@ occ workload create \
 ```
 
 Run it in the checked-out repository, at the commit the image was built from —
-both `git` commands read the working tree rather than anything OpenChoreo
+both `git` commands read the working tree rather than anything OpenRiti
 provides. In a container-based pipeline, use the CLI image:
 `ghcr.io/openchoreo/openchoreo-cli:v1.3.1`.
 
@@ -130,7 +130,7 @@ Four things to get right:
   rewrites, and not the build time, which would make every deployment look
   instantaneous.
 - **`--source-authored-at` must be RFC3339.** `git show -s --format=%aI` produces
-  exactly that, offset included; OpenChoreo normalises it to UTC on the way in, so
+  exactly that, offset included; OpenRiti normalises it to UTC on the way in, so
   a commit authored `2026-09-24T18:08:30+05:30` is stored as
   `2026-09-24T12:38:30Z`.
 - **`--source-commit` must be a SHA.** It is validated as 7 to 40 hex characters,

@@ -305,7 +305,7 @@ preRenderValidations:
 
 Pre-render rules see only static configuration — they cannot check what the rendering pipeline actually produced. Traits stack: each one can create, patch, or remove resources, so a guarantee established by the ComponentType or an earlier trait can be silently undone by a later one. `postRenderValidations` close this gap. They are CEL rules evaluated **after all traits are applied**, against the final rendered Kubernetes resources.
 
-Post-render rules see the rendered manifests exactly as the traits produced them: no Kubernetes server-side defaulting or admission mutation has been applied, and OpenChoreo's own labels and owner references are not yet injected. A field the cluster would default (like `spec.replicas`) may simply be absent — guard reads with `has()`.
+Post-render rules see the rendered manifests exactly as the traits produced them: no Kubernetes server-side defaulting or admission mutation has been applied, and OpenRiti's own labels and owner references are not yet injected. A field the cluster would default (like `spec.replicas`) may simply be absent — guard reads with `has()`.
 
 Each entry selects rendered resources by GVK (plus an optional `where` filter), binds each match to the `resource` variable, and requires `rule` to evaluate to `true`:
 
@@ -369,7 +369,7 @@ A failure at any stage stops the pipeline — later stages don't run — and the
 
 ### Error Message Format
 
-When validation fails, OpenChoreo provides structured error messages:
+When validation fails, OpenRiti provides structured error messages:
 
 ```
 rule[0] "${parameters.replicas >= 1}" evaluated to false: replicas must be at least 1

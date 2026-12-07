@@ -1,6 +1,6 @@
 ---
 title: Migrating from 1.1.x to 1.2.x
-description: Upgrade an existing OpenChoreo Backstage host from the 1.1.x plugin line to 1.2.x.
+description: Upgrade an existing OpenRiti Backstage host from the 1.1.x plugin line to 1.2.x.
 sidebar_position: 2
 ---
 
@@ -9,7 +9,7 @@ sidebar_position: 2
 The 1.2.x line of `@openchoreo/backstage-plugin*` brings two coordinated changes for adopters who installed the plugins into their own Backstage host:
 
 1. **Backstage `1.51.0`** is the new minimum. 1.1.x targeted `1.43.3`; every transitive `@backstage/*` peer-dep range moves to the 1.51 line, and `@backstage/cli` minimum becomes `^0.36.2`.
-2. **New Frontend System (NFS) install path** — each plugin now ships an `/alpha` entry point that exports a `createFrontendPlugin` instance. Adopters can drop `--legacy` from `@backstage/create-app`, install via `createApp({ features: [...] })`, and get every OpenChoreo entity tab and overview card mounted automatically — no `EntityPage.tsx` edits.
+2. **New Frontend System (NFS) install path** — each plugin now ships an `/alpha` entry point that exports a `createFrontendPlugin` instance. Adopters can drop `--legacy` from `@backstage/create-app`, install via `createApp({ features: [...] })`, and get every OpenRiti entity tab and overview card mounted automatically — no `EntityPage.tsx` edits.
 
 The default (legacy) plugin exports keep working unchanged. Existing 1.1.x adopters on the legacy frontend system can take just the Backstage bump and keep their `EntityPage.tsx`; opting into NFS is recommended but not required.
 
@@ -50,7 +50,7 @@ yarn install
 
 If anything in `@backstage/*` peer-deps fails to resolve after this, fall back to the [compatibility matrix](./compatibility-matrix.mdx) for the exact pinned set.
 
-## Step 2 — Bump OpenChoreo plugins to 1.2.0
+## Step 2 — Bump OpenRiti plugins to 1.2.0
 
 ```bash
 yarn workspace app upgrade \
@@ -90,11 +90,11 @@ Restart `yarn start` and verify the catalog still syncs and the entity tabs stil
 
 NFS gives you simpler wiring (no `EntityPage.tsx` mounts, no per-tab imports) and is the path the install guide will continue to maintain. To switch:
 
-1. **Re-scaffold or migrate `App.tsx`.** The legacy `App.tsx` builds `createApp({ apis, plugins, bindRoutes })` and wraps `<FlatRoutes>` in `<AppRouter>`. NFS uses `createApp({ features: [...] })` with feature contributions handling routing. Easiest path: scaffold a fresh `npx @backstage/create-app@latest` host alongside your existing one, port your `app-config.yaml`, then follow [install guide Section 4](./installing-into-existing-backstage.mdx#core) to wire OpenChoreo features into the new host. Use the legacy host as a reference for any custom routes / sidebar items you need to recreate as NFS modules.
+1. **Re-scaffold or migrate `App.tsx`.** The legacy `App.tsx` builds `createApp({ apis, plugins, bindRoutes })` and wraps `<FlatRoutes>` in `<AppRouter>`. NFS uses `createApp({ features: [...] })` with feature contributions handling routing. Easiest path: scaffold a fresh `npx @backstage/create-app@latest` host alongside your existing one, port your `app-config.yaml`, then follow [install guide Section 4](./installing-into-existing-backstage.mdx#core) to wire OpenRiti features into the new host. Use the legacy host as a reference for any custom routes / sidebar items you need to recreate as NFS modules.
 
 2. **Move `apis.ts` factories into a `customAppModule`.** Each `createApiFactory({ api, deps, factory })` becomes an `ApiBlueprint.make({ params: defineParams => defineParams({ api, deps, factory }) })` inside a `createFrontendModule({ pluginId: 'app', extensions: [...] })`. The shape is in [install guide Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module).
 
-3. **Delete the per-tab `<EntityLayout.Route>` mounts from `EntityPage.tsx`.** Once `openchoreoPluginAlpha` (and the opt-in packs' Alpha features) are in `createApp({ features: [...] })`, every OpenChoreo tab auto-mounts via `EntityContentBlueprint`. Leaving the legacy mounts in produces duplicate tabs.
+3. **Delete the per-tab `<EntityLayout.Route>` mounts from `EntityPage.tsx`.** Once `openchoreoPluginAlpha` (and the opt-in packs' Alpha features) are in `createApp({ features: [...] })`, every OpenRiti tab auto-mounts via `EntityContentBlueprint`. Leaving the legacy mounts in produces duplicate tabs.
 
 4. **Drop the legacy `<Route>` for `/workflows`** if you mounted `GenericWorkflowsPage` by hand — under NFS, `openchoreoWorkflowsPluginAlpha` contributes `/workflows` as a `PageBlueprint`.
 
@@ -124,7 +124,7 @@ If you see duplicated tabs (e.g. two `DEPLOY` tabs), you're on the NFS path but 
 - The package set — same names, same default exports. Adopters on Option A above keep their `import { Environments } from '@openchoreo/backstage-plugin'` lines unchanged.
 - Backend wiring shape — `index.ts` keeps the same `immediateCatalogServiceFactory`, `annotationStoreFactory`, `createIdpTokenHeaderMiddleware`, `OpenChoreoAuthModule`, permission policy, and catalog/scaffolder modules. Only the `@backstage/*` versions move.
 - `app-config.yaml` shape — `openchoreo.baseUrl`, `openchoreo.features.*`, `openchoreo.auth.*`, the `permission.enabled` flag, and the catalog rules are all unchanged.
-- `OpenChoreoFetchApi` and `OpenChoreoPermissionApi` — still the same classes; 1.2.x does not ship them. Adopters keep them in `apis/` (legacy) or move them into the `customAppModule` (NFS). If you are landing on `1.4.0` or later rather than `1.2.x`, do **not** carry the fetch override into `customAppModule` — from `1.4.0` OpenChoreo does not override `core.fetch` at all, so a copy of your own either replaces your app's fetch API for every plugin in it (dropping Backstage's own middleware) or is rejected at startup with `API_FACTORY_CONFLICT`, depending on your module's `pluginId`; see [installing into an existing Backstage](./installing-into-existing-backstage.mdx#register-plugin).
+- `OpenChoreoFetchApi` and `OpenChoreoPermissionApi` — still the same classes; 1.2.x does not ship them. Adopters keep them in `apis/` (legacy) or move them into the `customAppModule` (NFS). If you are landing on `1.4.0` or later rather than `1.2.x`, do **not** carry the fetch override into `customAppModule` — from `1.4.0` OpenRiti does not override `core.fetch` at all, so a copy of your own either replaces your app's fetch API for every plugin in it (dropping Backstage's own middleware) or is rejected at startup with `API_FACTORY_CONFLICT`, depending on your module's `pluginId`; see [installing into an existing Backstage](./installing-into-existing-backstage.mdx#register-plugin).
 - Catalog sync behavior — same `schedule.frequency` / `schedule.timeout` integers, same entity-kind mapping, same client-credentials auth flow.
 
 ## What did change

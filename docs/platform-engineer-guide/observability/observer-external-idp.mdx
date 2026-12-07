@@ -1,15 +1,15 @@
 ---
 title: Observer External IdP Configuration
-description: Configure the Observer to resolve OpenChoreo resources through an OAuth client in an external identity provider.
+description: Configure the Observer to resolve OpenRiti resources through an OAuth client in an external identity provider.
 ---
 
 # Observer External IdP Configuration
 
-By default, OpenChoreo configures ThunderID as the identity provider for the Observer with a pre-configured OAuth client.
+By default, OpenRiti configures ThunderID as the identity provider for the Observer with a pre-configured OAuth client.
 If you are using an external identity provider, configure the uid-resolver as described below.
 
 The uid-resolver is a sub-component of the Observer service that resolves component/project/environment identities
-by calling the OpenChoreo control plane API. It uses the OAuth2 `client_credentials` grant to authenticate as a service account when making those calls.
+by calling the OpenRiti control plane API. It uses the OAuth2 `client_credentials` grant to authenticate as a service account when making those calls.
 
 ## Step 1: Create an OAuth Client in Your Identity Provider
 

@@ -1,6 +1,6 @@
 ---
 title: Audit Logging
-description: Record who changed what in OpenChoreo, collect the audit trail in the observability plane, and query it.
+description: Record who changed what in OpenRiti, collect the audit trail in the observability plane, and query it.
 sidebar_position: 9
 ---
 
@@ -13,7 +13,7 @@ import { versions } from "../../_constants.mdx";
 Audit logging is in beta. The event schema, configuration and query filters may change in a future release.
 :::
 
-OpenChoreo keeps an audit trail of who did what, to which resource, from where, and whether it was allowed. Every state-modifying operation on the OpenChoreo API and the Observer API produces a record, whether the call arrives over REST, from the Backstage portal or `occ`, or as an MCP tool call.
+OpenRiti keeps an audit trail of who did what, to which resource, from where, and whether it was allowed. Every state-modifying operation on the OpenRiti API and the Observer API produces a record, whether the call arrives over REST, from the Backstage portal or `occ`, or as an MCP tool call.
 
 The trail is a separate signal from logs. Records go to their own index or stream with their own retention, so they outlive operational logs and cannot be flooded by application output.
 

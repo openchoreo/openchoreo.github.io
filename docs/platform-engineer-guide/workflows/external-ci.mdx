@@ -1,6 +1,6 @@
 ---
 title: External CI Integration
-description: Integrate any external CI pipeline with OpenChoreo via the Workload API
+description: Integrate any external CI pipeline with OpenRiti via the Workload API
 ---
 
 import Tabs from "@theme/Tabs";
@@ -9,13 +9,13 @@ import PortalRequired from "../../_partials/_portal-required.mdx";
 
 # External CI Integration
 
-Any external CI pipeline can integrate with OpenChoreo by calling the Workload API. Instead of using OpenChoreo's built-in CI (Argo Workflows), you can use your existing CI infrastructure to build container images and trigger deployments.
+Any external CI pipeline can integrate with OpenRiti by calling the Workload API. Instead of using OpenRiti's built-in CI (Argo Workflows), you can use your existing CI infrastructure to build container images and trigger deployments.
 
 ## Overview
 
-OpenChoreo supports two approaches for building components:
+OpenRiti supports two approaches for building components:
 
-1. **Built-in CI** - Argo Workflows managed by OpenChoreo
+1. **Built-in CI** - Argo Workflows managed by OpenRiti
 2. **External CI** - Your own CI pipeline builds images and creates workloads via API
 
 The integration point is a single REST endpoint:
@@ -26,13 +26,13 @@ Authorization: Bearer <token>
 Content-Type: application/json
 ```
 
-The request body specifies Workload CR in JSON format. Any external CI pipeline that can build an image and make this API call can integrate with OpenChoreo. For the full schema and examples, see the [Workload API Reference](../../reference/api/application/workload.md).
+The request body specifies Workload CR in JSON format. Any external CI pipeline that can build an image and make this API call can integrate with OpenRiti. For the full schema and examples, see the [Workload API Reference](../../reference/api/application/workload.md).
 
 This guide covers the External CI approach, where:
 
 - Your CI pipeline builds the container image
-- Your CI calls the OpenChoreo API to create/update workloads
-- OpenChoreo handles deployment, scaling, and observability
+- Your CI calls the OpenRiti API to create/update workloads
+- OpenRiti handles deployment, scaling, and observability
 
 :::note
 Steps 1–3 cover wiring an external CI pipeline to the Workload API, with worked examples for both **Jenkins** and **GitHub Actions** — the same approach applies to any CI tooling. Steps 4 and 5 cover surfacing build status back in the Backstage portal for **Jenkins** and **GitHub Actions** respectively; follow whichever matches your CI.
@@ -40,10 +40,10 @@ Steps 1–3 cover wiring an external CI pipeline to the Workload API, with worke
 
 ## Prerequisites
 
-- OpenChoreo installed and running
+- OpenRiti installed and running
 - Access to your identity provider (ThunderID IDP or configured OIDC provider)
 - Your CI system (Jenkins, GitHub Actions, or any other) configured and accessible
-- Container registry accessible to both CI and OpenChoreo cluster
+- Container registry accessible to both CI and OpenRiti cluster
 - `curl` and `jq` available on the machine running the pipeline
 
 :::note
@@ -61,7 +61,7 @@ USER jenkins
 
 ## Step 1: Create a Service Account
 
-External CI needs OAuth2 client credentials to obtain JWT tokens for authenticating with the OpenChoreo API.
+External CI needs OAuth2 client credentials to obtain JWT tokens for authenticating with the OpenRiti API.
 
 ### Using ThunderID IDP (Default)
 
@@ -101,7 +101,7 @@ For long-running CI pipelines, configure a longer token validity period in the a
 
 ### Using Other Identity Providers
 
-If you've configured a different OIDC provider, create a service account following your provider's documentation. The token must include claims that OpenChoreo can validate against your security configuration.
+If you've configured a different OIDC provider, create a service account following your provider's documentation. The token must include claims that OpenRiti can validate against your security configuration.
 
 ## Step 2: Create Component with External CI
 
@@ -121,11 +121,11 @@ The component is created without a workload. Your CI pipeline will create worklo
 
 Store the following as Jenkins credentials before using this pipeline:
 
-| Credential ID           | Type                   | Description                                                     |
-| ----------------------- | ---------------------- | --------------------------------------------------------------- |
-| `workflows-credentials` | Username with password | Client ID (username) and Client Secret (password) from Step 1   |
-| `thunder-url`           | Secret text            | ThunderID IDP URL (e.g., `https://thunder.example.com`)         |
-| `openchoreo-api-url`    | Secret text            | OpenChoreo API URL (e.g., `https://api.openchoreo.example.com`) |
+| Credential ID           | Type                   | Description                                                   |
+| ----------------------- | ---------------------- | ------------------------------------------------------------- |
+| `workflows-credentials` | Username with password | Client ID (username) and Client Secret (password) from Step 1 |
+| `thunder-url`           | Secret text            | ThunderID IDP URL (e.g., `https://thunder.example.com`)       |
+| `openchoreo-api-url`    | Secret text            | OpenRiti API URL (e.g., `https://api.openchoreo.example.com`) |
 
 ```groovy
 pipeline {
@@ -214,7 +214,7 @@ EOF
 }
 ```
 
-#### Using the OpenChoreo CLI instead of curl
+#### Using the OpenRiti CLI instead of curl
 
 If you would rather not manage raw `curl` calls, the [`occ` CLI](../cli-configuration.mdx) performs the same registration. `occ apply` checks whether the workload exists and creates or updates it, so the 409 fallback disappears, and API errors surface as readable messages with a non-zero exit code — no `jq` needed. The CLI reads its credentials from environment variables and never prints the access token, so the `set +x` guard is also unnecessary.
 
@@ -239,7 +239,7 @@ stage('Deploy to OpenChoreo') {
                 # workspace on shared agents.
                 export HOME="${WORKSPACE}"
 
-                # Pin the CLI to the tag matching your OpenChoreo release.
+                # Pin the CLI to the tag matching your OpenRiti release.
                 OCC_VERSION="v1.2.1"
                 curl -sfL "https://github.com/openchoreo/openchoreo/releases/download/${OCC_VERSION}/occ_${OCC_VERSION}_linux_amd64.tar.gz" | tar -xz
 
@@ -265,14 +265,14 @@ The same sequence works from any CI system: export the two environment variables
 
 ### GitHub Actions
 
-The same two API calls work from a GitHub Actions workflow: build and push the image, then **register the Workload** with OpenChoreo. Store the OAuth client credentials and API/IDP URLs as [repository or organization secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions) before using this workflow:
+The same two API calls work from a GitHub Actions workflow: build and push the image, then **register the Workload** with OpenRiti. Store the OAuth client credentials and API/IDP URLs as [repository or organization secrets](https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions) before using this workflow:
 
-| Secret                     | Description                                                     |
-| -------------------------- | --------------------------------------------------------------- |
-| `OPENCHOREO_CLIENT_ID`     | Client ID from [Step 1](#step-1-create-a-service-account)       |
-| `OPENCHOREO_CLIENT_SECRET` | Client Secret from [Step 1](#step-1-create-a-service-account)   |
-| `THUNDER_URL`              | ThunderID IDP URL (e.g., `https://thunder.example.com`)         |
-| `OPENCHOREO_API_URL`       | OpenChoreo API URL (e.g., `https://api.openchoreo.example.com`) |
+| Secret                     | Description                                                   |
+| -------------------------- | ------------------------------------------------------------- |
+| `OPENCHOREO_CLIENT_ID`     | Client ID from [Step 1](#step-1-create-a-service-account)     |
+| `OPENCHOREO_CLIENT_SECRET` | Client Secret from [Step 1](#step-1-create-a-service-account) |
+| `THUNDER_URL`              | ThunderID IDP URL (e.g., `https://thunder.example.com`)       |
+| `OPENCHOREO_API_URL`       | OpenRiti API URL (e.g., `https://api.openchoreo.example.com`) |
 
 ```yaml
 name: Build and deploy to OpenChoreo
@@ -370,7 +370,7 @@ Steps 2–4 above are exactly what the built-in `generate-workload` workflow tem
 
 <PortalRequired />
 
-OpenChoreo Backstage includes a built-in Jenkins plugin that displays build status and history directly in the portal.
+OpenRiti Backstage includes a built-in Jenkins plugin that displays build status and history directly in the portal.
 
 ### Enable Jenkins Plugin (Administrator)
 
@@ -485,14 +485,14 @@ You can also configure Jenkins annotations during component creation by selectin
 **Jenkins status cards not showing on Overview:**
 
 - Cards only appear when the entity has a Jenkins annotation
-- If an external CI annotation is present, it replaces the OpenChoreo Workflows card
+- If an external CI annotation is present, it replaces the OpenRiti Workflows card
 - Check browser console for any JavaScript errors
 
 ## Step 5: Enable GitHub Actions Visibility in Backstage
 
 <PortalRequired />
 
-OpenChoreo Backstage includes a built-in GitHub Actions plugin that displays `workflow_run` history directly in the portal. Once configured, a Component's **CI/CD** tab lists recent runs for the annotated repository.
+OpenRiti Backstage includes a built-in GitHub Actions plugin that displays `workflow_run` history directly in the portal. Once configured, a Component's **CI/CD** tab lists recent runs for the annotated repository.
 
 :::info Two GitHub credentials are involved
 The GitHub Actions card authenticates **each portal user** through a GitHub **OAuth App** — this is how a user who can see a private repository on GitHub sees its runs in the portal. The optional backend token in [section 5.4](#54-optional-provision-a-github-backend-token) is a _separate_ credential used only by Backstage backend plugins (catalog ingestion, scaffolder, TechDocs); it is **not** what the card reads. Set up the OAuth App first — without it the card cannot fetch runs even with a valid token.
@@ -634,7 +634,7 @@ spec:
 This is the same annotation the upstream [`@backstage/plugin-github-actions`](https://www.npmjs.com/package/@backstage/plugin-github-actions) plugin reads.
 
 :::note
-The card reads this annotation from the **Backstage catalog entity**, not from the OpenChoreo Component CR directly. If your catalog sync does not copy the CR annotation onto the entity, set `github.com/project-slug` on the catalog entity itself.
+The card reads this annotation from the **Backstage catalog entity**, not from the OpenRiti Component CR directly. If your catalog sync does not copy the CR annotation onto the entity, set `github.com/project-slug` on the catalog entity itself.
 :::
 
 ### What You'll See
@@ -669,7 +669,7 @@ When configured correctly:
 
 - **Token expired**: Get a new token using client credentials
 - **Invalid token**: Verify your `client_id` and `client_secret`
-- **Wrong JWKS**: Ensure ThunderID/IDP URL is correctly configured in OpenChoreo
+- **Wrong JWKS**: Ensure ThunderID/IDP URL is correctly configured in OpenRiti
 
 ### 404 Not Found
 
@@ -684,7 +684,7 @@ When configured correctly:
 ### Connection Refused
 
 - **API not accessible**: Verify `OPENCHOREO_API_URL` is reachable from CI runner
-- **Firewall rules**: Ensure CI runners can reach the OpenChoreo API endpoint
+- **Firewall rules**: Ensure CI runners can reach the OpenRiti API endpoint
 
 ### Debug Tips
 

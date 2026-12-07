@@ -153,15 +153,15 @@ export default function Ecosystem(): ReactNode {
 
   return (
     <Layout
-      title="OpenChoreo Ecosystem"
-      description="Modules and integrations that extend OpenChoreo: infrastructure provisioning, API and AI gateways, GitOps, CI, observability, component types and AI agents."
+      title="OpenRiti Ecosystem"
+      description="Modules and integrations that extend OpenRiti: infrastructure provisioning, API and AI gateways, GitOps, CI, observability, component types and AI agents."
     >
       <div className={styles.root}>
         {/* HERO */}
         <section className={styles.hero}>
           <div className={styles.container}>
             <div className={styles.heroHeader}>
-              <h1 className={styles.heroTitle}>OpenChoreo Ecosystem</h1>
+              <h1 className={styles.heroTitle}>OpenRiti Ecosystem</h1>
               <a
                 href="/docs/next/ecosystem/overview"
                 className={styles.addModuleButton}
@@ -184,7 +184,7 @@ export default function Ecosystem(): ReactNode {
               </a>
             </div>
             <p className={styles.heroSubtitle}>
-              Discover modules, integrations, agents, skills, component types, and workflows to extend OpenChoreo
+              Discover modules, integrations, agents, skills, component types, and workflows to extend OpenRiti
             </p>
             <div className={styles.searchWrap}>
               <svg

@@ -1,23 +1,23 @@
 ---
 title: Using Flux CD
-description: Configure Flux CD with OpenChoreo for GitOps-based resource synchronization and deployments.
+description: Configure Flux CD with OpenRiti for GitOps-based resource synchronization and deployments.
 sidebar_position: 3
 ---
 
 # Using Flux CD
 
-[Flux CD](https://fluxcd.io/) is a set of continuous delivery tools that keeps Kubernetes clusters in sync with configuration sources like Git repositories. For OpenChoreo integration, Flux's **kustomize-controller** automatically applies OpenChoreo resources from Git to your cluster.
+[Flux CD](https://fluxcd.io/) is a set of continuous delivery tools that keeps Kubernetes clusters in sync with configuration sources like Git repositories. For OpenRiti integration, Flux's **kustomize-controller** automatically applies OpenRiti resources from Git to your cluster.
 
-When combined with OpenChoreo, Flux CD enables you to:
+When combined with OpenRiti, Flux CD enables you to:
 
-- **Declaratively manage OpenChoreo resources** — Store Projects, Components, Workloads, and other resources in Git
+- **Declaratively manage OpenRiti resources** — Store Projects, Components, Workloads, and other resources in Git
 - **Automate deployments** — Changes pushed to Git are automatically applied to your cluster
 - **Maintain audit trails** — Git history provides a complete record of all changes
 - **Enable GitOps workflows** — Use pull requests for review and approval before changes are applied
 
 ## Flux Resources Overview
 
-To sync OpenChoreo resources from Git, you need two types of Flux resources:
+To sync OpenRiti resources from Git, you need two types of Flux resources:
 
 | Resource          | Purpose                                                                      |
 | ----------------- | ---------------------------------------------------------------------------- |
@@ -26,7 +26,7 @@ To sync OpenChoreo resources from Git, you need two types of Flux resources:
 
 ### GitRepository
 
-A `GitRepository` resource points Flux to your OpenChoreo configuration repository:
+A `GitRepository` resource points Flux to your OpenRiti configuration repository:
 
 ```yaml
 apiVersion: source.toolkit.fluxcd.io/v1
@@ -122,7 +122,7 @@ spec:
 Include all managed manifests in `resources` if you maintain explicit `kustomization.yaml` files. Controller-generated resources such as ProjectReleases can remain outside Flux-managed paths. To promote or roll back a release, commit the desired release reference in its ReleaseBinding or ProjectReleaseBinding; Flux applies the change after merge. See [Deployment Strategy](./overview.md#deployment-strategy).
 
 :::tip Flexible Kustomization Patterns
-The structure above follows the [Mono Repository](./overview.md#mono-repository) pattern. You can define Kustomizations to match your team's workflow — per-project, per-component, per-environment, or any combination. OpenChoreo's resource model works with any pattern.
+The structure above follows the [Mono Repository](./overview.md#mono-repository) pattern. You can define Kustomizations to match your team's workflow — per-project, per-component, per-environment, or any combination. OpenRiti's resource model works with any pattern.
 :::
 
 ## Tutorial

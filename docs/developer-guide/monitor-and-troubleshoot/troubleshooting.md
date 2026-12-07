@@ -5,7 +5,7 @@ description: Inspect the Kubernetes resources and network flows of a component, 
 
 # Troubleshooting
 
-Start with your component's [logs and events](./logs-and-events.md): most failures show up there first. When they don't explain it, look at the resources OpenChoreo created for the component and the traffic between them.
+Start with your component's [logs and events](./logs-and-events.md): most failures show up there first. When they don't explain it, look at the resources OpenRiti created for the component and the traffic between them.
 
 ## Viewing Kubernetes Resources
 

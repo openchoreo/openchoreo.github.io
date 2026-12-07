@@ -1,11 +1,11 @@
 ---
 title: CLI Reference
-description: Command-line reference for the occ tool to manage OpenChoreo resources
+description: Command-line reference for the occ tool to manage OpenRiti resources
 ---
 
 # CLI Reference
 
-The `occ` (OpenChoreo CLI) is a command-line interface tool for interacting with OpenChoreo. It provides commands to manage namespaces, projects, components, deployments, and other OpenChoreo resources.
+The `occ` (OpenRiti CLI) is a command-line interface tool for interacting with OpenRiti. It provides commands to manage namespaces, projects, components, deployments, and other OpenRiti resources.
 
 ## CLI Management
 
@@ -89,12 +89,12 @@ contexts:
 
 The CLI supports two modes:
 
-1. **API Server Mode** (`api-server`): Connects to an OpenChoreo API server to manage resources remotely. This is the default mode.
+1. **API Server Mode** (`api-server`): Connects to an OpenRiti API server to manage resources remotely. This is the default mode.
 2. **File System Mode** (`file-system`): Works with resources stored as YAML files in a directory structure. Useful for GitOps workflows and local development.
 
 #### config controlplane
 
-Manage control plane configurations that define OpenChoreo API server endpoints. A control plane must be configured before it can be referenced in a context.
+Manage control plane configurations that define OpenRiti API server endpoints. A control plane must be configured before it can be referenced in a context.
 
 ##### config controlplane add
 
@@ -108,7 +108,7 @@ occ config controlplane add <name> [flags]
 
 **Flags:**
 
-- `--url` - OpenChoreo API server endpoint URL (required)
+- `--url` - OpenRiti API server endpoint URL (required)
 
 **Examples:**
 
@@ -149,7 +149,7 @@ occ config controlplane update <name> [flags]
 
 **Flags:**
 
-- `--url` - OpenChoreo API server endpoint URL
+- `--url` - OpenRiti API server endpoint URL
 
 **Examples:**
 
@@ -346,7 +346,7 @@ occ config context delete old-context
 
 ### login
 
-Login to OpenChoreo CLI.
+Login to OpenRiti CLI.
 
 **Usage:**
 
@@ -375,7 +375,7 @@ occ login --client-credentials --client-id <client-id> --client-secret <client-s
 
 ### logout
 
-Logout from OpenChoreo CLI.
+Logout from OpenRiti CLI.
 
 **Usage:**
 
@@ -393,7 +393,7 @@ occ logout
 
 ### version
 
-Print version information for both the CLI client and the OpenChoreo server.
+Print version information for both the CLI client and the OpenRiti server.
 
 **Usage:**
 
@@ -508,7 +508,7 @@ _Target resource_
 
 - `--resource-type` - Kinds of the target resource, e.g. `project`
 - `--resource-name` - Names of the target resource
-- `-n, --namespace` - OpenChoreo namespaces
+- `-n, --namespace` - OpenRiti namespaces
 - `-p, --project` - Projects
 - `-c, --component` - Components
 - `--release-line` - [Release lines](../developer-guide/deploying-applications/release-lines.md) of the components
@@ -553,7 +553,7 @@ Reading the trail requires the cluster-scoped `auditlogs:view` permission. The `
 
 ### apply
 
-Apply a configuration file to create or update OpenChoreo resources.
+Apply a configuration file to create or update OpenRiti resources.
 
 **Usage:**
 
@@ -584,7 +584,7 @@ A ReleaseLine is sent to the component named in its `spec.owner`, and is created
 
 ### authzrole
 
-Manage authorization roles in OpenChoreo.
+Manage authorization roles in OpenRiti.
 
 **Usage:**
 
@@ -661,7 +661,7 @@ occ authzrole delete developer --namespace acme-corp
 
 ### authzrolebinding
 
-Manage authorization role bindings in OpenChoreo.
+Manage authorization role bindings in OpenRiti.
 
 **Usage:**
 
@@ -738,7 +738,7 @@ occ authzrolebinding delete dev-binding --namespace acme-corp
 
 ### clusterauthzrole
 
-Manage authorization cluster roles in OpenChoreo.
+Manage authorization cluster roles in OpenRiti.
 
 **Usage:**
 
@@ -803,7 +803,7 @@ occ clusterauthzrole delete platform-admin
 
 ### clusterauthzrolebinding
 
-Manage authorization cluster role bindings in OpenChoreo.
+Manage authorization cluster role bindings in OpenRiti.
 
 **Usage:**
 
@@ -868,7 +868,7 @@ occ clusterauthzrolebinding delete admin-binding
 
 ### clustercomponenttype
 
-Manage cluster-scoped component types in OpenChoreo.
+Manage cluster-scoped component types in OpenRiti.
 
 **Usage:**
 
@@ -933,7 +933,7 @@ occ clustercomponenttype delete web-app
 
 ### clusterdataplane
 
-Manage cluster-scoped data planes in OpenChoreo.
+Manage cluster-scoped data planes in OpenRiti.
 
 **Usage:**
 
@@ -998,7 +998,7 @@ occ clusterdataplane delete default
 
 ### clusterobservabilityplane
 
-Manage cluster-scoped observability planes in OpenChoreo.
+Manage cluster-scoped observability planes in OpenRiti.
 
 **Usage:**
 
@@ -1061,7 +1061,7 @@ occ clusterobservabilityplane delete default
 
 #### clusterobservabilityplane logs
 
-Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx) collected by a cluster observability plane: OpenChoreo's own components, the third-party infrastructure deployed alongside them, and the workloads running on the planes it watches. Entries are returned with no ownership check, so the command requires the cluster-scoped `platformlogs:view` permission.
+Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx) collected by a cluster observability plane: OpenRiti's own components, the third-party infrastructure deployed alongside them, and the workloads running on the planes it watches. Entries are returned with no ownership check, so the command requires the cluster-scoped `platformlogs:view` permission.
 
 **Usage:**
 
@@ -1109,7 +1109,7 @@ occ clusterobservabilityplane logs default -o "custom-columns=labels.openchoreo\
 
 ### clustertrait
 
-Manage cluster-scoped traits in OpenChoreo.
+Manage cluster-scoped traits in OpenRiti.
 
 **Usage:**
 
@@ -1174,7 +1174,7 @@ occ clustertrait delete ingress
 
 ### clusterworkflow
 
-Manage cluster-scoped workflows in OpenChoreo.
+Manage cluster-scoped workflows in OpenRiti.
 
 **Usage:**
 
@@ -1302,7 +1302,7 @@ occ clusterworkflow logs dockerfile-builder --namespace acme-corp -o custom-colu
 
 ### clusterworkflowplane
 
-Manage cluster-scoped workflow planes in OpenChoreo.
+Manage cluster-scoped workflow planes in OpenRiti.
 
 **Usage:**
 
@@ -1367,7 +1367,7 @@ occ clusterworkflowplane delete default
 
 ### component
 
-Manage components in OpenChoreo.
+Manage components in OpenRiti.
 
 **Usage:**
 
@@ -1831,7 +1831,7 @@ occ component exec my-service --release-line next -it
 ```
 
 :::info Prerequisites
-The `occ component exec` command requires WebSocket support on the control plane gateway. The OpenChoreo control-plane Helm chart enables this by default (an `HTTPListenerPolicy` on the default gateway), so no manual setup is needed.
+The `occ component exec` command requires WebSocket support on the control plane gateway. The OpenRiti control-plane Helm chart enables this by default (an `HTTPListenerPolicy` on the default gateway), so no manual setup is needed.
 
 The user must also have the `component:exec` permission in their authorization role.
 :::
@@ -1840,7 +1840,7 @@ The user must also have the `component:exec` permission in their authorization r
 
 ### componentrelease
 
-Manage component releases in OpenChoreo.
+Manage component releases in OpenRiti.
 
 **Usage:**
 
@@ -1961,7 +1961,7 @@ occ componentrelease delete product-catalog-20260126-143022-1 --namespace acme-c
 
 ### componenttype
 
-Manage component types in OpenChoreo.
+Manage component types in OpenRiti.
 
 **Usage:**
 
@@ -2038,7 +2038,7 @@ occ componenttype delete web-app --namespace acme-corp
 
 ### dataplane
 
-Manage data planes in OpenChoreo.
+Manage data planes in OpenRiti.
 
 **Usage:**
 
@@ -2115,7 +2115,7 @@ occ dataplane delete us-west-1 --namespace acme-corp
 
 ### deploymentpipeline
 
-Manage deployment pipelines in OpenChoreo.
+Manage deployment pipelines in OpenRiti.
 
 **Usage:**
 
@@ -2192,7 +2192,7 @@ occ deploymentpipeline delete default-pipeline --namespace acme-corp
 
 ### environment
 
-Manage environments in OpenChoreo.
+Manage environments in OpenRiti.
 
 **Usage:**
 
@@ -2269,7 +2269,7 @@ occ environment delete dev --namespace acme-corp
 
 ### namespace
 
-Manage namespaces in OpenChoreo.
+Manage namespaces in OpenRiti.
 
 **Usage:**
 
@@ -2334,7 +2334,7 @@ occ namespace delete acme-corp
 
 ### observabilityalertsnotificationchannel
 
-Manage observability alerts notification channels in OpenChoreo.
+Manage observability alerts notification channels in OpenRiti.
 
 A channel references its secret values, such as SMTP credentials and webhook header values, by the name of a SecretReference and one of its keys. Create them in the secret store of the channel's observability plane with [`occ secret create`](#secret-create) and `--target-plane ClusterObservabilityPlane/<name>` (or `ObservabilityPlane/<name>` for a namespaced plane). Referencing a Kubernetes Secret by name still works but is deprecated.
 
@@ -2413,7 +2413,7 @@ occ observabilityalertsnotificationchannel delete slack-alerts --namespace acme-
 
 ### observabilityplane
 
-Manage observability planes in OpenChoreo.
+Manage observability planes in OpenRiti.
 
 **Usage:**
 
@@ -2488,7 +2488,7 @@ occ observabilityplane delete default --namespace acme-corp
 
 #### observabilityplane logs
 
-Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx) collected by a namespace-scoped observability plane. Takes the same flags as [clusterobservabilityplane logs](#clusterobservabilityplane-logs), plus `-n, --namespace` for the OpenChoreo namespace that holds the plane resource (not the pods' namespace, which is `--pod-namespace`). Requires the cluster-scoped `platformlogs:view` permission.
+Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx) collected by a namespace-scoped observability plane. Takes the same flags as [clusterobservabilityplane logs](#clusterobservabilityplane-logs), plus `-n, --namespace` for the OpenRiti namespace that holds the plane resource (not the pods' namespace, which is `--pod-namespace`). Requires the cluster-scoped `platformlogs:view` permission.
 
 **Usage:**
 
@@ -2520,7 +2520,7 @@ occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o 
 
 ### project
 
-Manage projects in OpenChoreo.
+Manage projects in OpenRiti.
 
 **Usage:**
 
@@ -2597,7 +2597,7 @@ occ project delete online-store --namespace acme-corp
 
 ### releasebinding
 
-Manage release bindings in OpenChoreo.
+Manage release bindings in OpenRiti.
 
 **Usage:**
 
@@ -2954,7 +2954,7 @@ occ secret delete my-secret --namespace acme-corp
 
 ### secretreference
 
-Manage secret references in OpenChoreo.
+Manage secret references in OpenRiti.
 
 **Usage:**
 
@@ -3031,7 +3031,7 @@ occ secretreference delete db-credentials --namespace acme-corp
 
 ### trait
 
-Manage traits in OpenChoreo.
+Manage traits in OpenRiti.
 
 **Usage:**
 
@@ -3108,7 +3108,7 @@ occ trait delete ingress --namespace acme-corp
 
 ### workflow
 
-Manage workflows in OpenChoreo.
+Manage workflows in OpenRiti.
 
 **Usage:**
 
@@ -3247,7 +3247,7 @@ occ workflow delete database-migration --namespace acme-corp
 
 ### workflowplane
 
-Manage workflow planes in OpenChoreo.
+Manage workflow planes in OpenRiti.
 
 **Usage:**
 
@@ -3324,7 +3324,7 @@ occ workflowplane delete default --namespace acme-corp
 
 ### workflowrun
 
-Manage workflow runs in OpenChoreo.
+Manage workflow runs in OpenRiti.
 
 **Usage:**
 
@@ -3413,7 +3413,7 @@ occ workflowrun logs migration-run-1 --namespace acme-corp -o custom-columns=tim
 
 ### workload
 
-Manage workloads in OpenChoreo.
+Manage workloads in OpenRiti.
 
 **Usage:**
 

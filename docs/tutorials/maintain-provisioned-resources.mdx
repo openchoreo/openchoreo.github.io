@@ -12,7 +12,7 @@ import TabItem from "@theme/TabItem";
 
 Creating a Resource is only the start. Maintaining it, often called day 2 operations, means giving
 the database more CPU, growing its storage, tuning it and upgrading it. This tutorial makes each of
-those changes to a PostgreSQL database that OpenChoreo provisions through Crossplane on AWS, Azure or
+those changes to a PostgreSQL database that OpenRiti provisions through Crossplane on AWS, Azure or
 GCP, and shows where each change goes and what it does to the running database.
 
 ## Overview
@@ -20,10 +20,10 @@ GCP, and shows where each change goes and what it does to the running database.
 A Resource can change in two places, and which one you use decides how the change reaches each
 environment:
 
-| Change                                                              | Where you make it                                                                                                                                   | How it reaches an environment                                                                                                                        |
-| :------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The same in every environment, such as the PostgreSQL major version | The Resource, under `spec.parameters`                                                                                                               | OpenChoreo cuts a new [ResourceRelease](../reference/api/runtime/resourcerelease.md). Each environment moves to it only when you promote its binding |
-| Different per environment, such as size or storage                  | The [ResourceReleaseBinding](../reference/api/platform/resourcereleasebinding.md) for that environment, under `spec.resourceTypeEnvironmentConfigs` | Applies to that environment straight away, without a new release                                                                                     |
+| Change                                                              | Where you make it                                                                                                                                   | How it reaches an environment                                                                                                                      |
+| :------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The same in every environment, such as the PostgreSQL major version | The Resource, under `spec.parameters`                                                                                                               | OpenRiti cuts a new [ResourceRelease](../reference/api/runtime/resourcerelease.md). Each environment moves to it only when you promote its binding |
+| Different per environment, such as size or storage                  | The [ResourceReleaseBinding](../reference/api/platform/resourcereleasebinding.md) for that environment, under `spec.resourceTypeEnvironmentConfigs` | Applies to that environment straight away, without a new release                                                                                   |
 
 So a version upgrade reaches development first and production only when you promote it there, while
 scaling production up does not touch development at all.
@@ -38,9 +38,9 @@ cloud in one of those tabs and the rest of the page follows.
 
 Before you begin, ensure you have:
 
-- **OpenChoreo installed**, with the `development` environment (the default installation has
+- **OpenRiti installed**, with the `development` environment (the default installation has
   `development`, `staging` and `production`)
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenChoreo installation
+- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster
 - **The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)**
   installed, with the backing for your cloud on the data plane and the `postgres-crossplane-advanced`
@@ -89,7 +89,7 @@ spec:
 EOF
 ```
 
-OpenChoreo cuts a ResourceRelease from the Resource. Nothing is provisioned yet, because no
+OpenRiti cuts a ResourceRelease from the Resource. Nothing is provisioned yet, because no
 environment is bound to it.
 
 ```bash
@@ -351,7 +351,7 @@ kubectl patch resource orders-db -n default --type merge \
   -p '{"spec":{"parameters":{"version":"17"}}}'
 ```
 
-OpenChoreo cuts a new ResourceRelease, but **no environment moves yet**. `development` stays on the
+OpenRiti cuts a new ResourceRelease, but **no environment moves yet**. `development` stays on the
 old release until you promote it:
 
 ```bash

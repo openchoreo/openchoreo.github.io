@@ -5,7 +5,7 @@ description: Define endpoints, configuration and dependencies for a source build
 
 # Workload Descriptor
 
-When a CI workflow builds your code, it produces a [Workload](./overview.md) CR that OpenChoreo deploys. By default, the build creates a minimal Workload with just the container image. To define endpoints, environment variables, dependencies, and configuration files, add a workload descriptor to your source repository. The workload descriptor is a YAML file as defined below.
+When a CI workflow builds your code, it produces a [Workload](./overview.md) CR that OpenRiti deploys. By default, the build creates a minimal Workload with just the container image. To define endpoints, environment variables, dependencies, and configuration files, add a workload descriptor to your source repository. The workload descriptor is a YAML file as defined below.
 
 :::info The descriptor is not the Workload CR
 The workload descriptor is a YAML file. The workload CR is produced from it

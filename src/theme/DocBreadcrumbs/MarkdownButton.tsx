@@ -55,12 +55,12 @@ export default function MarkdownButton({
 
   const getPromptWithMarkdown = () => {
     const fullUrl = getFullMarkdownUrl();
-    return `Could you read this document about OpenChoreo ${fullUrl} so I can ask questions about it?`;
+    return `Could you read this document about OpenRiti ${fullUrl} so I can ask questions about it?`;
   };
 
   const getPromptWithHtml = () => {
     const fullUrl = getHtmlUrl();
-    return `Could you read this document about OpenChoreo ${fullUrl} so I can ask questions about it?`;
+    return `Could you read this document about OpenRiti ${fullUrl} so I can ask questions about it?`;
   };
 
   const handleOpenInClaude = () => {

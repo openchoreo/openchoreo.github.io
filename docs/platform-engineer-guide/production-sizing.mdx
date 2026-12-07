@@ -1,6 +1,6 @@
 ---
 title: Production Sizing
-description: How much CPU and memory each OpenChoreo plane needs, what drives its size, and how to run it highly available.
+description: How much CPU and memory each OpenRiti plane needs, what drives its size, and how to run it highly available.
 sidebar_position: 2
 ---
 
@@ -58,7 +58,7 @@ by the pods themselves.
 | Gateway proxy      | 2+         | data-path load balancing; which proxy depends on the gateway module                           |
 | Log collector      | 1 per node | DaemonSet from the logs module; provider-backed modules use the provider's node agent instead |
 
-The OpenChoreo overhead here is small and mostly flat. The one piece that grows with the
+The OpenRiti overhead here is small and mostly flat. The one piece that grows with the
 cluster is the log collector DaemonSet, which scales with node count and with log volume.
 Almost all the rest of the capacity is your own pods.
 
@@ -73,7 +73,7 @@ no exposed endpoint adds no gateway cost.
 **Size to reserved requests: sum the per-pod CPU and memory requests across your pods, add
 a fixed per-node budget for the collectors, and let the node pool autoscale.**
 
-This capacity is your own workloads, not an OpenChoreo cost. Pod count is roughly
+This capacity is your own workloads, not an OpenRiti cost. Pod count is roughly
 components times environments times replicas, an upper bound since not everything runs in
 every environment.
 
@@ -120,7 +120,7 @@ sizing if your build volume is high.
 ## Observability Plane
 
 This is the heaviest plane to size, though the cost is almost entirely in the storage
-backends, not in OpenChoreo itself.
+backends, not in OpenRiti itself.
 
 ### Sizing Depends on the Installed Modules
 
@@ -138,9 +138,9 @@ Size for all three:
   there is no in-cluster datastore to size. Run the query layer HA; only developers query
   it, so its load stays light.
 
-### Core OpenChoreo Components
+### Core OpenRiti Components
 
-These are the OpenChoreo-owned components of the plane. All of them are lightweight: a few
+These are the OpenRiti-owned components of the plane. All of them are lightweight: a few
 millicores and tens of MiB each.
 
 | Component                       | Replicas | Notes                                                                                                                            |
@@ -153,7 +153,7 @@ millicores and tens of MiB each.
 ### Module-Specific Backends and Collectors
 
 Everything with a significant footprint here is module-specific, not part of the core
-plane chart. Each module pairs a light OpenChoreo-authored collector or adapter with a
+plane chart. Each module pairs a light OpenRiti-authored collector or adapter with a
 backend, and the backend dominates: the self-hosted datastore accounts for most of the
 plane's footprint. Run it HA per its own guide, with persistent disks and retention
 limits.
@@ -179,7 +179,7 @@ managed backend, reducing the backend footprint to a few small pods.
 
 ### Sizing Rule
 
-**The OpenChoreo components are lightweight, so size the installed backend to your
+**The OpenRiti components are lightweight, so size the installed backend to your
 telemetry volume using its upstream guide.** The per-node log collector is already counted
 in the data and workflow plane budgets.
 

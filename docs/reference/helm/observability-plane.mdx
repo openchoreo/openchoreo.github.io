@@ -125,7 +125,7 @@ Global values shared across all components in the observability plane
 | Parameter                 | Description                                                  | Type     | Default         |
 | :------------------------ | :----------------------------------------------------------- | :------- | :-------------- |
 | `global.commonLabels`     | Common labels applied to all resources created by this chart | `object` | `{}`            |
-| `global.installationMode` | Installation mode of OpenChoreo                              | `string` | `singleCluster` |
+| `global.installationMode` | Installation mode of OpenRiti                                | `string` | `singleCluster` |
 
 ## Kubernetes Cluster Domain
 
@@ -137,7 +137,7 @@ Kubernetes cluster domain used for service discovery DNS resolution
 
 ## Observer
 
-OpenChoreo Observer service configuration - REST API that abstracts OpenSearch for logging, metrics, and tracing
+OpenRiti Observer service configuration - REST API that abstracts OpenSearch for logging, metrics, and tracing
 
 | Parameter                             | Description                                                                                                                                                                                                                                                                           | Type      | Default                                      |
 | :------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :-------- | :------------------------------------------- |
@@ -195,7 +195,7 @@ AI-powered Root Cause Analysis agent configuration
 | `rca.name`                      | Name of the SRE Agent deployment                                                                                                                                                                        | `string`  | `sre-agent`                              |
 | `rca.oauth.clientId`            | OAuth2 client ID registered with the IDP                                                                                                                                                                | `string`  | `openchoreo-rca-agent`                   |
 | `rca.observerApiUrl`            | Observer API base URL                                                                                                                                                                                   | `string`  | `http://observer:8080`                   |
-| `rca.openchoreoApiUrl`          | OpenChoreo API base URL used by the SRE Agent                                                                                                                                                           | `string`  | `http://api.openchoreo.localhost:8080`   |
+| `rca.openchoreoApiUrl`          | OpenRiti API base URL used by the SRE Agent                                                                                                                                                             | `string`  | `http://api.openchoreo.localhost:8080`   |
 | `rca.remedAgent`                | Enable remediation agent                                                                                                                                                                                | `boolean` | `true`                                   |
 | `rca.replicas`                  | Number of SRE Agent replicas                                                                                                                                                                            | `integer` | `1`                                      |
 | `rca.reportBackend`             | Report storage backend type                                                                                                                                                                             | `string`  | `sqlite`                                 |

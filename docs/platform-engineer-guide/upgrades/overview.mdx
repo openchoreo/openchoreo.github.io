@@ -1,16 +1,16 @@
 ---
 title: Overview
-description: The OpenChoreo upgrade policy, the standard upgrade process, and per-version upgrade guides.
+description: The OpenRiti upgrade policy, the standard upgrade process, and per-version upgrade guides.
 sidebar_position: 1
 ---
 
-# Upgrading OpenChoreo
+# Upgrading OpenRiti
 
-This section covers how to upgrade an OpenChoreo installation to a newer version. Each minor-version transition has its own guide describing anything version-specific you need to be aware of. Read the guide for the version you are upgrading to, then follow the standard process below for anything it does not override.
+This section covers how to upgrade an OpenRiti installation to a newer version. Each minor-version transition has its own guide describing anything version-specific you need to be aware of. Read the guide for the version you are upgrading to, then follow the standard process below for anything it does not override.
 
 ## Upgrade policy
 
-**Upgrade one minor version at a time.** OpenChoreo supports upgrading only from one minor version to the immediately following minor version. To move across several minors, step through each one in order.
+**Upgrade one minor version at a time.** OpenRiti supports upgrading only from one minor version to the immediately following minor version. To move across several minors, step through each one in order.
 
 - Patch releases within the same minor (for example `v1.1.0` to `v1.1.2`) are always safe and need no special procedure.
 - Minor upgrades (for example `v1.1` to `v1.2`) may introduce breaking changes and have a dedicated guide below.
@@ -21,7 +21,7 @@ Skipping a minor version is not supported and may leave CRDs, controllers, and s
 ## Before you upgrade
 
 1. **Review the guide** for the target version (below) and the release notes.
-2. **Back up critical data** — OpenChoreo CRDs and resources, and any OpenSearch or container-registry data:
+2. **Back up critical data** — OpenRiti CRDs and resources, and any OpenSearch or container-registry data:
 
    ```bash
    kubectl get projects,components,dataplanes,workflowplanes -A -o yaml > openchoreo-backup.yaml
@@ -37,7 +37,7 @@ Unless the target version's guide says otherwise, every upgrade follows the same
 Replace `<version>` below with the target chart version (each per-version guide states it).
 
 :::warning Helm does not upgrade CRDs
-OpenChoreo ships its CustomResourceDefinitions in the `crds/` directory of each Helm chart. By [Helm's design](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/), CRDs there are installed on `helm install` but **never modified by `helm upgrade`**. You must apply CRD changes manually **before** running `helm upgrade`.
+OpenRiti ships its CustomResourceDefinitions in the `crds/` directory of each Helm chart. By [Helm's design](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/), CRDs there are installed on `helm install` but **never modified by `helm upgrade`**. You must apply CRD changes manually **before** running `helm upgrade`.
 :::
 
 ### Apply updated CRDs
@@ -102,11 +102,11 @@ Follow the guide that matches your upgrade, one minor at a time:
 
 ## Version compatibility
 
-| OpenChoreo Version | Kubernetes Version | Helm Version |
-| ------------------ | ------------------ | ------------ |
-| 0.7.x              | 1.32+              | 3.12+        |
-| 0.6.x              | 1.31+              | 3.12+        |
-| 0.5.x              | 1.30+              | 3.12+        |
+| OpenRiti Version | Kubernetes Version | Helm Version |
+| ---------------- | ------------------ | ------------ |
+| 0.7.x            | 1.32+              | 3.12+        |
+| 0.6.x            | 1.31+              | 3.12+        |
+| 0.5.x            | 1.30+              | 3.12+        |
 
 ## Getting help
 

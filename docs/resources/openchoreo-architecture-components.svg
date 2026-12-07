@@ -352,7 +352,7 @@
   <g transform="translate(1138.2371602322023 376.40373847833007) rotate(0 57.22996520996094 12.5)">
     <text x="0" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#343a40" text-anchor="start" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo</text>
+      dominant-baseline="alphabetic">OpenRiti</text>
   </g>
   <g
     transform="translate(1056.2934544338414 371.80610103037407) rotate(0 32.09784350000001 31.878657727422024)">
@@ -474,7 +474,7 @@
   <g transform="translate(1741.976775084318 535.286376518508) rotate(0 153.15988159179688 12.5)">
     <text x="0" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo System Components</text>
+      dominant-baseline="alphabetic">OpenRiti System Components</text>
   </g>
   <g stroke-linecap="round"
     transform="translate(1744.2015788753456 297.34031587576374) rotate(0 159.67822100118622 17.5)">
@@ -488,7 +488,7 @@
   <g transform="translate(1750.719918284735 302.34031587576374) rotate(0 153.15988159179688 12.5)">
     <text x="153.15988159179688" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji"
       font-size="20px" fill="#1e1e1e" text-anchor="middle" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo System Components</text>
+      dominant-baseline="alphabetic">OpenRiti System Components</text>
   </g>
   <g stroke-linecap="round"
     transform="translate(2260.7446140182815 490.3922093210408) rotate(0 179.70251851534613 66.26309589138941)">
@@ -995,7 +995,7 @@
   <g transform="translate(1802.1348657798612 939.9606602117397) rotate(0 103.37162606526681 25)">
     <text x="0" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo System</text>
+      dominant-baseline="alphabetic">OpenRiti System</text>
     <text x="0" y="44.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
       dominant-baseline="alphabetic">Components</text>
@@ -1162,7 +1162,7 @@
   <g transform="translate(1077.5798153756373 625.5002962050503) rotate(0 95.400643318893 25)">
     <text x="0" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo System</text>
+      dominant-baseline="alphabetic">OpenRiti System</text>
     <text x="0" y="44.08" font-family="Nunito, sans-serif, Segoe UI Emoji" font-size="20px"
       fill="#1e1e1e" text-anchor="start" style="white-space: pre;" direction="ltr"
       dominant-baseline="alphabetic">Components</text>
@@ -1191,13 +1191,13 @@
   <g transform="translate(1103.5978884630795 478.3457300729401) rotate(0 128.32986450195312 12.5)">
     <text x="128.32986450195312" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji"
       font-size="20px" fill="#1e1e1e" text-anchor="middle" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo&#160;&#160;&#160;&#160;&#160;&#160;&#160;Controllers</text>
+      dominant-baseline="alphabetic">OpenRiti&#160;&#160;&#160;&#160;&#160;&#160;&#160;Controllers</text>
   </g>
   <mask id="mask-image-crop-L4yM5hw9cf0q_XURoA6Bc" fill="#fff">
     <rect x="0" y="0" width="28" height="27"></rect>
   </mask>
   <g mask="url(#mask-image-crop-L4yM5hw9cf0q_XURoA6Bc)"
-    transform="translate(1225.409290796466 477.3459492162783) rotate(0 13.827689739240725 13.265965720054965)">
+    transform="translate(1206.909290796466 477.3459492162783) rotate(0 13.827689739240725 13.265965720054965)">
     <use
       href="#image-crop-573c47f9ce845d3aa183d4ace4090cf0ee95864e38923876e4caead2d298d4abc63c27b959bd4d72505a7c0b7c9a10fe-3893618341"
       width="28" height="27" opacity="1"></use>
@@ -1832,7 +1832,7 @@
   <g transform="translate(1123.5978511159537 521.8991391344243) rotate(0 108.32990264892578 12.5)">
     <text x="108.32990264892578" y="19.08" font-family="Nunito, sans-serif, Segoe UI Emoji"
       font-size="20px" fill="#1e1e1e" text-anchor="middle" style="white-space: pre;" direction="ltr"
-      dominant-baseline="alphabetic">OpenChoreo API Server</text>
+      dominant-baseline="alphabetic">OpenRiti API Server</text>
   </g>
   <mask id="mask-image-crop-dGS9mxp1g9wwLKwodDL2J" fill="#fff">
     <rect x="3.2802838754210213" y="0" width="78" height="21"></rect>

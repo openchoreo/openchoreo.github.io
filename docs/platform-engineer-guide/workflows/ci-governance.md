@@ -5,7 +5,7 @@ description: Configure CI workflow labels, schema extensions, and ComponentType 
 
 # CI Governance
 
-CI workflows (also called component workflows) are [Workflows](./overview.md) that integrate with OpenChoreo's component system to provide automated builds. This page covers how to configure CI-specific labels, schema extensions, and governance rules.
+CI workflows (also called component workflows) are [Workflows](./overview.md) that integrate with OpenRiti's component system to provide automated builds. This page covers how to configure CI-specific labels, schema extensions, and governance rules.
 
 For creating workflows, see [Creating Workflows](./creating-workflows.mdx). For the developer perspective on using CI workflows, see [CI Workflows](../../developer-guide/workflows/ci/overview.md).
 
@@ -33,7 +33,7 @@ metadata:
 
 ### Vendor extension fields for Auto-Build and UI
 
-CI workflows must annotate specific `openAPIV3Schema` fields with `x-openchoreo-component-parameter-repository-*` vendor extensions. These extensions tell OpenChoreo which parameter fields correspond to repository settings, enabling the auto-build feature (triggered by Git webhooks) and UI integration.
+CI workflows must annotate specific `openAPIV3Schema` fields with `x-openchoreo-component-parameter-repository-*` vendor extensions. These extensions tell OpenRiti which parameter fields correspond to repository settings, enabling the auto-build feature (triggered by Git webhooks) and UI integration.
 
 | Extension                                                | Purpose                                 | Required |
 | -------------------------------------------------------- | --------------------------------------- | -------- |
@@ -89,7 +89,7 @@ parameters:
 ```
 
 :::tip
-The field structure (nesting, names) is flexible — OpenChoreo discovers the fields by walking the schema tree for these extensions, regardless of where they are placed. These extensions are **required if you use auto-build** (Git webhook-triggered builds), and optional otherwise to enable richer UI behavior.
+The field structure (nesting, names) is flexible — OpenRiti discovers the fields by walking the schema tree for these extensions, regardless of where they are placed. These extensions are **required if you use auto-build** (Git webhook-triggered builds), and optional otherwise to enable richer UI behavior.
 :::
 
 ## WorkflowRun Labels
@@ -228,7 +228,7 @@ All `ComponentValidationFailed` conditions are permanent failures. `WorkflowPlan
 
 ## Default CI Workflows
 
-OpenChoreo ships with four default ClusterWorkflow CRs and their supporting ClusterWorkflowTemplates:
+OpenRiti ships with four default ClusterWorkflow CRs and their supporting ClusterWorkflowTemplates:
 
 | ClusterWorkflow               | Build CWT                   | Description                                                   |
 | ----------------------------- | --------------------------- | ------------------------------------------------------------- |

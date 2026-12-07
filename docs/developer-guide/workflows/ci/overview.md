@@ -1,18 +1,18 @@
 ---
 title: CI Overview
-description: Build components using CI workflows in OpenChoreo
+description: Build components using CI workflows in OpenRiti
 ---
 
 # CI Workflows
 
-CI workflows build your source code into container images and create Workload CRs that OpenChoreo deploys. They are regular [Workflows](../../../platform-engineer-guide/workflows/overview.md) that your platform engineer has configured for component builds.
+CI workflows build your source code into container images and create Workload CRs that OpenRiti deploys. They are regular [Workflows](../../../platform-engineer-guide/workflows/overview.md) that your platform engineer has configured for component builds.
 
 ## How It Works
 
 ```mermaid
 flowchart TD
     A["PE creates CI Workflow<br>and allows it in ComponentType"] --> B["You create a Component<br>that references the Workflow"]
-    B --> C{"OpenChoreo validates<br>workflow is allowed"}
+    B --> C{"OpenRiti validates<br>workflow is allowed"}
     C -->|Allowed| D["You trigger a build<br>by creating a WorkflowRun"]
     C -->|Not allowed| E["Component enters<br>WorkflowNotAllowed state"]
     D --> F["Workflow clones repo,<br>builds image, pushes it"]
@@ -66,7 +66,7 @@ Key fields:
 
 ## Available CI Workflows
 
-OpenChoreo ships with four default CI workflows. Your platform engineer may have configured additional ones or restricted which are available for your ComponentType.
+OpenRiti ships with four default CI workflows. Your platform engineer may have configured additional ones or restricted which are available for your ComponentType.
 
 | Workflow                      | Description                                | Builder-specific parameters         |
 | ----------------------------- | ------------------------------------------ | ----------------------------------- |
@@ -184,7 +184,7 @@ Step phases: `Pending`, `Running`, `Succeeded`, `Failed`, `Skipped`, `Error`.
 
 ## External CI
 
-If your organization uses an external CI platform (e.g., Jenkins, GitHub Actions) instead of OpenChoreo's built-in CI, you can create a Component with **External CI** as the deployment source:
+If your organization uses an external CI platform (e.g., Jenkins, GitHub Actions) instead of OpenRiti's built-in CI, you can create a Component with **External CI** as the deployment source:
 
 1. Navigate to **Create** in Backstage
 2. Select your component type and fill in **Component Metadata**
@@ -192,7 +192,7 @@ If your organization uses an external CI platform (e.g., Jenkins, GitHub Actions
 4. Optionally select your **CI Platform** (e.g., Jenkins) to enable build visibility in Backstage, and provide the **Jenkins job full name** (e.g., `my-org/my-service`, or just `my-service` for a job outside a folder — not the `/job/...` URL path)
 5. Complete the remaining steps and review
 
-The component is created without a workload. Your CI pipeline will create workloads when builds complete by calling the OpenChoreo Workload API:
+The component is created without a workload. Your CI pipeline will create workloads when builds complete by calling the OpenRiti Workload API:
 
 ```
 POST /api/v1/namespaces/{namespaceName}/workloads

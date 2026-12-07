@@ -5,7 +5,7 @@ description: Define alert rules on your components, choose per environment who i
 
 # Alerts and Incidents
 
-You define alert rules on your component, as traits. When a rule fires, OpenChoreo records an alert, notifies the rule's notification channels, and can open an incident and start an AI root cause analysis (RCA).
+You define alert rules on your component, as traits. When a rule fires, OpenRiti records an alert, notifies the rule's notification channels, and can open an incident and start an AI root cause analysis (RCA).
 
 ## Defining an Alert Rule
 

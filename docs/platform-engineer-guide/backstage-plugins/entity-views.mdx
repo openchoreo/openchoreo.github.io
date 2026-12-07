@@ -1,12 +1,12 @@
 ---
 title: Entity views
-description: OpenChoreo cards and tabs on your catalog entity pages.
+description: OpenRiti cards and tabs on your catalog entity pages.
 sidebar_position: 5
 ---
 
 # Entity views
 
-OpenChoreo ships entity-page tabs for **Domain**, **System**, and **Component** entities. They mirror what the in-tree OpenChoreo portal shows, so a user navigating from the OpenChoreo UI into your Backstage instance sees the same tabs they're used to.
+OpenRiti ships entity-page tabs for **Domain**, **System**, and **Component** entities. They mirror what the in-tree OpenRiti portal shows, so a user navigating from the OpenRiti UI into your Backstage instance sees the same tabs they're used to.
 
 :::tip Under NFS, tabs auto-mount
 
@@ -21,7 +21,7 @@ Every tab below ships in one of three "tab packs". Install only the packs whose 
 | Kind                       | Tab           | Component / Path                                 | Package                                                 | Notes                                                                   |
 | -------------------------- | ------------- | ------------------------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------- |
 | Domain                     | Overview      | (built-in)                                       | `@openchoreo/backstage-plugin`                          | Cards: `NamespaceProjectsCard`, `NamespaceResourcesCard`.               |
-| Domain                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          | Raw OpenChoreo resource manifest.                                       |
+| Domain                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          | Raw OpenRiti resource manifest.                                         |
 | System                     | Overview      | (built-in)                                       | `@openchoreo/backstage-plugin`                          | Cards: `ProjectComponentsCard`, `DeploymentPipelineCard`.               |
 | System                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          |                                                                         |
 | System                     | Cell Diagram  | `CellDiagram` (`/cell-diagram`)                  | `@openchoreo/backstage-plugin`                          | Project-level architecture view.                                        |
@@ -41,7 +41,7 @@ Every tab below ships in one of three "tab packs". Install only the packs whose 
 | Component                  | Wirelogs      | `ObservabilityWirelogs` (`/wirelogs`)            | `@openchoreo/backstage-plugin-openchoreo-observability` | Service-mesh wire-level logs.                                           |
 | Workflow / ClusterWorkflow | Runs          | `WorkflowRuns` (`/runs`)                         | `@openchoreo/backstage-plugin-openchoreo-workflows`     | Only for `spec.type === 'Generic'`.                                     |
 
-Each `openchoreo-observability` / `openchoreo-ci` / `openchoreo-workflows` frontend package has a matching backend package (`-backend` suffix) — install both. The frontend talks to the backend at a Backstage discovery endpoint; the backend talks to OpenChoreo at `${openchoreo.baseUrl}` and `/resolve-urls` for observability.
+Each `openchoreo-observability` / `openchoreo-ci` / `openchoreo-workflows` frontend package has a matching backend package (`-backend` suffix) — install both. The frontend talks to the backend at a Backstage discovery endpoint; the backend talks to OpenRiti at `${openchoreo.baseUrl}` and `/resolve-urls` for observability.
 
 ## Cards on the Overview tab
 
@@ -50,7 +50,7 @@ Each `openchoreo-observability` / `openchoreo-ci` / `openchoreo-workflows` front
 - **Domain** Overview: `NamespaceProjectsCard`, `NamespaceResourcesCard`.
 - **System** Overview: `ProjectComponentsCard`, `DeploymentPipelineCard`, `CellTopologyCard`.
 - **Component** Overview: `DeploymentStatusCard`, `RuntimeHealthCard`, Deployments widget linking to the Deploy tab.
-- **Environment / DataPlane / WorkflowPlane / ObservabilityPlane / DeploymentPipeline** Overview: kind-specific status and configuration cards (30+ in total covering every OpenChoreo platform kind).
+- **Environment / DataPlane / WorkflowPlane / ObservabilityPlane / DeploymentPipeline** Overview: kind-specific status and configuration cards (30+ in total covering every OpenRiti platform kind).
 
 Under NFS the cards auto-mount into the default Overview Grid alongside the upstream About / Links / Labels cards. Under the legacy install you compose them by hand in your `EntityPage.tsx`.
 
@@ -63,7 +63,7 @@ Beyond entity pages, the plugin contributes two tabs to Backstage's own **user s
 | **Access Control** | `/settings/access-control` | `sub-page:openchoreo/access-control` |
 | **Secrets**        | `/settings/secrets`        | `sub-page:openchoreo/secrets`        |
 
-Access Control is only useful with authz enabled, and Secrets only with secret management enabled. Settings tabs rather than standalone pages, because that is where the OpenChoreo portal already puts them — so a host and the portal end up with the same layout instead of diverging. To place them yourself instead, switch the sub-pages off through `app.extensions` and mount `AccessControlContent` / `SecretsContent` where you want them; see [Feature discovery](./feature-discovery.mdx#turning-extensions-off).
+Access Control is only useful with authz enabled, and Secrets only with secret management enabled. Settings tabs rather than standalone pages, because that is where the OpenRiti portal already puts them — so a host and the portal end up with the same layout instead of diverging. To place them yourself instead, switch the sub-pages off through `app.extensions` and mount `AccessControlContent` / `SecretsContent` where you want them; see [Feature discovery](./feature-discovery.mdx#turning-extensions-off).
 
 The plugin exposes `accessControl` and `secrets` on its `routes` map if you need to bind external route refs to them.
 
@@ -75,13 +75,13 @@ On `1.3.x` these components exist but nothing mounts them and they have no route
 
 ## What the views actually render
 
-`<Environments />` issues authenticated calls to `${openchoreo.baseUrl}` via the Backstage backend proxy at `/api/openchoreo/*`. It reads the entity's annotations to determine which OpenChoreo project and component to query. Components synced by the catalog provider already have these annotations — for components imported from your own `catalog-info.yaml`, the tab renders an "OpenChoreo metadata not found" empty state.
+`<Environments />` issues authenticated calls to `${openchoreo.baseUrl}` via the Backstage backend proxy at `/api/openchoreo/*`. It reads the entity's annotations to determine which OpenRiti project and component to query. Components synced by the catalog provider already have these annotations — for components imported from your own `catalog-info.yaml`, the tab renders an "OpenChoreo metadata not found" empty state.
 
 `<CellDiagram />` does the same against `${openchoreo.baseUrl}/projects/{name}/cell-diagram` for the project the system corresponds to.
 
 Observability tabs first call the observability backend's `/resolve-urls` endpoint to discover the per-environment Observer/RCA/FinOps URLs, then call those services directly with the IDP token attached (header `x-openchoreo-direct: true` to bypass any intermediate proxies).
 
-The Build tab (`Workflows`) calls the CI backend, which proxies to OpenChoreo's workflow API.
+The Build tab (`Workflows`) calls the CI backend, which proxies to OpenRiti's workflow API.
 
 ## Hiding or moving tabs under NFS {#nfs-customization}
 
@@ -183,7 +183,7 @@ import {
 </EntityLayout.Route>
 ```
 
-OpenChoreo synced components have type strings like `deployment/web-application` and `deployment/service`. The default `componentPage` `EntitySwitch` only routes `service`/`website` to the page that includes Environments — add the Environments route to `defaultEntityPage` too if you want it on every component kind.
+OpenRiti synced components have type strings like `deployment/web-application` and `deployment/service`. The default `componentPage` `EntitySwitch` only routes `service`/`website` to the page that includes Environments — add the Environments route to `defaultEntityPage` too if you want it on every component kind.
 
 ## Other extensions you can opt into
 
@@ -202,7 +202,7 @@ These ship in the same `@openchoreo/backstage-plugin` package — no extra insta
 
 ## Hiding tabs when annotations are missing (legacy)
 
-For legacy hosts that want a tab to only appear on entities the OpenChoreo provider synced, gate it on the `openchoreo.io/component-name` annotation:
+For legacy hosts that want a tab to only appear on entities the OpenRiti provider synced, gate it on the `openchoreo.io/component-name` annotation:
 
 ```tsx
 import { isOpenChoreoComponent } from "@openchoreo/backstage-plugin-common";
@@ -216,7 +216,7 @@ import { isOpenChoreoComponent } from "@openchoreo/backstage-plugin-common";
 </EntityLayout.Route>;
 ```
 
-(`isOpenChoreoComponent` checks for the standard OpenChoreo annotations; see `@openchoreo/backstage-plugin-common` for the full list.)
+(`isOpenChoreoComponent` checks for the standard OpenRiti annotations; see `@openchoreo/backstage-plugin-common` for the full list.)
 
 ## Frontend dependencies
 

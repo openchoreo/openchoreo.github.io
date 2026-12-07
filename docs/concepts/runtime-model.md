@@ -5,7 +5,7 @@ description: Runtime execution and deployment model
 
 # Runtime Model
 
-The runtime model describes how OpenChoreo's abstractions transform into running systems. When developers declare
+The runtime model describes how OpenRiti's abstractions transform into running systems. When developers declare
 projects and components, the platform orchestrates a sophisticated runtime environment that provides isolation,
 security, and observability. Understanding this transformation from declaration to execution helps teams design better
 applications and troubleshoot issues effectively.
@@ -13,7 +13,7 @@ applications and troubleshoot issues effectively.
 ## Cell Architecture
 
 At runtime, each **Project** transforms into a **Cell** - a secure, isolated runtime boundary that encapsulates all
-components of an application domain. This transformation represents a fundamental principle of OpenChoreo:
+components of an application domain. This transformation represents a fundamental principle of OpenRiti:
 organizational boundaries in code become physical boundaries in infrastructure.
 
 Cells provide complete isolation between different application domains. Each cell operates as an independent unit with
@@ -29,13 +29,13 @@ this namespace to exist, so the cell's boundary is established before anything r
 tied to the project and environment rather than to whichever component deployed first.
 
 The cell model aligns with microservices best practices and Domain-Driven Design principles. By mapping bounded contexts
-to isolated runtime units, OpenChoreo ensures that architectural boundaries are enforced by infrastructure. This
+to isolated runtime units, OpenRiti ensures that architectural boundaries are enforced by infrastructure. This
 alignment reduces the cognitive load on developers - the same mental model used for designing applications applies to
 their runtime behavior.
 
 ## Traffic Flow Patterns
 
-OpenChoreo implements a structured approach to network traffic through directional gateways, each serving a specific
+OpenRiti implements a structured approach to network traffic through directional gateways, each serving a specific
 purpose in the overall communication architecture. These patterns provide clarity about how data flows through the
 system while enabling sophisticated security and routing policies.
 
@@ -84,7 +84,7 @@ cascading failures through circuit breaking and retry policies.
 
 ## Network Security
 
-OpenChoreo manages network security through the cell architecture and gateway pattern. Communication within a cell is
+OpenRiti manages network security through the cell architecture and gateway pattern. Communication within a cell is
 allowed between components of the same project, while all cross-cell communication must flow through the defined
 gateways. This provides security boundaries between different application domains.
 
@@ -94,7 +94,7 @@ underlying network configuration.
 
 ## Workload Execution
 
-When components deploy to a runtime environment, OpenChoreo orchestrates a complex series of transformations. The
+When components deploy to a runtime environment, OpenRiti orchestrates a complex series of transformations. The
 abstract component definition combines with workload specifications, environment configurations, and platform policies
 to produce concrete Kubernetes resources.
 

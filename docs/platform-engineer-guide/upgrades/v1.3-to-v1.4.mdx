@@ -1,6 +1,6 @@
 ---
 title: v1.3 to v1.4
-description: Upgrade an OpenChoreo installation from v1.3 to v1.4.
+description: Upgrade an OpenRiti installation from v1.3 to v1.4.
 sidebar_position: 2
 ---
 
@@ -15,15 +15,15 @@ Follow the [standard upgrade process](./overview.mdx): apply each plane's update
 
 ## Images and charts are served from `cr.openchoreo.dev`
 
-The v1.4 charts pull OpenChoreo images from `cr.openchoreo.dev/openchoreo/<image>` instead of `ghcr.io/openchoreo/<image>`, and the install and upgrade commands use `oci://cr.openchoreo.dev/openchoreo/helm-charts`. Image names and tags are unchanged.
+The v1.4 charts pull OpenRiti images from `cr.openchoreo.dev/openchoreo/<image>` instead of `ghcr.io/openchoreo/<image>`, and the install and upgrade commands use `oci://cr.openchoreo.dev/openchoreo/helm-charts`. Image names and tags are unchanged.
 
 Most installations need no action. Check the following before you upgrade:
 
 - **Admission policies and image allowlists.** If a policy (for example Kyverno or OPA Gatekeeper) only admits images matching `ghcr.io/openchoreo/*`, add `cr.openchoreo.dev/openchoreo/*` to it. Otherwise the upgraded pods are rejected.
 - **Restricted egress.** `cr.openchoreo.dev` redirects authentication to `ghcr.io` and layer downloads to `pkg-containers.githubusercontent.com`. If your nodes pull through an egress allowlist, allow all three hosts.
-- **Mirror registries.** If you set `global.imageRegistry` to point at your own mirror, the chart replaces the registry host of every OpenChoreo image, so nothing changes for you.
+- **Mirror registries.** If you set `global.imageRegistry` to point at your own mirror, the chart replaces the registry host of every OpenRiti image, so nothing changes for you.
 
-To keep pulling OpenChoreo images from `ghcr.io`, set the registry override on each plane you upgrade:
+To keep pulling OpenRiti images from `ghcr.io`, set the registry override on each plane you upgrade:
 
 ```bash
 helm upgrade openchoreo-control-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
@@ -102,7 +102,7 @@ For an installation from [Run Locally on K3d](../../getting-started/try-it-out/o
 
 Component types, traits, and build workflows that you created need the same kind of changes before the components that use them can add release lines. [Release Lines for Component Types](../component-types/release-lines.md) describes the changes. Components without release lines don't need them.
 
-If your components use component types or traits from the [community modules](https://github.com/openchoreo/community-modules), such as the `micro-integrator` and agent sandbox component types, the `keda-scaling` trait, or the API and AI gateway traits of the kgateway, Envoy Gateway, NGINX Gateway Fabric, Choreo API Platform, and agentgateway modules, update those modules to their latest versions after upgrading OpenChoreo and before adding release lines. The latest versions need the v1.4 control plane, and with the earlier versions most lines stop with a `ReleaseLineNameCollision` error. The earlier API traits of the kgateway, Envoy Gateway, and NGINX Gateway Fabric modules don't stop a line. The line deploys, but its policies attach to the main line's HTTPRoute, so the line's API has no authentication or rate limiting.
+If your components use component types or traits from the [community modules](https://github.com/openchoreo/community-modules), such as the `micro-integrator` and agent sandbox component types, the `keda-scaling` trait, or the API and AI gateway traits of the kgateway, Envoy Gateway, NGINX Gateway Fabric, Choreo API Platform, and agentgateway modules, update those modules to their latest versions after upgrading OpenRiti and before adding release lines. The latest versions need the v1.4 control plane, and with the earlier versions most lines stop with a `ReleaseLineNameCollision` error. The earlier API traits of the kgateway, Envoy Gateway, and NGINX Gateway Fabric modules don't stop a line. The line deploys, but its policies attach to the main line's HTTPRoute, so the line's API has no authentication or rate limiting.
 
 ### Update custom authorization roles
 
@@ -112,7 +112,7 @@ It also adds `resource:view` to the `observer-resource-reader` role, which the O
 
 ### Update the community modules
 
-Filtering logs, events, metrics, traces, and costs by release line needs module versions that support release lines. With module versions that don't support release lines, such as those from the OpenChoreo v1.3 documentation, the main line's data stays available, and a query of one line or of every line answers `501 Not Implemented`. Once a component has lines, the main line's events also include the events of the Deployments and Services of its other lines. Upgrade the modules after upgrading OpenChoreo. If you use the AWS CloudWatch or OpenObserve logs module, upgrade it to v0.4.1 or v0.9.0 respectively. These versions name the release line of each log record. With AWS CloudWatch v0.4.0, the portal's Release Line column shows `main` for every record.
+Filtering logs, events, metrics, traces, and costs by release line needs module versions that support release lines. With module versions that don't support release lines, such as those from the OpenRiti v1.3 documentation, the main line's data stays available, and a query of one line or of every line answers `501 Not Implemented`. Once a component has lines, the main line's events also include the events of the Deployments and Services of its other lines. Upgrade the modules after upgrading OpenRiti. If you use the AWS CloudWatch or OpenObserve logs module, upgrade it to v0.4.1 or v0.9.0 respectively. These versions name the release line of each log record. With AWS CloudWatch v0.4.0, the portal's Release Line column shows `main` for every record.
 
 Reading the logs, events, and metrics of a Resource on its **Logs**, **Events**, and **Metrics** tabs needs module versions that support Resources. The Observability Logs OpenSearch and Metrics Prometheus modules support them from their next releases, not from the versions below. With versions that don't support Resources, those queries answer `501 Not Implemented`, and the tabs say that the installed module doesn't support them. When you upgrade OpenSearch to a version that supports Resources, add the Resource fields to the existing event indices, as [the module's README](https://github.com/openchoreo/community-modules/blob/main/observability-logs-opensearch/README.md#upgrading-from-08x) describes. A Resource's pods also need the platform labels, as [Authoring ResourceTypes](../resource-types.md#logs-events-and-metrics) describes.
 
@@ -178,7 +178,7 @@ helm upgrade --install finops-opencost \
 
 The Secret API stores each secret on its target plane in a namespace named `openchoreo-kv-<namespace>`, and pushes the value to the plane's secret store. Workflows run in `workflows-<namespace>` on the workflow plane, which also holds the git secrets created through the git secrets API. In v1.3, deleting a namespace left these plane namespaces behind on every plane, together with their Kubernetes Secrets and the values in the secret store.
 
-In v1.4, OpenChoreo labels each plane namespace with the namespace it belongs to, and deletes it when you delete that namespace. External Secrets Operator then removes the values from the secret store. This also changes the following:
+In v1.4, OpenRiti labels each plane namespace with the namespace it belongs to, and deletes it when you delete that namespace. External Secrets Operator then removes the values from the secret store. This also changes the following:
 
 - Deleting a namespace deletes its `workflows-<namespace>` namespace, including its workflow runs and any resources you created in it yourself, such as Secrets that your workflow templates read.
 - Deleting a DataPlane, WorkflowPlane, or ObservabilityPlane, or one of the cluster-scoped kinds, waits until no secret targets the plane. The plane's `Finalizing` condition shows `DeletionBlocked` and how many secrets remain. Delete those secrets first.
@@ -187,10 +187,10 @@ In v1.4, OpenChoreo labels each plane namespace with the namespace it belongs to
 
 ### Clean up plane namespaces from earlier versions
 
-Plane namespaces created before v1.4 don't have the labels, so OpenChoreo doesn't delete them. Some may already be left over from namespaces you deleted. After you upgrade the control plane, run the cleanup script once. It needs the kubectl context of the control plane and of each data, workflow, and observability plane cluster. For every `openchoreo-kv-<namespace>` and `workflows-<namespace>` namespace on those clusters, the script:
+Plane namespaces created before v1.4 don't have the labels, so OpenRiti doesn't delete them. Some may already be left over from namespaces you deleted. After you upgrade the control plane, run the cleanup script once. It needs the kubectl context of the control plane and of each data, workflow, and observability plane cluster. For every `openchoreo-kv-<namespace>` and `workflows-<namespace>` namespace on those clusters, the script:
 
 - Deletes the plane namespace if `<namespace>` no longer exists on the control plane, which removes its secret values from the secret store.
-- Adds the labels if `<namespace>` exists, so OpenChoreo deletes the plane namespace when you delete `<namespace>`.
+- Adds the labels if `<namespace>` exists, so OpenRiti deletes the plane namespace when you delete `<namespace>`.
 - Turns on store cleanup for every PushSecret in the plane namespace that doesn't have it, such as a git secret created before v1.4. Without it, deleting the PushSecret leaves its value in the secret store.
 
 Download the script:
@@ -202,7 +202,7 @@ Download the script:
 :::warning Pass the right contexts
 `--cp-context` must point at the control plane that the plane clusters belong to, and each `--plane-context` at one of its plane clusters. The script treats every namespace it can't find through `--cp-context` as deleted. With a wrong `--cp-context`, `--apply` deletes the plane namespaces of namespaces that still exist, together with their secret values in the secret store.
 
-To confirm the control plane context, list its OpenChoreo namespaces. They should be the namespaces you use:
+To confirm the control plane context, list its OpenRiti namespaces. They should be the namespaces you use:
 
 ```bash
 kubectl --context <control-plane-context> get namespaces -l openchoreo.dev/control-plane=true
@@ -236,7 +236,7 @@ Each line of the output names an action:
 | `skip`                                      | The plane namespace is already being deleted, or you excluded it with `--skip`.                                              |
 | `enable store cleanup on PushSecret <name>` | A PushSecret without store cleanup, such as a git secret created before v1.4, gets it before its plane namespace is handled. |
 
-Check the `delete` and `label` lines before you apply them. On a cluster shared with other software, a namespace that only follows the same naming pattern can show up too, and labeling it marks it for deletion with the OpenChoreo namespace of the same name. Leave such a namespace out with `--skip <name>`, repeated for each. `--skip` applies to every plane context in the run. If the same name is an OpenChoreo plane namespace on another cluster, run the script once per plane cluster and pass `--skip` only in the run for the cluster with the unrelated namespace.
+Check the `delete` and `label` lines before you apply them. On a cluster shared with other software, a namespace that only follows the same naming pattern can show up too, and labeling it marks it for deletion with the OpenRiti namespace of the same name. Leave such a namespace out with `--skip <name>`, repeated for each. `--skip` applies to every plane context in the run. If the same name is an OpenRiti plane namespace on another cluster, run the script once per plane cluster and pass `--skip` only in the run for the cluster with the unrelated namespace.
 
 Then run the same command with `--apply`, keeping any `--skip` options:
 
@@ -253,7 +253,7 @@ Running the script again is safe. The plane namespaces it already handled show `
 
 ## Default notification channels are no longer set automatically
 
-In v1.3, OpenChoreo marked the first notification channel created in an environment as the environment's default. v1.4 doesn't. A channel is the default only when its `isEnvDefault` is `true`. See [Default Notification Channel](../observability/notification-channels.mdx#default-notification-channel).
+In v1.3, OpenRiti marked the first notification channel created in an environment as the environment's default. v1.4 doesn't. A channel is the default only when its `isEnvDefault` is `true`. See [Default Notification Channel](../observability/notification-channels.mdx#default-notification-channel).
 
 Most installations need no action:
 
@@ -276,7 +276,7 @@ The v1.4 portal image (`openchoreo-ui`) is built on Backstage 1.57 and runs on N
 
 When the v1.4 portal starts, it migrates its database. These migrations only run forward, so the v1.3 portal may not start against a database the v1.4 portal has migrated. To be able to roll back, back up the database before you upgrade the control plane:
 
-- **SQLite without persistence** (the default, `backstage.database.sqlite.persistence.enabled: false`): there is nothing to back up. The portal rebuilds its catalog from OpenChoreo on every start.
+- **SQLite without persistence** (the default, `backstage.database.sqlite.persistence.enabled: false`): there is nothing to back up. The portal rebuilds its catalog from OpenRiti on every start.
 - **SQLite with persistence**: stop the portal first, so that nothing writes to the database while you copy it. Scale the portal Deployment to zero, wait for its pods to terminate, and copy the database files from its PersistentVolumeClaim, for example with a temporary pod that mounts the claim. The upgrade scales the portal back up, unless you turned on `backstage.autoscaling.enabled`: then the chart doesn't set the replica count, and you scale the portal back up yourself with `kubectl scale`.
 - **PostgreSQL**: take a dump or a snapshot of the portal's databases.
 
@@ -298,4 +298,4 @@ If you add portal configuration through `backstage.appConfig`, check it for thes
 
 The portal's request logs no longer include a `date` field. Its logs are JSON, and every line now has a `timestamp` field instead. If a log pipeline or dashboard reads `date` from the portal's logs, change it to `timestamp`.
 
-If you build your own portal image from the OpenChoreo Backstage plugins, see [Migrating from 1.3.x to 1.4.x](../backstage-plugins/migration-1.3-to-1.4.mdx).
+If you build your own portal image from the OpenRiti Backstage plugins, see [Migrating from 1.3.x to 1.4.x](../backstage-plugins/migration-1.3-to-1.4.mdx).

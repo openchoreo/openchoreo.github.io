@@ -27,7 +27,7 @@ const proofPoints = [
   {
     title: "One platform for engineers",
     description:
-      "OpenChoreo turns golden paths, policy, orchestration, and runtime control into a coherent internal platform.",
+      "OpenRiti turns golden paths, policy, orchestration, and runtime control into a coherent internal platform.",
   },
   {
     title: "One model behind both",
@@ -43,7 +43,7 @@ const sections: StorySection[] = [
     description:
       "The portal isn't just displaying information; there's a platform behind it. A control plane compiles developer intent into Kubernetes resources, enforces policies during compilation, continuously reconciles drift, and aggregates runtime state back to the portal. Intent flows down, reality flows up.",
     image: portalPlatformView,
-    alt: "OpenChoreo platform overview in the Backstage portal.",
+    alt: "OpenRiti platform overview in the Backstage portal.",
   },
   {
     eyebrow: "Catalog",
@@ -52,7 +52,7 @@ const sections: StorySection[] = [
       "Projects, components, endpoints, resources, and dependencies aren't just static catalog entries. They carry runtime semantics: a project becomes an isolation boundary, an endpoint gets visibility-driven network policies, and a dependency becomes enforced traffic flow. What's in the catalog is what's running in the cluster.",
     image:
       "/img/explore/backstage-powered-developer-portal/catalog-runtime-semantics.png",
-    alt: "Catalog and platform runtime entities in the OpenChoreo portal.",
+    alt: "Catalog and platform runtime entities in the OpenRiti portal.",
   },
   {
     eyebrow: "Architecture",
@@ -70,7 +70,7 @@ const sections: StorySection[] = [
       "Logs, metrics, and traces feed back through the same abstractions developers already understand. The control plane compiled those abstractions to Kubernetes, so it can map runtime data back to the right component in the right environment without another context switch.",
     image:
       "/img/explore/backstage-powered-developer-portal/built-in-observability.png",
-    alt: "Observability views for a component in the OpenChoreo portal.",
+    alt: "Observability views for a component in the OpenRiti portal.",
   },
   {
     eyebrow: "Platform AI Agents",
@@ -97,7 +97,7 @@ const sections: StorySection[] = [
       "Trigger builds and track their progress from the same interface where you manage your components. The workflow plane handles execution with Cloud Native Buildpacks and Argo Workflows. The portal is where developers interact.",
     image:
       "/img/explore/backstage-powered-developer-portal/build-from-the-portal.png",
-    alt: "Build workflow status displayed in the OpenChoreo portal.",
+    alt: "Build workflow status displayed in the OpenRiti portal.",
   },
   {
     eyebrow: "Environments and Promotion",
@@ -115,7 +115,7 @@ const sections: StorySection[] = [
       "Define who can see, deploy, and manage what with scoped RBAC that works across the portal, the control plane, and your workload clusters. Permissions follow your namespace structure.",
     image:
       "/img/explore/backstage-powered-developer-portal/role-based-access-control.png",
-    alt: "Access control management in the OpenChoreo portal.",
+    alt: "Access control management in the OpenRiti portal.",
   },
   {
     eyebrow: "Ownership and Multi-Tenancy",
@@ -133,7 +133,7 @@ const sections: StorySection[] = [
       "Namespaces, data planes, environments, component types, and traits are laid out in one view. This is the vocabulary you define as a platform engineer, and the portal makes it visible to everyone.",
     image:
       "/img/explore/backstage-powered-developer-portal/platform-at-a-glance.png",
-    alt: "Platform graph view in the OpenChoreo portal.",
+    alt: "Platform graph view in the OpenRiti portal.",
   },
   {
     eyebrow: "GitOps",
@@ -142,7 +142,7 @@ const sections: StorySection[] = [
       "Every portal action has a declarative equivalent. The portal and YAML aren't competing interfaces; they're two views of the same abstractions, which keeps the experience GitOps-friendly by design.",
     image:
       "/img/explore/backstage-powered-developer-portal/yaml-when-you-want-it.png",
-    alt: "Declarative YAML view alongside portal workflows in OpenChoreo.",
+    alt: "Declarative YAML view alongside portal workflows in OpenRiti.",
   },
   {
     eyebrow: "Kubernetes Abstractions",
@@ -159,7 +159,7 @@ export default function BackstagePoweredDeveloperPortal(): ReactNode {
   return (
     <Layout
       title="Backstage-Powered Developer Portal"
-      description="Explore how OpenChoreo combines a Backstage-powered portal with a real platform behind it."
+      description="Explore how OpenRiti combines a Backstage-powered portal with a real platform behind it."
     >
       <main className={styles.page}>
         <section className={styles.hero}>
@@ -171,7 +171,7 @@ export default function BackstagePoweredDeveloperPortal(): ReactNode {
                   Backstage-Powered Developer Portal
                 </h1>
                 <p className={styles.heroLead}>
-                  Backstage gives developers one tab instead of 100. OpenChoreo
+                  Backstage gives developers one tab instead of 100. OpenRiti
                   gives platform engineers one platform instead of 100 tools.
                   Together, they turn an informational portal into an actionable
                   developer platform.
@@ -192,7 +192,7 @@ export default function BackstagePoweredDeveloperPortal(): ReactNode {
                   src={useBaseUrl(
                     "/img/explore/backstage-powered-developer-portal/hero-home.png",
                   )}
-                  alt="OpenChoreo portal home view powered by Backstage."
+                  alt="OpenRiti portal home view powered by Backstage."
                   className={styles.heroVisual}
                   fillContainer
                   gutterBottom={false}
@@ -265,7 +265,7 @@ export default function BackstagePoweredDeveloperPortal(): ReactNode {
                   One Tab. One Platform. Everything Connected.
                 </h2>
                 <p className={styles.ctaText}>
-                  Backstage gives developers the portal. OpenChoreo gives
+                  Backstage gives developers the portal. OpenRiti gives
                   platform engineers the platform behind it.
                 </p>
               </div>

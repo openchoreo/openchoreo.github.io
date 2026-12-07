@@ -1,20 +1,20 @@
 ---
 title: Logs
-description: Collect container logs and query them by OpenChoreo concepts or by raw Kubernetes coordinates.
+description: Collect container logs and query them by OpenRiti concepts or by raw Kubernetes coordinates.
 ---
 
 # Logs
 
-OpenChoreo observability logs module collects container logs from all containers in the cluster, except for the logs collector containers.
-Collected logs are enriched with Kubernetes metadata to support querying by OpenChoreo concepts (projects, components, environments, etc.).
+OpenRiti observability logs module collects container logs from all containers in the cluster, except for the logs collector containers.
+Collected logs are enriched with Kubernetes metadata to support querying by OpenRiti concepts (projects, components, environments, etc.).
 
 ## Querying Logs
 
-The Observer API provides a REST API for querying logs of a specific OpenChoreo component, Resource or workflow run using OpenChoreo concepts as filters.
-This can be accessed via the Backstage portal, OpenChoreo CLI or OpenChoreo MCP server. The logs and Kubernetes events of a Resource are available in the Backstage portal, and need a logs module that supports Resources. See [Logs, Events, and Metrics](../resource-types.md#logs-events-and-metrics) for how a ResourceType makes them findable.
-Observer handles the authentication and authorization based on OpenChoreo user identity.
+The Observer API provides a REST API for querying logs of a specific OpenRiti component, Resource or workflow run using OpenRiti concepts as filters.
+This can be accessed via the Backstage portal, OpenRiti CLI or OpenRiti MCP server. The logs and Kubernetes events of a Resource are available in the Backstage portal, and need a logs module that supports Resources. See [Logs, Events, and Metrics](../resource-types.md#logs-events-and-metrics) for how a ResourceType makes them findable.
+Observer handles the authentication and authorization based on OpenRiti user identity.
 
 ## Platform Logs
 
-The same collected logs can also be queried by raw Kubernetes coordinates (cluster, namespace, pod, container and pod labels) instead of OpenChoreo concepts.
-Platform engineers use this to read the logs of OpenChoreo's own components and the infrastructure around them. See [Platform Logs](./platform-logs.mdx).
+The same collected logs can also be queried by raw Kubernetes coordinates (cluster, namespace, pod, container and pod labels) instead of OpenRiti concepts.
+Platform engineers use this to read the logs of OpenRiti's own components and the infrastructure around them. See [Platform Logs](./platform-logs.mdx).

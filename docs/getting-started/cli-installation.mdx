@@ -1,6 +1,6 @@
 ---
 title: CLI Installation
-description: Install the OpenChoreo CLI (occ) on macOS, Linux, and Windows
+description: Install the OpenRiti CLI (occ) on macOS, Linux, and Windows
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -10,7 +10,7 @@ import { versions, defaultCredentials } from "../_constants.mdx";
 
 # CLI Installation
 
-The OpenChoreo CLI (`occ`) is the command-line interface for managing OpenChoreo resources, projects, and deployments.
+The OpenRiti CLI (`occ`) is the command-line interface for managing OpenRiti resources, projects, and deployments.
 
 ## Installation
 
@@ -109,11 +109,11 @@ sudo mv occ /usr/local/bin/`}
 
 ## Login
 
-After installing the CLI, configure the OpenChoreo control plane URL and authenticate to start managing resources.
+After installing the CLI, configure the OpenRiti control plane URL and authenticate to start managing resources.
 
 ### Configure Control Plane
 
-Set the OpenChoreo API server endpoint:
+Set the OpenRiti API server endpoint:
 
 <CodeBlock language="bash">
   {`occ config controlplane update default --url https://api.<your-domain>`}
@@ -135,7 +135,7 @@ For local k3d setups, the URL is `http://api.openchoreo.localhost:8080`. Add the
 
 ### Self-Signed TLS Certificates
 
-If your OpenChoreo setup uses self-signed certificates (the default for the [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide), the CLI will fail with certificate verification errors like `x509: certificate is not trusted`. You need to trust the CA certificate on your machine.
+If your OpenRiti setup uses self-signed certificates (the default for the [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide), the CLI will fail with certificate verification errors like `x509: certificate is not trusted`. You need to trust the CA certificate on your machine.
 
 Extract the CA certificate from your cluster:
 
@@ -173,7 +173,7 @@ Import-Certificate -FilePath .\openchoreo-ca.crt -CertStoreLocation Cert:\LocalM
 
 ### Authenticate
 
-Login to OpenChoreo using the web browser:
+Login to OpenRiti using the web browser:
 
 <CodeBlock language="bash">{`occ login`}</CodeBlock>
 

@@ -5,7 +5,7 @@ description: Define alert rules on components, override them per environment, an
 
 # Alerting
 
-OpenChoreo provides a unified alerting experience based on logs and resource usage metrics.
+OpenRiti provides a unified alerting experience based on logs and resource usage metrics.
 Alert rules are defined as traits on components and are automatically created for each environment by the control plane during component releases.
 Alert notifications are configured as notification channels and are sent through the configured channels when an alert is triggered.
 
@@ -58,7 +58,7 @@ flowchart
 
 ## Alert Rule Configuration (Developers)
 
-OpenChoreo ships a default trait named `observability-alert-rule` that developers attach to their components to define alert rules.
+OpenRiti ships a default trait named `observability-alert-rule` that developers attach to their components to define alert rules.
 Platform engineers can define their own traits to provide platform-specific alert rules as required.
 See [Alerts and Incidents](../../developer-guide/monitor-and-troubleshoot/alerts-and-incidents.md) in the Developer Guide for the trait's parameters and examples.
 
@@ -111,7 +111,7 @@ Alert notifications are sent through notification channels, configured per envir
 
 ## AI-Powered Root Cause Analysis
 
-When incident creation and AI RCA are enabled for an alert rule (via `actions.incident.enabled: true` and `actions.incident.triggerAiRca: true`), OpenChoreo's SRE Agent automatically analyzes the incident and generates a root cause analysis report.
+When incident creation and AI RCA are enabled for an alert rule (via `actions.incident.enabled: true` and `actions.incident.triggerAiRca: true`), OpenRiti's SRE Agent automatically analyzes the incident and generates a root cause analysis report.
 
 Platform engineers configure the SRE Agent deployment via the observability plane Helm chart (`rca.*` values), and enable AI RCA for an alert rule through trait environment configs and `ReleaseBinding` overrides.
 
@@ -119,9 +119,9 @@ See [SRE Agent](../../ai/sre-agent.mdx) for configuration details.
 
 ## Viewing Alerts and Incidents
 
-Once alert rules are in place and notifications are configured, OpenChoreo also persists alert events and incidents in the observability plane.
-You can query them via the Observer API. This can be accessed via the Backstage portal or the OpenChoreo MCP server.
-Observer handles the authentication and authorization based on OpenChoreo user identity.
+Once alert rules are in place and notifications are configured, OpenRiti also persists alert events and incidents in the observability plane.
+You can query them via the Observer API. This can be accessed via the Backstage portal or the OpenRiti MCP server.
+Observer handles the authentication and authorization based on OpenRiti user identity.
 
 For a full, end-to-end walkthrough of defining alert rules, configuring channels, and triggering alerts, refer to the [Component Alerts sample](https://github.com/openchoreo/openchoreo/tree/main/samples/component-alerts).
 

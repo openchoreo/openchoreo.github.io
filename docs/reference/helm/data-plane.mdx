@@ -93,35 +93,35 @@ For full configuration options, please refer to the [official chart documentatio
 
 Prometheus stack configuration (kube-prometheus-stack sub-chart). Provides metrics collection for workload observability.
 
-| Parameter                                                            | Description                                                                          | Type      | Default                    |
-| :------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :-------- | :------------------------- |
-| `kube-prometheus-stack.alertmanager.enabled`                         | Enable Alertmanager for alert management (not used by OpenChoreo)                    | `boolean` | `false`                    |
-| `kube-prometheus-stack.cleanPrometheusOperatorObjectNames`           | Produce cleaner resource names without redundant prefixes                            | `boolean` | `true`                     |
-| `kube-prometheus-stack.coreDns.enabled`                              | Enable CoreDNS metrics collection                                                    | `boolean` | `false`                    |
-| `kube-prometheus-stack.crds.enabled`                                 | Install Prometheus Operator CRDs (ServiceMonitor, PodMonitor, etc.)                  | `boolean` | `true`                     |
-| `kube-prometheus-stack.defaultRules.create`                          | Create default alerting rules (disabled - OpenChoreo uses custom rules)              | `boolean` | `false`                    |
-| `kube-prometheus-stack.enabled`                                      | Enable the Prometheus monitoring stack for metrics collection                        | `boolean` | `false`                    |
-| `kube-prometheus-stack.fullnameOverride`                             | Override the full name of Prometheus stack resources                                 | `string`  | `openchoreo-observability` |
-| `kube-prometheus-stack.grafana.enabled`                              | Enable Grafana dashboards (not used by OpenChoreo - use observability plane instead) | `boolean` | `false`                    |
-| `kube-prometheus-stack.kube-state-metrics.collectors`                | Kubernetes resource types to collect metrics from                                    | `array`   | `["pods"]`                 |
-| `kube-prometheus-stack.kube-state-metrics.fullnameOverride`          | Override the full name of kube-state-metrics resources                               | `string`  | `kube-state-metrics`       |
-| `kube-prometheus-stack.kube-state-metrics.metricAllowlist`           | Specific metrics to collect (allowlist filter)                                       | `array`   |                            |
-| `kube-prometheus-stack.kube-state-metrics.metricLabelsAllowlist`     | Pod labels to include in metrics for filtering by OpenChoreo resources               | `array`   |                            |
-| `kube-prometheus-stack.kubeApiServer.enabled`                        | Enable API server metrics collection                                                 | `boolean` | `false`                    |
-| `kube-prometheus-stack.kubeControllerManager.enabled`                | Enable controller manager metrics collection                                         | `boolean` | `false`                    |
-| `kube-prometheus-stack.kubeEtcd.enabled`                             | Enable etcd metrics collection                                                       | `boolean` | `false`                    |
-| `kube-prometheus-stack.kubeProxy.enabled`                            | Enable kube-proxy metrics collection                                                 | `boolean` | `false`                    |
-| `kube-prometheus-stack.kubeScheduler.enabled`                        | Enable scheduler metrics collection                                                  | `boolean` | `false`                    |
-| `kube-prometheus-stack.nodeExporter.enabled`                         | Enable node-level metrics collection                                                 | `boolean` | `false`                    |
-| `kube-prometheus-stack.prometheus.agentMode`                         | Run Prometheus in agent mode for lightweight remote-write only operation             | `boolean` | `true`                     |
-| `kube-prometheus-stack.prometheus.enabled`                           | Deploy a Prometheus instance (requires Prometheus Operator)                          | `boolean` | `true`                     |
-| `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite`        | Remote write endpoints for forwarding metrics to external storage                    | `array`   |                            |
-| `kube-prometheus-stack.prometheusOperator.enabled`                   | Enable Prometheus Operator for managing Prometheus instances                         | `boolean` | `true`                     |
-| `kube-prometheus-stack.prometheusOperator.fullnameOverride`          | Override the full name of Prometheus Operator resources                              | `string`  | `prometheus-operator`      |
-| `kube-prometheus-stack.prometheusOperator.resources.limits.cpu`      | CPU limit for Prometheus Operator                                                    | `string`  | `40m`                      |
-| `kube-prometheus-stack.prometheusOperator.resources.limits.memory`   | Memory limit for Prometheus Operator                                                 | `string`  | `50Mi`                     |
-| `kube-prometheus-stack.prometheusOperator.resources.requests.cpu`    | CPU request for Prometheus Operator                                                  | `string`  | `20m`                      |
-| `kube-prometheus-stack.prometheusOperator.resources.requests.memory` | Memory request for Prometheus Operator                                               | `string`  | `30Mi`                     |
+| Parameter                                                            | Description                                                                        | Type      | Default                    |
+| :------------------------------------------------------------------- | :--------------------------------------------------------------------------------- | :-------- | :------------------------- |
+| `kube-prometheus-stack.alertmanager.enabled`                         | Enable Alertmanager for alert management (not used by OpenRiti)                    | `boolean` | `false`                    |
+| `kube-prometheus-stack.cleanPrometheusOperatorObjectNames`           | Produce cleaner resource names without redundant prefixes                          | `boolean` | `true`                     |
+| `kube-prometheus-stack.coreDns.enabled`                              | Enable CoreDNS metrics collection                                                  | `boolean` | `false`                    |
+| `kube-prometheus-stack.crds.enabled`                                 | Install Prometheus Operator CRDs (ServiceMonitor, PodMonitor, etc.)                | `boolean` | `true`                     |
+| `kube-prometheus-stack.defaultRules.create`                          | Create default alerting rules (disabled - OpenRiti uses custom rules)              | `boolean` | `false`                    |
+| `kube-prometheus-stack.enabled`                                      | Enable the Prometheus monitoring stack for metrics collection                      | `boolean` | `false`                    |
+| `kube-prometheus-stack.fullnameOverride`                             | Override the full name of Prometheus stack resources                               | `string`  | `openchoreo-observability` |
+| `kube-prometheus-stack.grafana.enabled`                              | Enable Grafana dashboards (not used by OpenRiti - use observability plane instead) | `boolean` | `false`                    |
+| `kube-prometheus-stack.kube-state-metrics.collectors`                | Kubernetes resource types to collect metrics from                                  | `array`   | `["pods"]`                 |
+| `kube-prometheus-stack.kube-state-metrics.fullnameOverride`          | Override the full name of kube-state-metrics resources                             | `string`  | `kube-state-metrics`       |
+| `kube-prometheus-stack.kube-state-metrics.metricAllowlist`           | Specific metrics to collect (allowlist filter)                                     | `array`   |                            |
+| `kube-prometheus-stack.kube-state-metrics.metricLabelsAllowlist`     | Pod labels to include in metrics for filtering by OpenRiti resources               | `array`   |                            |
+| `kube-prometheus-stack.kubeApiServer.enabled`                        | Enable API server metrics collection                                               | `boolean` | `false`                    |
+| `kube-prometheus-stack.kubeControllerManager.enabled`                | Enable controller manager metrics collection                                       | `boolean` | `false`                    |
+| `kube-prometheus-stack.kubeEtcd.enabled`                             | Enable etcd metrics collection                                                     | `boolean` | `false`                    |
+| `kube-prometheus-stack.kubeProxy.enabled`                            | Enable kube-proxy metrics collection                                               | `boolean` | `false`                    |
+| `kube-prometheus-stack.kubeScheduler.enabled`                        | Enable scheduler metrics collection                                                | `boolean` | `false`                    |
+| `kube-prometheus-stack.nodeExporter.enabled`                         | Enable node-level metrics collection                                               | `boolean` | `false`                    |
+| `kube-prometheus-stack.prometheus.agentMode`                         | Run Prometheus in agent mode for lightweight remote-write only operation           | `boolean` | `true`                     |
+| `kube-prometheus-stack.prometheus.enabled`                           | Deploy a Prometheus instance (requires Prometheus Operator)                        | `boolean` | `true`                     |
+| `kube-prometheus-stack.prometheus.prometheusSpec.remoteWrite`        | Remote write endpoints for forwarding metrics to external storage                  | `array`   |                            |
+| `kube-prometheus-stack.prometheusOperator.enabled`                   | Enable Prometheus Operator for managing Prometheus instances                       | `boolean` | `true`                     |
+| `kube-prometheus-stack.prometheusOperator.fullnameOverride`          | Override the full name of Prometheus Operator resources                            | `string`  | `prometheus-operator`      |
+| `kube-prometheus-stack.prometheusOperator.resources.limits.cpu`      | CPU limit for Prometheus Operator                                                  | `string`  | `40m`                      |
+| `kube-prometheus-stack.prometheusOperator.resources.limits.memory`   | Memory limit for Prometheus Operator                                               | `string`  | `50Mi`                     |
+| `kube-prometheus-stack.prometheusOperator.resources.requests.cpu`    | CPU request for Prometheus Operator                                                | `string`  | `20m`                      |
+| `kube-prometheus-stack.prometheusOperator.resources.requests.memory` | Memory request for Prometheus Operator                                             | `string`  | `30Mi`                     |
 
 ## Kubernetes Cluster Domain
 

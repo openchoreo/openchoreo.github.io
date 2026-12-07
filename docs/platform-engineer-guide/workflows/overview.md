@@ -1,14 +1,14 @@
 ---
 title: Overview
-description: Understand how Workflows work in OpenChoreo
+description: Understand how Workflows work in OpenRiti
 ---
 
-# Workflows in OpenChoreo
+# Workflows in OpenRiti
 
-OpenChoreo provides a unified **Workflow** design for running automation tasks. Whether you need component CI builds, infrastructure provisioning, data pipelines, or any other automation, it all uses the same Workflow and WorkflowRun resources.
+OpenRiti provides a unified **Workflow** design for running automation tasks. Whether you need component CI builds, infrastructure provisioning, data pipelines, or any other automation, it all uses the same Workflow and WorkflowRun resources.
 
 :::note
-OpenChoreo currently supports only Argo Workflows as the underlying engine for executing workflows. It can be extended to support more Kubernetes-native engines.
+OpenRiti currently supports only Argo Workflows as the underlying engine for executing workflows. It can be extended to support more Kubernetes-native engines.
 :::
 
 ## Multi-Plane Architecture
@@ -87,7 +87,7 @@ spec:
 ```
 
 :::info You don't create Argo Workflow CRs by hand
-At runtime, OpenChoreo renders `runTemplate` and creates an Argo `Workflow` **instance** in the workflow plane.
+At runtime, OpenRiti renders `runTemplate` and creates an Argo `Workflow` **instance** in the workflow plane.
 As a Platform Engineer, you only author the inline template inside the Workflow CR's `runTemplate`.
 :::
 
@@ -116,7 +116,7 @@ CI workflows (also known as component workflows) are regular Workflow CRs used w
 - **ComponentType governance** via `allowedWorkflows`
 - **Workload generation** from build outputs
 
-In OpenChoreo, a Workflow is "component-capable" when:
+In OpenRiti, a Workflow is "component-capable" when:
 
 1. It carries `openchoreo.dev/workflow-type: "component"` (required for UI to categorize CI workflows)
 2. It is referenced by a Component via `Component.spec.workflow.name`

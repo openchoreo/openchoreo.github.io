@@ -1,22 +1,22 @@
 ---
 title: Gateway Topology
-description: Understand how OpenChoreo provisions and manages API Gateway resources using the Kubernetes Gateway API.
+description: Understand how OpenRiti provisions and manages API Gateway resources using the Kubernetes Gateway API.
 sidebar_position: 2
 ---
 
 # API Gateway Topology
 
-OpenChoreo has a well-architected API Gateway topology designed to cater to a wide range of API Gateway use cases. The topology is built on top of three main principles:
+OpenRiti has a well-architected API Gateway topology designed to cater to a wide range of API Gateway use cases. The topology is built on top of three main principles:
 
 1. **Traffic Direction** — Whether traffic flows into the cluster (Ingress) or out of it (Egress)
 2. **Networking Configuration** — Whether the gateway is exposed externally to the internet or internally within the cluster network / VPC
 3. **Granularity** — Whether the gateway is shared at the DataPlane level or dedicated to a specific Environment
 
-These three dimensions can be combined to describe any gateway in an OpenChoreo deployment.
+These three dimensions can be combined to describe any gateway in an OpenRiti deployment.
 
 ## Default Gateway
 
-By default, OpenChoreo installs one gateway at the DataPlane level:
+By default, OpenRiti installs one gateway at the DataPlane level:
 
 | Gateway                  | Traffic Direction | Networking | Granularity |
 | ------------------------ | ----------------- | ---------- | ----------- |
@@ -112,7 +112,7 @@ spec:
 
 **Step 3: Register on the DataPlane**
 
-Register the internal gateway on the `DataPlane` resource so OpenChoreo routes internal traffic through it:
+Register the internal gateway on the `DataPlane` resource so OpenRiti routes internal traffic through it:
 
 ```bash
 kubectl patch dataplane default -n default --type merge -p '{
@@ -147,7 +147,7 @@ For an internal `LoadBalancer` gateway, the host depends on your DNS setup. Your
 
 ## Environment Gateway
 
-OpenChoreo supports environment-level gateways for advanced use cases where a dedicated gateway is required for a specific environment — such as a production environment that demands traffic isolation, independent scaling, or separate TLS termination.
+OpenRiti supports environment-level gateways for advanced use cases where a dedicated gateway is required for a specific environment — such as a production environment that demands traffic isolation, independent scaling, or separate TLS termination.
 
 ```
 DataPlane Level Gateway          Environment Level Gateway
@@ -227,4 +227,4 @@ src={require("./environment.png").default}
 alt="Backstage Environment Definition tab"
 />
 
-OpenChoreo will then route all APIs and routes belonging to that environment through the dedicated gateway instead of the shared Dataplane level gateway.
+OpenRiti will then route all APIs and routes belonging to that environment through the dedicated gateway instead of the shared Dataplane level gateway.

@@ -16,35 +16,35 @@ const technologies: Technology[] = [
   {
     name: "Kubernetes",
     description:
-      "The foundation for OpenChoreo. OpenChoreo's platform and developer APIs are Kubernetes-native and the control plane uses a controller-based architecture for resilient orchestration across all planes. OpenChoreo can run on any Kubernetes distribution.",
+      "The foundation for OpenRiti. OpenRiti's platform and developer APIs are Kubernetes-native and the control plane uses a controller-based architecture for resilient orchestration across all planes. OpenRiti can run on any Kubernetes distribution.",
     logo: "/img/logos/tech-logo-kubernetes.webp",
     link: "https://kubernetes.io/",
   },
   {
     name: "Argo Workflows",
     description:
-      "The default workflow module powering the OpenChoreo workflow plane — executes CI workflows and platform automation (generic) workflows as Kubernetes-native DAG workflows. Swappable with other workflow engines through OpenChoreo modules.",
+      "The default workflow module powering the OpenRiti workflow plane — executes CI workflows and platform automation (generic) workflows as Kubernetes-native DAG workflows. Swappable with other workflow engines through OpenRiti modules.",
     logo: "/img/logos/tech-logo-argo.webp",
     link: "https://argoproj.github.io/workflows/",
   },
   {
     name: "Podman",
     description:
-      "Daemonless, rootless OCI container runtime used to build and run container images for OpenChoreo's CI and generic (e.g. IaC) workflows by default.",
+      "Daemonless, rootless OCI container runtime used to build and run container images for OpenRiti's CI and generic (e.g. IaC) workflows by default.",
     logo: "/img/logos/tech-logo-podman.svg",
     link: "https://podman.io/",
   },
   {
     name: "Cloud Native Buildpacks",
     description:
-      "Converts source code into OCI images without a Dockerfile, enabling zero-config container builds in OpenChoreo's CI workflows.",
+      "Converts source code into OCI images without a Dockerfile, enabling zero-config container builds in OpenRiti's CI workflows.",
     logo: "/img/logos/tech-logo-buildpacks.webp",
     link: "https://buildpacks.io/",
   },
   {
     name: "OpenSearch",
     description:
-      "The default distributed logs module for the observability plane — provides full-text search, alerting, and retention. Swappable with other backends through OpenChoreo modules.",
+      "The default distributed logs module for the observability plane — provides full-text search, alerting, and retention. Swappable with other backends through OpenRiti modules.",
     logo: "/img/logos/tech-logo-opensearch.webp",
     link: "https://opensearch.org/",
   },
@@ -58,21 +58,21 @@ const technologies: Technology[] = [
   {
     name: "OpenTelemetry",
     description:
-      "A vendor-neutral telemetry framework used by OpenChoreo to provide distributed tracing for deployed applications.",
+      "A vendor-neutral telemetry framework used by OpenRiti to provide distributed tracing for deployed applications.",
     logo: "/img/logos/tech-logo-opentelemetry.svg",
     link: "https://opentelemetry.io/",
   },
   {
     name: "Prometheus",
     description:
-      "The default metrics module powering OpenChoreo's observability APIs for distributed metrics collection and alerting capabilities.",
+      "The default metrics module powering OpenRiti's observability APIs for distributed metrics collection and alerting capabilities.",
     logo: "/img/logos/tech-logo-prometheus.webp",
     link: "https://prometheus.io/",
   },
   {
     name: "Flux",
     description:
-      "The default GitOps module — continuously reconciles OpenChoreo's desired platform and application state stored in Git with the control plane.",
+      "The default GitOps module — continuously reconciles OpenRiti's desired platform and application state stored in Git with the control plane.",
     logo: "/img/logos/tech-logo-flux.svg",
     link: "https://fluxcd.io/",
   },
@@ -93,7 +93,7 @@ const technologies: Technology[] = [
   {
     name: "OpenBao",
     description:
-      "The default secret store backend shipped with OpenChoreo. OpenChoreo can integrate with any secret management solution supported by the External Secrets Operator (ESO).",
+      "The default secret store backend shipped with OpenRiti. OpenRiti can integrate with any secret management solution supported by the External Secrets Operator (ESO).",
     logo: "/img/logos/tech-logo-openbao.svg",
     link: "https://openbao.org/",
     className: styles.invertInDarkMode,
@@ -101,7 +101,7 @@ const technologies: Technology[] = [
   {
     name: "Backstage",
     description:
-      "OpenChoreo uses an extended Backstage fork for its internal developer portal (UI), providing a seamless user experience and extensible plugin architecture.",
+      "OpenRiti uses an extended Backstage fork for its internal developer portal (UI), providing a seamless user experience and extensible plugin architecture.",
     logo: "/img/logos/tech-logo-backstage.webp",
     link: "https://backstage.io/",
     className: styles.invertInDarkMode,
@@ -109,7 +109,7 @@ const technologies: Technology[] = [
   {
     name: "Choreo Labs",
     description:
-      "OpenChoreo's battle-tested architecture and concepts were donated to the community by Choreo Labs (formerly WSO2). Choreo Labs also provides optional modules for identity and API management in OpenChoreo.",
+      "OpenRiti's battle-tested architecture and concepts were donated to the community by Choreo Labs (formerly WSO2). Choreo Labs also provides optional modules for identity and API management in OpenRiti.",
     logo: "/img/logos/tech-logo-wso2.webp",
     link: "https://choreolabs.com/engineering-platform/developer-platform/",
     className: styles.invertInDarkMode,
@@ -117,7 +117,7 @@ const technologies: Technology[] = [
   {
     name: "ThunderID",
     description:
-      "The default identity provider — an open-source, high-performance Go-based IAM server. OpenChoreo can use any OAuth2/OIDC-compatible identity provider for user authentication.",
+      "The default identity provider — an open-source, high-performance Go-based IAM server. OpenRiti can use any OAuth2/OIDC-compatible identity provider for user authentication.",
     logo: "/img/logos/tech-logo-wso2-thunder.svg",
     link: "https://github.com/thunder-id/thunderid",
     className: styles.invertInDarkMode,
@@ -125,14 +125,14 @@ const technologies: Technology[] = [
   {
     name: "kgateway",
     description:
-      "The default gateway module — an Envoy-based CNCF project implementing the Kubernetes Gateway API. OpenChoreo can support any Kubernetes gateway (including vendor-specific API-management solutions) through its modular architecture.",
+      "The default gateway module — an Envoy-based CNCF project implementing the Kubernetes Gateway API. OpenRiti can support any Kubernetes gateway (including vendor-specific API-management solutions) through its modular architecture.",
     logo: "/img/logos/tech-logo-kgateway.svg",
     link: "https://kgateway.dev/",
   },
   {
     name: "Helm",
     description:
-      "Kubernetes package manager used to install and lifecycle-manage OpenChoreo's Control, Data, Workflow, and Observability Plane charts.",
+      "Kubernetes package manager used to install and lifecycle-manage OpenRiti's Control, Data, Workflow, and Observability Plane charts.",
     logo: "/img/logos/tech-logo-helm.webp",
     link: "https://helm.sh/",
     className: styles.invertInDarkMode,
@@ -140,21 +140,21 @@ const technologies: Technology[] = [
   {
     name: "CEL",
     description:
-      "The Common Expression Language (CEL) and related extensions power OpenChoreo's programmable component types, traits, workflows and other validation policies.",
+      "The Common Expression Language (CEL) and related extensions power OpenRiti's programmable component types, traits, workflows and other validation policies.",
     logo: "/img/logos/tech-logo-cel.svg",
     link: "https://cel.dev/",
   },
   {
     name: "Apache Casbin",
     description:
-      "OpenChoreo's fine-grained RBAC, ABAC and instance-level authorization capabilities are powered by Apache Casbin, an efficient and powerful open-source authorization library.",
+      "OpenRiti's fine-grained RBAC, ABAC and instance-level authorization capabilities are powered by Apache Casbin, an efficient and powerful open-source authorization library.",
     logo: "/img/logos/tech-logo-casbin.svg",
     link: "https://casbin.org/",
   },
   {
     name: "KEDA",
     description:
-      "Kubernetes Event-driven Autoscaler that powers OpenChoreo's Elastic module for scale-to-zero (this module is under development).",
+      "Kubernetes Event-driven Autoscaler that powers OpenRiti's Elastic module for scale-to-zero (this module is under development).",
     logo: "/img/logos/tech-logo-keda.svg",
     link: "https://keda.sh/",
     className: styles.invertInDarkMode,
@@ -361,7 +361,7 @@ export function ToolchainLogoGrid({
   return (
     <div
       className={styles.logoGrid}
-      aria-label="Projects OpenChoreo is built on"
+      aria-label="Projects OpenRiti is built on"
     >
       {technologies.map((tech) => (
         <ToolchainLogo key={tech.name} tech={tech} />
@@ -369,7 +369,7 @@ export function ToolchainLogoGrid({
       <a
         href={moreUrl}
         className={clsx(styles.tileButton, styles.moreTile)}
-        aria-label="See the full OpenChoreo ecosystem"
+        aria-label="See the full OpenRiti ecosystem"
       >
         …
       </a>
@@ -377,13 +377,13 @@ export function ToolchainLogoGrid({
   );
 }
 
-/** Ecosystem orbit: integration categories around the OpenChoreo logo. */
+/** Ecosystem orbit: integration categories around the OpenRiti logo. */
 export function ToolchainOrbit(): ReactNode {
   const centerLogo = useBaseUrl("/img/openchoreo-logo.svg");
   return (
     <div
       className={styles.graphic}
-      aria-label="OpenChoreo ecosystem integrations"
+      aria-label="OpenRiti ecosystem integrations"
     >
       <div className={styles.orbitOuter} />
       <div className={styles.orbitInner} />
@@ -401,7 +401,7 @@ export function ToolchainOrbit(): ReactNode {
       </svg>
 
       <div className={styles.center}>
-        <img src={centerLogo} alt="OpenChoreo" />
+        <img src={centerLogo} alt="OpenRiti" />
       </div>
 
       {stackLogos.map((item) => (

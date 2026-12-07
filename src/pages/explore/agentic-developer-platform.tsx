@@ -175,14 +175,14 @@ const agentTabs: AgentTab[] = [
     text: 'Integrates with observability and alerting workflows to analyze logs, metrics, and traces, generate likely root-cause reports, and take remediation actions with human approval.',
     image:
       '/img/explore/backstage-powered-developer-portal/ai-root-cause-analysis.png',
-    alt: 'SRE Agent root cause analysis report showing incident overview, likely root causes, and quick fixes in the OpenChoreo portal.',
+    alt: 'SRE Agent root cause analysis report showing incident overview, likely root causes, and quick fixes in the OpenRiti portal.',
   },
   {
     id: 'finops',
     name: 'FinOps agent',
     text: 'Works with budget alerts to generate cost insights and provides recommendations on how to optimize costs.',
     image: '/img/explore/ai-capabilities/finops-agent.png',
-    alt: 'FinOps Agent resource metrics, overprovisioning analysis, and rightsizing recommendation in the OpenChoreo portal.',
+    alt: 'FinOps Agent resource metrics, overprovisioning analysis, and rightsizing recommendation in the OpenRiti portal.',
   },
 ];
 
@@ -210,7 +210,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
   return (
     <Layout
       title='Agentic Developer Platform for Kubernetes'
-      description='Explore how OpenChoreo lets AI agents operate your platform, not just your code, through MCP servers and built-in platform agents.'
+      description='Explore how OpenRiti lets AI agents operate your platform, not just your code, through MCP servers and built-in platform agents.'
     >
       <main className={styles.page}>
         {/* Hero */}
@@ -224,7 +224,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                 </h1>
                 <p className={styles.heroLead}>
                   Agents shouldn't have to reason in raw Kubernetes primitives
-                  or stitch together disconnected tools. OpenChoreo exposes the
+                  or stitch together disconnected tools. OpenRiti exposes the
                   same abstractions, golden paths, and guardrails to AI agents
                   that it gives to developers so agents can deliver, operate,
                   and optimize software as first-class platform users.
@@ -234,7 +234,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                     to={useBaseUrl('/docs/getting-started/quick-start-guide/')}
                     className={styles.filledButton}
                   >
-                    Install OpenChoreo
+                    Install OpenRiti
                   </Button>
                   <Button to={useBaseUrl('/docs/ai/overview/')}>
                     Read the docs
@@ -247,7 +247,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   src={useBaseUrl(
                     '/img/explore/ai-capabilities/ai-capabilities.gif',
                   )}
-                  alt='Diagram of external agents and the OpenChoreo CLI connecting through MCP servers to the control, observability, data, and workflow planes, with built-in platform agents collaborating on top.'
+                  alt='Diagram of external agents and the OpenRiti CLI connecting through MCP servers to the control, observability, data, and workflow planes, with built-in platform agents collaborating on top.'
                   className={styles.heroVisual}
                   fillContainer
                   gutterBottom={false}
@@ -289,7 +289,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   A Platform Built for Agents to Operate On
                 </h2>
                 <p className={styles.sectionDescription}>
-                  OpenChoreo exposes MCP servers for both the Control Plane and
+                  OpenRiti exposes MCP servers for both the Control Plane and
                   the Observability Plane, giving agents access to live platform
                   context; components, environments, deployment state, logs,
                   metrics, traces instead of just source code, disconnected
@@ -302,7 +302,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   src={useBaseUrl(
                     '/img/explore/ai-capabilities/ai-overview.svg',
                   )}
-                  alt='OpenChoreo MCP server configuration in an AI assistant.'
+                  alt='OpenRiti MCP server configuration in an AI assistant.'
                   className={styles.sectionImage}
                   fillContainer
                   gutterBottom={false}
@@ -323,7 +323,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                 </div>
                 <h2 className={styles.sectionTitle}>Bring Your Own Agents</h2>
                 <p className={styles.sectionDescription}>
-                  Use the AI tools and agents you already use with OpenChoreo.
+                  Use the AI tools and agents you already use with OpenRiti.
                 </p>
 
                 <div className={styles.toolTileGrid}>
@@ -359,7 +359,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                     src={useBaseUrl(
                       '/img/explore/ai-capabilities/work-with-agents.png',
                     )}
-                    alt='A coding agent connected to OpenChoreo through client credential authentication.'
+                    alt='A coding agent connected to OpenRiti through client credential authentication.'
                     className={styles.sectionImage}
                     fillContainer
                     gutterBottom={false}
@@ -467,7 +467,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                     src={useBaseUrl(
                       '/img/explore/ai-capabilities/natural-language-interface.png',
                     )}
-                    alt='Portal Assistant chat panel diagnosing a failing request in the OpenChoreo portal.'
+                    alt='Portal Assistant chat panel diagnosing a failing request in the OpenRiti portal.'
                     className={styles.sectionImage}
                     fillContainer
                     gutterBottom={false}
@@ -476,7 +476,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
               </div>
             </div>
 
-            {/* 5. Agentic Skills from the OpenChoreo Ecosystem */}
+            {/* 5. Agentic Skills from the OpenRiti Ecosystem */}
             <div className={styles.storySection}>
               <div className={styles.storyCopy}>
                 <div className={styles.sectionEyebrowRow}>
@@ -484,7 +484,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   <div className={styles.sectionEyebrow}>Agentic Skills</div>
                 </div>
                 <h2 className={styles.sectionTitle}>
-                  Agentic Skills from the OpenChoreo Ecosystem
+                  Agentic Skills from the OpenRiti Ecosystem
                 </h2>
                 <p className={styles.sectionDescription}>
                   A growing ecosystem of reusable agentic skills packages common
@@ -545,7 +545,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   Foundation for an Agentic Developer Platform
                 </h2>
                 <p className={styles.ctaText}>
-                  OpenChoreo does not force AI to reason with Kubernetes
+                  OpenRiti does not force AI to reason with Kubernetes
                   primitives and disconnected tools. It exposes higher-level
                   platform constructs for delivery and operations that agents
                   can understand and act on efficiently.
@@ -572,7 +572,7 @@ export default function AgenticDeveloperPlatform(): ReactNode {
                   to={useBaseUrl('/docs/getting-started/quick-start-guide/')}
                   className={styles.quickActionRow}
                 >
-                  <span>Install OpenChoreo</span>
+                  <span>Install OpenRiti</span>
                   <span className={styles.quickActionArrow}>&rarr;</span>
                 </Link>
 

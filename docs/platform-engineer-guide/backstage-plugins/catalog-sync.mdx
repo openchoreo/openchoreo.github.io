@@ -1,25 +1,25 @@
 ---
 title: Catalog sync
-description: How OpenChoreo entities are mirrored into the Backstage software catalog.
+description: How OpenRiti entities are mirrored into the Backstage software catalog.
 sidebar_position: 3
 ---
 
 # Catalog sync
 
-Once installed, the **`@openchoreo/backstage-plugin-catalog-backend-module`** registers an entity provider that polls the OpenChoreo Platform API on a schedule and writes the result into your Backstage catalog.
+Once installed, the **`@openchoreo/backstage-plugin-catalog-backend-module`** registers an entity provider that polls the OpenRiti Platform API on a schedule and writes the result into your Backstage catalog.
 
 ## What gets synced
 
-| OpenChoreo resource                                   | Backstage entity            | Notes                                                                                                                  |
-| ----------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Namespace                                             | `Domain`                    | One per OpenChoreo namespace.                                                                                          |
-| Project                                               | `System`                    | `spec.domain` references the parent namespace.                                                                         |
-| Component                                             | `Component`                 | `spec.system` references the parent project. `spec.type` is the OpenChoreo component type (e.g. `deployment/service`). |
-| API definition                                        | `API`                       | Linked to its owning component.                                                                                        |
-| Environment                                           | custom kind `environment`   | Listed under each namespace.                                                                                           |
-| ComponentType / Trait / Workflow                      | custom kinds                | Used by the scaffolder templates.                                                                                      |
-| ClusterComponentType / ClusterTrait / ClusterWorkflow | cluster-scoped custom kinds |                                                                                                                        |
-| DataPlane / WorkflowPlane / ObservabilityPlane        | infrastructure entities     | Visible in the platform overview.                                                                                      |
+| OpenRiti resource                                     | Backstage entity            | Notes                                                                                                                |
+| ----------------------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Namespace                                             | `Domain`                    | One per OpenRiti namespace.                                                                                          |
+| Project                                               | `System`                    | `spec.domain` references the parent namespace.                                                                       |
+| Component                                             | `Component`                 | `spec.system` references the parent project. `spec.type` is the OpenRiti component type (e.g. `deployment/service`). |
+| API definition                                        | `API`                       | Linked to its owning component.                                                                                      |
+| Environment                                           | custom kind `environment`   | Listed under each namespace.                                                                                         |
+| ComponentType / Trait / Workflow                      | custom kinds                | Used by the scaffolder templates.                                                                                    |
+| ClusterComponentType / ClusterTrait / ClusterWorkflow | cluster-scoped custom kinds |                                                                                                                      |
+| DataPlane / WorkflowPlane / ObservabilityPlane        | infrastructure entities     | Visible in the platform overview.                                                                                    |
 
 The full set of relations is defined in `@openchoreo/backstage-plugin-common` — `RELATION_DEPLOYS_TO`, `RELATION_USES_PIPELINE`, `RELATION_HOSTED_ON`, etc. The catalog graph picks them up automatically once the entity provider is active.
 
@@ -65,9 +65,9 @@ curl 'http://localhost:7007/api/catalog/entities?filter=kind=component,spec.syst
   -H "Authorization: Bearer ${BACKSTAGE_TOKEN}" | jq
 ```
 
-## How the sync authenticates to OpenChoreo
+## How the sync authenticates to OpenRiti
 
-The entity provider runs as a background task — there's no end-user request to attach a token to. It uses an OAuth2 **client credentials** flow against the OpenChoreo identity provider:
+The entity provider runs as a background task — there's no end-user request to attach a token to. It uses an OAuth2 **client credentials** flow against the OpenRiti identity provider:
 
 ```yaml
 openchoreo:
@@ -77,7 +77,7 @@ openchoreo:
     tokenUrl: http://thunder.openchoreo.localhost:8080/oauth2/token
 ```
 
-The catalog provider only fetches a token when **`openchoreo.features.auth.enabled: true`**. If that flag is `false`, the provider skips authentication and the OpenChoreo API rejects the calls with `MISSING_TOKEN`. As the install guide explains in its [cluster-mirroring callout](./installing-into-existing-backstage.mdx#configure-app-config), this flag must match how your OpenChoreo cluster was deployed — if the cluster runs in auth-off mode the API itself accepts unauthenticated calls and the provider works without credentials.
+The catalog provider only fetches a token when **`openchoreo.features.auth.enabled: true`**. If that flag is `false`, the provider skips authentication and the OpenRiti API rejects the calls with `MISSING_TOKEN`. As the install guide explains in its [cluster-mirroring callout](./installing-into-existing-backstage.mdx#configure-app-config), this flag must match how your OpenRiti cluster was deployed — if the cluster runs in auth-off mode the API itself accepts unauthenticated calls and the provider works without credentials.
 
 ## Common issues
 

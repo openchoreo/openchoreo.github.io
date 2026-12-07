@@ -8,7 +8,7 @@ description: Monitoring rule that triggers alerts when conditions on metrics or 
 An `ObservabilityAlertRule` defines a rule for monitoring runtime observability data (metrics or logs) and triggering alerts when specific conditions are met.
 
 :::tip Generated Resources
-`ObservabilityAlertRule` resources are **generated automatically** by the OpenChoreo control plane during component releases. They are derived from the alert definitions specified in a component's traits and environment-specific parameters are applied via `ReleaseBinding` CR.
+`ObservabilityAlertRule` resources are **generated automatically** by the OpenRiti control plane during component releases. They are derived from the alert definitions specified in a component's traits and environment-specific parameters are applied via `ReleaseBinding` CR.
 :::
 
 :::important Notification Channel Required

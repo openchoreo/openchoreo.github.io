@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Understand how authorization works in OpenChoreo
+description: Understand how authorization works in OpenRiti
 sidebar_position: 1
 keywords:
   - RBAC
@@ -13,17 +13,17 @@ keywords:
   - policy
 ---
 
-# Authorization in OpenChoreo
+# Authorization in OpenRiti
 
-OpenChoreo RBAC controls who can perform what actions on which OpenChoreo resources. It is managed declaratively through Kubernetes Custom Resource Definitions alongside your workloads.
+OpenRiti RBAC controls who can perform what actions on which OpenRiti resources. It is managed declaratively through Kubernetes Custom Resource Definitions alongside your workloads.
 
 :::note
 Authorization can be disabled for testing purposes. When disabled, a passthrough implementation allows all requests without any policy evaluation.
 :::
 
-## What can I do with OpenChoreo RBAC?
+## What can I do with OpenRiti RBAC?
 
-Here are some examples of what you can do with OpenChoreo RBAC:
+Here are some examples of what you can do with OpenRiti RBAC:
 
 - Allow one team to manage components in a single project, while another team has read-only access across the whole namespace.
 - Give a developer permission to create and update components in the `crm` project, but not delete them.
@@ -31,15 +31,15 @@ Here are some examples of what you can do with OpenChoreo RBAC:
 - Allow a service account to view logs and metrics for a specific component, and nothing else.
 - Restrict an auditor to read-only access across every namespace in the cluster.
 
-## How OpenChoreo RBAC works
+## How OpenRiti RBAC works
 
-You control access in OpenChoreo RBAC by defining **roles** and creating **role bindings**. A role is a named collection of allowed actions. A role binding attaches a role to a subject at a specific scope, answering the question "who can do what, and where?"
+You control access in OpenRiti RBAC by defining **roles** and creating **role bindings**. A role is a named collection of allowed actions. A role binding attaches a role to a subject at a specific scope, answering the question "who can do what, and where?"
 
 - **Subject** — _who_ is being granted access.
 - **Role** — _what_ actions are allowed.
 - **Scope** — _where_ in the resource hierarchy the permissions apply.
 
-The rest of this page walks through each of these in detail, followed by how OpenChoreo evaluates a request against them.
+The rest of this page walks through each of these in detail, followed by how OpenRiti evaluates a request against them.
 
 ## Core Concepts
 
@@ -68,7 +68,7 @@ Actions also support wildcards:
 
 ### Resource Hierarchy
 
-Resources in OpenChoreo form a four-level ownership hierarchy:
+Resources in OpenRiti form a four-level ownership hierarchy:
 
 ```
 Cluster (everything)
@@ -107,7 +107,7 @@ Two key properties:
 - **Permissions cascade downward.** Granting `component:view` at the namespace scope allows viewing components in every project within that namespace.
 - **Permissions do not cascade upward.** Even if a role includes actions for higher-level resources (e.g., `environment:view`), a binding scoped to a project will **not** grant access to namespace-level or cluster-level resources. If a user needs visibility into those, add supplementary role mappings at the appropriate scope — see [Scoping Roles Below Cluster Level](../authorization.md#scoping-roles-below-cluster-level).
 
-Each role binding also carries an `effect` field — either `allow` or `deny` (default: `allow`). A `deny` binding is an explicit exception: it revokes access that would otherwise be granted **to the same entitlement value** by an `allow` binding at the same or a higher scope. A `deny` bound to one entitlement value has no effect on access granted to another. See [How OpenChoreo RBAC determines access](#how-openchoreo-rbac-determines-access) for exactly how allow and deny bindings are combined.
+Each role binding also carries an `effect` field — either `allow` or `deny` (default: `allow`). A `deny` binding is an explicit exception: it revokes access that would otherwise be granted **to the same entitlement value** by an `allow` binding at the same or a higher scope. A `deny` bound to one entitlement value has no effect on access granted to another. See [How OpenRiti RBAC determines access](#how-openriti-rbac-determines-access) for exactly how allow and deny bindings are combined.
 
 ### Conditions
 
@@ -115,9 +115,9 @@ A role mapping can optionally carry **conditions** that further narrow when the 
 
 If `conditions` is omitted, the role mapping behaves as a plain RBAC grant. For the full attribute model, evaluation semantics, and examples, see [Conditions on Role Bindings](./conditions.md).
 
-## How OpenChoreo RBAC determines access
+## How OpenRiti RBAC determines access
 
-When a request arrives, OpenChoreo evaluates it against every role binding the subject matches. For each binding, all of the following must hold for the binding to apply:
+When a request arrives, OpenRiti evaluates it against every role binding the subject matches. For each binding, all of the following must hold for the binding to apply:
 
 1. **The subject matches.** One of the caller's entitlement values (e.g., `groups:platformEngineer`) equals the binding's subject.
 2. **The resource is within scope.** The target resource lies at or below the binding's scope in the resource hierarchy. A binding at `namespace: acme` applies to everything inside `acme`; a `ClusterAuthzRoleBinding` with no scope applies cluster-wide.
@@ -153,11 +153,11 @@ Which claim carries the entitlement is a deployment setting. On a deployment key
 
 ### Fail-Closed Evaluation
 
-OpenChoreo evaluates authorization **fail-closed**: if any part of a binding cannot be evaluated cleanly — including malformed condition expressions or other corrupted policy state — `allow` bindings do not grant access and `deny` bindings still deny. A misconfiguration can never silently widen access; the conservative outcome wins. CRDs are validated by admission webhooks at create/update time, so most issues are caught before they ever reach evaluation.
+OpenRiti evaluates authorization **fail-closed**: if any part of a binding cannot be evaluated cleanly — including malformed condition expressions or other corrupted policy state — `allow` bindings do not grant access and `deny` bindings still deny. A misconfiguration can never silently widen access; the conservative outcome wins. CRDs are validated by admission webhooks at create/update time, so most issues are caught before they ever reach evaluation.
 
 ## Authorization CRDs
 
-OpenChoreo uses four CRDs to manage authorization. **Roles** define what actions are permitted, and **role bindings** connect subjects to those roles with a specific scope and effect.
+OpenRiti uses four CRDs to manage authorization. **Roles** define what actions are permitted, and **role bindings** connect subjects to those roles with a specific scope and effect.
 
 | CRD                                                                                    | Scope     | Purpose                                                                                                   |
 | -------------------------------------------------------------------------------------- | --------- | --------------------------------------------------------------------------------------------------------- |

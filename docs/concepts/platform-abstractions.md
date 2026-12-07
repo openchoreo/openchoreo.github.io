@@ -5,26 +5,26 @@ description: Platform abstractions for managing infrastructure
 
 # Platform Abstractions
 
-Platform abstractions in OpenChoreo provide the foundational infrastructure layer that platform engineers use to build
+Platform abstractions in OpenRiti provide the foundational infrastructure layer that platform engineers use to build
 and manage Internal Developer Platforms. These abstractions establish logical boundaries, manage infrastructure
 resources, and define the operational policies that enable developer self-service while maintaining security and
 compliance.
 
 ## Namespace
 
-OpenChoreo uses Kubernetes namespaces to organize and isolate groups of related resources. By default, platform resources like ComponentTypes, Traits, Workflows, DataPlanes, and WorkflowPlanes are created as cluster-scoped resources (ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane, ClusterObservabilityPlane), making them automatically visible to all namespaces. This means any new namespace has access to them out of the box. Platform teams can create namespace-scoped variants when they need to customize or isolate resources for a particular namespace. Resources like Projects, Environments, and DeploymentPipelines remain namespace-scoped since they are inherently tied to a specific namespace context.
+OpenRiti uses Kubernetes namespaces to organize and isolate groups of related resources. By default, platform resources like ComponentTypes, Traits, Workflows, DataPlanes, and WorkflowPlanes are created as cluster-scoped resources (ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane, ClusterObservabilityPlane), making them automatically visible to all namespaces. This means any new namespace has access to them out of the box. Platform teams can create namespace-scoped variants when they need to customize or isolate resources for a particular namespace. Resources like Projects, Environments, and DeploymentPipelines remain namespace-scoped since they are inherently tied to a specific namespace context.
 
-OpenChoreo identifies and manages namespaces through a label (`openchoreo.dev/control-plane: true`). The control plane uses this label to discover namespaces, perform list/get operations, and organize platform resources. When an OpenChoreo cluster is created, the default namespace is automatically labeled with this identifier, enabling immediate platform resource creation.
+OpenRiti identifies and manages namespaces through a label (`openchoreo.dev/control-plane: true`). The control plane uses this label to discover namespaces, perform list/get operations, and organize platform resources. When an OpenRiti cluster is created, the default namespace is automatically labeled with this identifier, enabling immediate platform resource creation.
 
 ## Infrastructure Planes
 
-OpenChoreo separates infrastructure concerns into specialized planes, each serving a distinct purpose in the platform architecture. This separation enables independent scaling, security isolation, and operational management of different platform functions.
+OpenRiti separates infrastructure concerns into specialized planes, each serving a distinct purpose in the platform architecture. This separation enables independent scaling, security isolation, and operational management of different platform functions.
 
 ### Control Plane
 
-The **Control Plane** is the Kubernetes cluster where OpenChoreo itself runs. It hosts the platform's custom resource definitions (CRDs), controllers, and the OpenChoreo API. Platform engineers interact with the control plane to define platform abstractions—ComponentTypes, Traits, Workflows, Environments, and more—and the controllers running here reconcile those resources into running workloads on the connected data planes.
+The **Control Plane** is the Kubernetes cluster where OpenRiti itself runs. It hosts the platform's custom resource definitions (CRDs), controllers, and the OpenRiti API. Platform engineers interact with the control plane to define platform abstractions—ComponentTypes, Traits, Workflows, Environments, and more—and the controllers running here reconcile those resources into running workloads on the connected data planes.
 
-The control plane does not run application workloads directly. Instead, it orchestrates all other planes: rendering releases and applying them to DataPlanes, dispatching builds to WorkflowPlanes, and collecting observability signals from across the fleet. Because all platform state lives here, the control plane is the single source of truth for the entire OpenChoreo installation.
+The control plane does not run application workloads directly. Instead, it orchestrates all other planes: rendering releases and applying them to DataPlanes, dispatching builds to WorkflowPlanes, and collecting observability signals from across the fleet. Because all platform state lives here, the control plane is the single source of truth for the entire OpenRiti installation.
 
 ### DataPlane
 
@@ -36,7 +36,7 @@ DataPlanes encapsulate all the configuration needed to connect to and manage a K
 credentials, TLS certificates, and cluster-specific settings. They enable platform teams to register multiple clusters -
 whether on-premises, in public clouds, or at edge locations - and manage them through a single control plane.
 
-Each DataPlane can host multiple environments and projects, with OpenChoreo managing the creation of namespaces, network
+Each DataPlane can host multiple environments and projects, with OpenRiti managing the creation of namespaces, network
 policies, and other cluster resources automatically. This abstraction allows platform teams to treat clusters as
 interchangeable infrastructure resources, enabling strategies like geographic distribution, compliance-based placement,
 and disaster recovery.
@@ -156,7 +156,7 @@ same release run with different quotas or policies in each environment while the
 ## Component Types
 
 A **ComponentType** is a platform engineer-defined template that governs how components are deployed and managed in
-OpenChoreo. It represents the bridge between developer intent and platform governance, encoding organizational
+OpenRiti. It represents the bridge between developer intent and platform governance, encoding organizational
 policies, best practices, and infrastructure patterns as reusable templates.
 
 ComponentTypes separate developer intent from platform governance. While developers create Components
@@ -165,10 +165,10 @@ requirements should be fulfilled. This separation enables developers to focus on
 engineers maintain control over infrastructure policies, resource limits, security configurations, and operational
 standards.
 
-OpenChoreo also provides **ClusterComponentType**, a cluster-scoped variant of ComponentType. The default platform setup uses ClusterComponentTypes so that all namespaces can reference them without duplication. Namespace-scoped ComponentTypes are available when platform engineers need to customize or override the defaults for a specific namespace.
+OpenRiti also provides **ClusterComponentType**, a cluster-scoped variant of ComponentType. The default platform setup uses ClusterComponentTypes so that all namespaces can reference them without duplication. Namespace-scoped ComponentTypes are available when platform engineers need to customize or override the defaults for a specific namespace.
 
 Each ComponentType (or ClusterComponentType) is built around a specific **workload type** - the primary Kubernetes
-resource that will run the application. OpenChoreo supports four fundamental workload types:
+resource that will run the application. OpenRiti supports four fundamental workload types:
 
 - **deployment**: For long-running services that need continuous availability
 - **statefulset**: For applications requiring stable network identities and persistent storage
@@ -221,7 +221,7 @@ A **Trait** is a platform engineer-defined template that augments components wit
 the ComponentType. Traits enable composable, reusable capabilities that can be attached to any component—such as
 persistent storage, autoscaling, network policies, or sidecar injection.
 
-Similar to ComponentTypes, OpenChoreo provides **ClusterTrait**, a cluster-scoped variant. The default platform setup uses ClusterTraits so that shared cross-cutting concerns are available to all namespaces. Namespace-scoped Traits can override or extend these defaults within a specific namespace.
+Similar to ComponentTypes, OpenRiti provides **ClusterTrait**, a cluster-scoped variant. The default platform setup uses ClusterTraits so that shared cross-cutting concerns are available to all namespaces. Namespace-scoped Traits can override or extend these defaults within a specific namespace.
 
 Traits use the same schema-driven approach as ComponentTypes, with `parameters` for static configuration and
 `environmentConfigs` for environment-specific values. Developers attach Traits to their Components with instance-specific
@@ -243,12 +243,12 @@ of features, platform engineers define focused Traits that developers can mix an
 ## Resource Types
 
 A **ResourceType** is a platform engineer-defined template that governs how managed infrastructure is provisioned in
-OpenChoreo. Where ComponentTypes describe how a code component is deployed, ResourceTypes describe how a Resource is
+OpenRiti. Where ComponentTypes describe how a code component is deployed, ResourceTypes describe how a Resource is
 provisioned: what Kubernetes manifests the platform emits on the data plane, what parameters the developer can set,
 what outputs (hostnames, credentials, connection URLs) the resulting infrastructure exposes to consumers, and what
 retention behavior applies on deletion.
 
-OpenChoreo also provides **ClusterResourceType**, a cluster-scoped variant that is available across all namespaces.
+OpenRiti also provides **ClusterResourceType**, a cluster-scoped variant that is available across all namespaces.
 Use ClusterResourceType for templates intended to be shared platform-wide and namespace-scoped ResourceType for
 templates that are only relevant to a single namespace.
 
@@ -290,7 +290,7 @@ the shared resources seeded into it, such as default-deny NetworkPolicies, Resou
 ImagePullSecrets. This gives infrastructure that is scoped to a project and environment pair a proper home, instead of
 being carried by whichever component's template happened to include it.
 
-OpenChoreo also provides **ClusterProjectType**, a cluster-scoped variant available to projects in all namespaces. The
+OpenRiti also provides **ClusterProjectType**, a cluster-scoped variant available to projects in all namespaces. The
 platform ships a minimal `default` ClusterProjectType that provisions only the namespace; projects created through the
 API or the Backstage UI reference it unless another type is chosen.
 
@@ -309,11 +309,11 @@ that were already cut; they produce a new release that environments adopt throug
 
 ## Workflow and ClusterWorkflow
 
-A **Workflow** is a platform engineer-defined template for running automation tasks in OpenChoreo. Workflows provide
+A **Workflow** is a platform engineer-defined template for running automation tasks in OpenRiti. Workflows provide
 a unified mechanism for both component builds and generic automation — infrastructure provisioning, data pipelines,
 end-to-end testing, and more.
 
-OpenChoreo also provides **ClusterWorkflow**, a cluster-scoped variant of Workflow. While Workflows are
+OpenRiti also provides **ClusterWorkflow**, a cluster-scoped variant of Workflow. While Workflows are
 namespace-scoped and available only within their namespace, ClusterWorkflows are available across all namespaces.
 This is useful when platform engineers want to define shared workflow templates once and allow WorkflowRuns in any
 namespace to reference them, eliminating duplication. Because ClusterWorkflows are cluster-scoped, they can only

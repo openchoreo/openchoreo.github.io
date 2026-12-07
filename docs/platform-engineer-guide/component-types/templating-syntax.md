@@ -5,11 +5,11 @@ description: CEL expression syntax for dynamic resource generation in ComponentT
 
 # Templating Syntax
 
-This guide covers the OpenChoreo templating system for dynamic resource generation in ComponentTypes and Traits.
+This guide covers the OpenRiti templating system for dynamic resource generation in ComponentTypes and Traits.
 
 ## Overview
 
-OpenChoreo's templating system enables dynamic configuration through expressions embedded in YAML/JSON structures. Expressions are enclosed in `${}` and evaluated using [CEL (Common Expression Language)](https://github.com/google/cel-spec).
+OpenRiti's templating system enables dynamic configuration through expressions embedded in YAML/JSON structures. Expressions are enclosed in `${}` and evaluated using [CEL (Common Expression Language)](https://github.com/google/cel-spec).
 
 CEL expressions can be used in:
 
@@ -48,7 +48,7 @@ patches:
 
 - **Template Syntax**: Where expressions can be used and how to control resource generation
 - **CEL Expression Language**: What you can write inside `${}`
-- **[Built-in Functions](../../reference/cel/built-in-functions.md)**: OpenChoreo-provided functions like `oc_omit()`, `oc_merge()`, and `oc_generate_name()`
+- **[Built-in Functions](../../reference/cel/built-in-functions.md)**: OpenRiti-provided functions like `oc_omit()`, `oc_merge()`, and `oc_generate_name()`
 - **[Context Variables](../../reference/cel/context-variables.md)**: Variables providing access to metadata, parameters, workload, and configurations
 
 ## Template Syntax
@@ -354,7 +354,7 @@ decoded: ${string(base64.decode(parameters.encodedValue))}
 
 ### Built-in Functions
 
-OpenChoreo provides built-in CEL functions for common operations:
+OpenRiti provides built-in CEL functions for common operations:
 
 - `oc_omit()` - Remove fields conditionally from output
 - `oc_merge()` - Shallow merge maps
@@ -380,5 +380,5 @@ See the [Context Variables Reference](../../reference/cel/context-variables.md) 
 - [Schema Syntax](./schema-syntax.md) - Parameter validation and defaults
 - [Patching Syntax](./patching-syntax.md) - JSON Patch operations for Traits
 - [Context Variables](../../reference/cel/context-variables.md) - Variables available in templates
-- [Built-in Functions](../../reference/cel/built-in-functions.md) - OpenChoreo CEL functions
+- [Built-in Functions](../../reference/cel/built-in-functions.md) - OpenRiti CEL functions
 - [Configuration Helpers](../../reference/cel/helper-functions.md) - Helper functions for configurations

@@ -16,7 +16,7 @@ export const GitHubSampleLink = ({ path, children }) => (
 
 # Examples Catalog
 
-OpenChoreo empowers developers to build cloud-native applications through practical, real-world examples. This section provides comprehensive tutorials that demonstrate OpenChoreo's capabilities across different use cases and complexity levels.
+OpenRiti empowers developers to build cloud-native applications through practical, real-world examples. This section provides comprehensive tutorials that demonstrate OpenRiti's capabilities across different use cases and complexity levels.
 
 ## Categories
 
@@ -29,7 +29,7 @@ We have categorized the samples based on what you might want to do:
 
 ## Platform Configuration
 
-When you set up OpenChoreo, certain default resources are automatically created to help you get started quickly:
+When you set up OpenRiti, certain default resources are automatically created to help you get started quickly:
 
 - A default namespace
 - A default data plane and workflow plane
@@ -37,7 +37,7 @@ When you set up OpenChoreo, certain default resources are automatically created 
 - A default deployment pipeline connecting these environments
 - A default project to organize applications
 
-OpenChoreo provides abstractions to define:
+OpenRiti provides abstractions to define:
 
 - **Namespaces** – Group projects and manage access boundaries.
 - **Environments** – Set up Dev, Staging, and Prod runtime contexts.
@@ -62,11 +62,11 @@ These default configurations provide a quick starting point. Once you have done 
 
 ## Application Deployment
 
-OpenChoreo uses a flexible ComponentType architecture where platform engineers define templates and developers create components from these templates.
+OpenRiti uses a flexible ComponentType architecture where platform engineers define templates and developers create components from these templates.
 
 ### Understanding ComponentTypes
 
-OpenChoreo provides a **ComponentType** abstraction that allows platform engineers to define reusable application templates with:
+OpenRiti provides a **ComponentType** abstraction that allows platform engineers to define reusable application templates with:
 
 - Workload types (Deployment, StatefulSet, CronJob, Proxy)
 - Configurable parameters and environment overrides
@@ -76,7 +76,7 @@ Developers create **Component** resources that reference these ComponentTypes, p
 
 ### Default ComponentTypes
 
-OpenChoreo ships with three default ComponentTypes out of the box:
+OpenRiti ships with three default ComponentTypes out of the box:
 
 - **`deployment/service`** – Backend services and APIs
   - Configurable replicas, port, resources, and image pull policy
@@ -185,7 +185,7 @@ Samples that provision infrastructure from ResourceTypes and bind its outputs in
 
 ### MCP / AI Assistant Guides
 
-- **<GitHubSampleLink path="mcp/">MCP Guides</GitHubSampleLink>** – Using OpenChoreo MCP servers with AI assistants:
+- **<GitHubSampleLink path="mcp/">MCP Guides</GitHubSampleLink>** – Using OpenRiti MCP servers with AI assistants:
   - <GitHubSampleLink path="mcp/getting-started/">
       Getting Started with MCP
     </GitHubSampleLink>
@@ -197,11 +197,11 @@ Samples that provision infrastructure from ResourceTypes and bind its outputs in
   - <GitHubSampleLink path="mcp/configs/">
       AI Assistant Configuration
     </GitHubSampleLink>
-    - Configure AI assistants for OpenChoreo
+    - Configure AI assistants for OpenRiti
 
 ### Supported Languages (via BuildPacks)
 
-OpenChoreo abstracts the build and deployment process using BuildPacks and Workflow resources, enabling developers to deploy applications written in:
+OpenRiti abstracts the build and deployment process using BuildPacks and Workflow resources, enabling developers to deploy applications written in:
 
 - **Ballerina** - <GitHubSampleLink path="from-source/services/ballerina-buildpack-patient-management/">Patient Management Service</GitHubSampleLink>
 - **Go** - <GitHubSampleLink path="from-source/services/go-docker-greeter/">Greeter Service</GitHubSampleLink> and <GitHubSampleLink path="from-source/services/go-google-buildpack-reading-list/">Reading List</GitHubSampleLink>
@@ -218,13 +218,13 @@ OpenChoreo abstracts the build and deployment process using BuildPacks and Workf
 - **<GitHubSampleLink path="from-source/">Workflow Integration for CI</GitHubSampleLink>** – Components with integrated Workflow resources for CI/CD automation
 - **<GitHubSampleLink path="workflows/">Generic Workflows</GitHubSampleLink>** – Platform-defined workflows for infrastructure provisioning and automation
 - **<GitHubSampleLink path="component-alerts/">Observability Alerts</GitHubSampleLink>** – Alert rules, notification channels, and incident management
-- **<GitHubSampleLink path="mcp/">AI/MCP Integration</GitHubSampleLink>** – Using AI assistants to manage OpenChoreo resources
+- **<GitHubSampleLink path="mcp/">AI/MCP Integration</GitHubSampleLink>** – Using AI assistants to manage OpenRiti resources
 
 ## Featured Examples
 
 ### Go Greeting Service from Source
 
-Learn OpenChoreo fundamentals by deploying a simple Go REST service built from source code. This example demonstrates the complete CI/CD workflow from source code to running service.
+Learn OpenRiti fundamentals by deploying a simple Go REST service built from source code. This example demonstrates the complete CI/CD workflow from source code to running service.
 
 **Features:**
 
@@ -266,7 +266,7 @@ Set up sophisticated deployment pipelines across development, QA, pre-production
 
 ## Community Examples
 
-The OpenChoreo community can contribute additional examples covering:
+The OpenRiti community can contribute additional examples covering:
 
 - Industry-specific use cases
 - Integration with third-party services
@@ -282,4 +282,4 @@ The OpenChoreo community can contribute additional examples covering:
 - **Community Forums**: Ask questions and share your implementations on Slack
 - **GitHub Issues**: Report bugs or request new examples
 
-Ready to start building? Choose an example that matches your use case, then follow along to see OpenChoreo in action!
+Ready to start building? Choose an example that matches your use case, then follow along to see OpenRiti in action!

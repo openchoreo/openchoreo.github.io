@@ -1,38 +1,38 @@
 ---
 title: Modules Overview
-description: Understand OpenChoreo's modular architecture and the extensibility areas that allow platform operators to customize their Internal Developer Platform.
+description: Understand OpenRiti's modular architecture and the extensibility areas that allow platform operators to customize their Internal Developer Platform.
 sidebar_position: 1
 ---
 
 # Modules
 
-OpenChoreo is designed from the ground up as a modular Internal Developer Platform (IDP). Rather than coupling to a fixed set of tools, OpenChoreo defines clear integration points where operators can plug in the tools that best suit their organization.
+OpenRiti is designed from the ground up as a modular Internal Developer Platform (IDP). Rather than coupling to a fixed set of tools, OpenRiti defines clear integration points where operators can plug in the tools that best suit their organization.
 
 ## What Are Modules?
 
-Modules are pluggable integrations that extend OpenChoreo platform capabilities at defined extensibility points. There are two main types of modules:
+Modules are pluggable integrations that extend OpenRiti platform capabilities at defined extensibility points. There are two main types of modules:
 
-### OpenChoreo Modules
+### OpenRiti Modules
 
-OpenChoreo Modules extend platform-defined extension points across OpenChoreo planes — the Data Plane, Workflow Plane, Observability Plane, and Control Plane. Each module integrates a third-party tool at one of these extension points, covering areas such as API Gateway, CI, Observability, and GitOps. Modules are packaged as Helm charts, making them straightforward to install and configure on any compatible Kubernetes cluster.
+OpenRiti Modules extend platform-defined extension points across OpenRiti planes — the Data Plane, Workflow Plane, Observability Plane, and Control Plane. Each module integrates a third-party tool at one of these extension points, covering areas such as API Gateway, CI, Observability, and GitOps. Modules are packaged as Helm charts, making them straightforward to install and configure on any compatible Kubernetes cluster.
 
-OpenChoreo modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository. Some modules are used by default in the OpenChoreo installation, while others are **community** modules that operators can install to replace or supplement the defaults.
+OpenRiti modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository. Some modules are used by default in the OpenRiti installation, while others are **community** modules that operators can install to replace or supplement the defaults.
 
 ### Curated Backstage Modules
 
-Curated Backstage Modules are Backstage plugins that have been validated and bundled into the OpenChoreo Backstage portal. These modules extend the developer portal experience with additional capabilities.
+Curated Backstage Modules are Backstage plugins that have been validated and bundled into the OpenRiti Backstage portal. These modules extend the developer portal experience with additional capabilities.
 
-Unlike OpenChoreo modules, Curated Backstage Modules are not installed independently - they are compiled into the portal itself. To add a Curated Backstage Module, you fork the [OpenChoreo Backstage portal](https://github.com/openchoreo/backstage-plugins), add the plugin, and build your own portal image.
+Unlike OpenRiti modules, Curated Backstage Modules are not installed independently - they are compiled into the portal itself. To add a Curated Backstage Module, you fork the [OpenRiti Backstage portal](https://github.com/openchoreo/backstage-plugins), add the plugin, and build your own portal image.
 
 ---
 
-You can discover all available modules in the [OpenChoreo Modules Catalog](/modules).
+You can discover all available modules in the [OpenRiti Modules Catalog](/modules).
 
 ## Why a Modular Architecture?
 
 Internal Developer Platforms need to serve diverse organizations with different tool preferences, scaling requirements, and existing investments in specific tools and technologies. A prescriptive, monolithic platform forces operators into a single stack, even when parts of it conflict with tools they have already standardized on or built expertise around.
 
-OpenChoreo adopts a modular architecture for three key reasons:
+OpenRiti adopts a modular architecture for three key reasons:
 
 **No vendor lock-in**
 
@@ -40,23 +40,23 @@ Platform critical capabilities like API gateway, CI, observability, and GitOps a
 
 **Lean by default, extensible on demand**
 
-OpenChoreo ships with sensible defaults (kgateway, Argo Workflows, OpenSearch, Flux CD) so you can get started immediately. But you can replace or supplement these defaults with alternatives that fit your specific needs, avoiding unnecessary complexity for teams that don't require it.
+OpenRiti ships with sensible defaults (kgateway, Argo Workflows, OpenSearch, Flux CD) so you can get started immediately. But you can replace or supplement these defaults with alternatives that fit your specific needs, avoiding unnecessary complexity for teams that don't require it.
 
 **Community driven ecosystem**
 
-Modules are maintained independently of the core platform. The community can build, publish, and maintain integrations without requiring changes to OpenChoreo itself. This keeps the core platform focused and stable while allowing the ecosystem to grow organically.
+Modules are maintained independently of the core platform. The community can build, publish, and maintain integrations without requiring changes to OpenRiti itself. This keeps the core platform focused and stable while allowing the ecosystem to grow organically.
 
 ## Extensibility Areas
 
-OpenChoreo Modules and Curated Backstage Modules each target distinct extensibility areas. OpenChoreo Modules extend the capabilities of the OpenChoreo planes, while Curated Backstage Modules expand what the developer portal can offer.
+OpenRiti Modules and Curated Backstage Modules each target distinct extensibility areas. OpenRiti Modules extend the capabilities of the OpenRiti planes, while Curated Backstage Modules expand what the developer portal can offer.
 
-### OpenChoreo Module Areas
+### OpenRiti Module Areas
 
-The following areas correspond to functional planes in the platform where OpenChoreo modules can be plugged in.
+The following areas correspond to functional planes in the platform where OpenRiti modules can be plugged in.
 
 #### API Gateway
 
-The API Gateway layer routes external and internal traffic to components deployed in data planes. OpenChoreo supports any [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) compliant implementation, giving operators the freedom to choose their preferred gateway technology.
+The API Gateway layer routes external and internal traffic to components deployed in data planes. OpenRiti supports any [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/) compliant implementation, giving operators the freedom to choose their preferred gateway technology.
 
 |                       |                                                                                                                                             |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -90,7 +90,7 @@ The Observability Plane aggregates logs, traces, and metrics from across all pla
 
 #### GitOps
 
-The GitOps module handles continuous delivery, keeping deployed workloads in sync with declarative configuration stored in Git. OpenChoreo's reconciliation controllers work alongside the GitOps engine to detect drift and trigger re-deployments.
+The GitOps module handles continuous delivery, keeping deployed workloads in sync with declarative configuration stored in Git. OpenRiti's reconciliation controllers work alongside the GitOps engine to detect drift and trigger re-deployments.
 
 |                       |                                                                 |
 | --------------------- | --------------------------------------------------------------- |
@@ -99,7 +99,7 @@ The GitOps module handles continuous delivery, keeping deployed workloads in syn
 
 ### Curated Backstage Module Area
 
-Curated Backstage Modules extend the OpenChoreo developer portal. The OpenChoreo Backstage portal ships with a curated set of built-in plugins, and operators can add more by forking the portal repository and bundling additional Backstage plugins.
+Curated Backstage Modules extend the OpenRiti developer portal. The OpenRiti Backstage portal ships with a curated set of built-in plugins, and operators can add more by forking the portal repository and bundling additional Backstage plugins.
 
 Any plugin from the [Backstage plugin marketplace](https://backstage.io/plugins) can be contributed as a Curated Backstage Module - examples include cost visibility plugins, incident management integrations, API documentation renderers, and internal tooling portals.
 
@@ -107,6 +107,6 @@ See [Backstage Configuration](../../backstage-configuration) for details on sett
 
 ## Browsing Available Modules
 
-Visit the [OpenChoreo Modules Catalog](/modules) to browse all available modules by category, including their release status and links to installation guides.
+Visit the [OpenRiti Modules Catalog](/modules) to browse all available modules by category, including their release status and links to installation guides.
 
 To contribute a new module or integrate a tool not yet in the catalog, see [Building a Module](../building-a-module).

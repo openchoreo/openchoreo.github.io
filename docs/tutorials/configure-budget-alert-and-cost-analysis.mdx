@@ -9,16 +9,16 @@ import { versions } from "../_constants.mdx";
 
 # Configure Budget Alert and Perform Cost Analysis using FinOps Agent
 
-This tutorial shows how to monitor the cost of an OpenChoreo component using a budget-based **Observability Alert Rule**, route notifications to a webhook channel, and use the **FinOps Agent** to automatically generate an **AI cost analysis** report — including a rightsizing recommendation that can be applied directly from the Backstage portal — whenever the budget threshold is breached.
+This tutorial shows how to monitor the cost of an OpenRiti component using a budget-based **Observability Alert Rule**, route notifications to a webhook channel, and use the **FinOps Agent** to automatically generate an **AI cost analysis** report — including a rightsizing recommendation that can be applied directly from the Backstage portal — whenever the budget threshold is breached.
 
 To make testing easy, this tutorial includes a **controlled cost-overrun scenario** that deliberately inflates a component's CPU/memory requests so the projected cost crosses the budget threshold within a short period of time.
 
 ## Overview
 
-OpenChoreo's budget alerts are built on the same role-based workflow as other observability alerts, with the **FinOps Agent** layered on top to provide cost-aware incident enrichment:
+OpenRiti's budget alerts are built on the same role-based workflow as other observability alerts, with the **FinOps Agent** layered on top to provide cost-aware incident enrichment:
 
 - **Platform Engineers (one-time setup)**
-  - Deploy the `observability-alert-rule` clustertrait (OpenChoreo ships a default one)
+  - Deploy the `observability-alert-rule` clustertrait (OpenRiti ships a default one)
   - Configure an `ObservabilityAlertsNotificationChannel` (email/webhook) per environment
   - Configure the [FinOps Agent](../ai/finops-agent.mdx) so that budget-related incidents can be enriched with AI cost analysis
 - **Developers (once per component)**
@@ -26,22 +26,22 @@ OpenChoreo's budget alerts are built on the same role-based workflow as other ob
 - **Platform Engineers (per environment tuning)**
   - Use `traitEnvironmentConfigs` in the `ReleaseBinding` CR to enable the budget alert, select a notification channel, enable incident creation, and turn on `triggerAiCostAnalysis`
 
-When the budget alert fires, OpenChoreo creates an incident and (if `triggerAiCostAnalysis` is enabled) asks the FinOps Agent to produce a cost analysis report with an optimization recommendation that the developer can apply directly from the portal.
+When the budget alert fires, OpenRiti creates an incident and (if `triggerAiCostAnalysis` is enabled) asks the FinOps Agent to produce a cost analysis report with an optimization recommendation that the developer can apply directly from the portal.
 
 ## Prerequisites
 
 Before you begin, ensure you have:
 
-- A running OpenChoreo instance with the observability plane
-- The [`occ` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenChoreo installation
-- `kubectl` configured to talk to the cluster where OpenChoreo is installed (for the Kubernetes-level steps in this guide)
+- A running OpenRiti instance with the observability plane
+- The [`occ` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenRiti installation
+- `kubectl` configured to talk to the cluster where OpenRiti is installed (for the Kubernetes-level steps in this guide)
 - The **FinOps Agent** configured. See [FinOps Agent](../ai/finops-agent.mdx) for the configuration guide. Without the FinOps Agent, the budget alert and incident will still be created, but no AI cost analysis report will be generated.
 
 ## Platform Engineer Workflow
 
 ### Step 1: Deploy the Alert Rule Trait (One-Time Setup)
 
-OpenChoreo ships a default clustertrait named `observability-alert-rule` that exposes all the parameters from the ObservabilityAlertRule CR as either `parameters` or `environmentConfigs`.
+OpenRiti ships a default clustertrait named `observability-alert-rule` that exposes all the parameters from the ObservabilityAlertRule CR as either `parameters` or `environmentConfigs`.
 Platform Engineers can create specialized traits and clustertraits to expose specific parameters from ObservabilityAlertRule CRs to developers.
 For example: `observability-log-alert-rule`, `observability-metric-alert-rule`, `observability-incident-rule`, etc.
 
@@ -284,7 +284,7 @@ EOF
 
 #### Webhook Notification Channel Example
 
-You can integrate OpenChoreo's observability alerts with your existing notification systems (such as Slack, Google Chat, etc.) by using a webhook notification channel.
+You can integrate OpenRiti's observability alerts with your existing notification systems (such as Slack, Google Chat, etc.) by using a webhook notification channel.
 For testing purposes, you can obtain a temporary webhook URL from [webhook.site](https://webhook.site/) and configure a webhook notification channel as follows:
 
 If your webhook needs an API key, create it as a secret in the observability plane's secret store first. The channel references it by name in the `X-API-Key` header. If it doesn't, remove the `X-API-Key` header from the channel below.
@@ -573,7 +573,7 @@ Then you triggered the budget alert using a controlled cost-overrun scenario and
 
 - Configure and tune the [FinOps Agent](../ai/finops-agent.mdx) for your cost-analysis requirements.
 - See [Configure Component Alerts and Manage Incidents](./component-alerts-and-incidents.mdx) to set up log- and metric-based alerts (and AI Root Cause Analysis via the SRE Agent) on other components.
-- Refer to [Alerting](../platform-engineer-guide/observability/alerting.mdx) for how alerting architecture works in OpenChoreo.
+- Refer to [Alerting](../platform-engineer-guide/observability/alerting.mdx) for how alerting architecture works in OpenRiti.
 
 ## Cleanup
 

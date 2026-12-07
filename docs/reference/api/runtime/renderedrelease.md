@@ -6,7 +6,7 @@ description: Final Kubernetes resources deployed to a target plane by the Releas
 # RenderedRelease
 
 A RenderedRelease represents the actual deployment of application resources to a target plane (DataPlane or
-ObservabilityPlane) in OpenChoreo. It is created by the ReleaseBinding controller and contains the complete set of
+ObservabilityPlane) in OpenRiti. It is created by the ReleaseBinding controller and contains the complete set of
 Kubernetes resources that need to be applied to the target plane. RenderedReleases manage the lifecycle and health
 monitoring of deployed resources.
 

@@ -1,6 +1,6 @@
 ---
 title: Custom Backstage Scaffolder Templates
-description: Author your own Backstage scaffolder templates that reuse the OpenChoreo scaffolder actions.
+description: Author your own Backstage scaffolder templates that reuse the OpenRiti scaffolder actions.
 sidebar_position: 8
 ---
 
@@ -11,20 +11,20 @@ import { versions } from "../_constants.mdx";
 
 # Custom Backstage Scaffolder Templates
 
-OpenChoreo's Backstage integration registers a set of scaffolder actions — small, composable building blocks (create a Project, create a Component, create a Resource, etc.) that templates can chain together. The portal also ships default templates that consume those actions and cover the core OpenChoreo resources out of the box.
+OpenRiti's Backstage integration registers a set of scaffolder actions — small, composable building blocks (create a Project, create a Component, create a Resource, etc.) that templates can chain together. The portal also ships default templates that consume those actions and cover the core OpenRiti resources out of the box.
 
-Enterprises may need to wrap the OpenChoreo actions in their own opinionated templates for use cases the defaults don't cover — for example, chaining multiple OpenChoreo actions into a single user-facing flow (onboarding a new team, provisioning a managed resource together with its consumer, etc.), or composing OpenChoreo actions with Backstage's built-in actions for Git providers and CI.
+Enterprises may need to wrap the OpenRiti actions in their own opinionated templates for use cases the defaults don't cover — for example, chaining multiple OpenRiti actions into a single user-facing flow (onboarding a new team, provisioning a managed resource together with its consumer, etc.), or composing OpenRiti actions with Backstage's built-in actions for Git providers and CI.
 
-This guide shows how to author a custom template, what OpenChoreo actions are available, and how to deploy the template in either of the two supported portal setups.
+This guide shows how to author a custom template, what OpenRiti actions are available, and how to deploy the template in either of the two supported portal setups.
 
 ## Audience
 
-Two ways of running Backstage with OpenChoreo are covered here. The **Actions**, **Example Template**, and **User-Token Form Decorator** sections are common to both. Only the deployment steps (registering the decorator, making the template discoverable) differ.
+Two ways of running Backstage with OpenRiti are covered here. The **Actions**, **Example Template**, and **User-Token Form Decorator** sections are common to both. Only the deployment steps (registering the decorator, making the template discoverable) differ.
 
-| Setup                              | Description                                                                                                                                                                            | Where divergent steps apply                                            |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **OpenChoreo shell app** (default) | The Backstage portal that ships with OpenChoreo and is installed by the `openchoreo-control-plane` Helm chart. You do not edit Backstage source — you customize via Helm values.       | Pick the **"Shell app"** tab in the deployment sections below.         |
-| **Your own Backstage app**         | A Backstage workspace you own, with the `@openchoreo/*` plugins installed per [Installing into an existing Backstage app](./backstage-plugins/installing-into-existing-backstage.mdx). | Pick the **"Own Backstage app"** tab in the deployment sections below. |
+| Setup                            | Description                                                                                                                                                                            | Where divergent steps apply                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| **OpenRiti shell app** (default) | The Backstage portal that ships with OpenRiti and is installed by the `openchoreo-control-plane` Helm chart. You do not edit Backstage source — you customize via Helm values.         | Pick the **"Shell app"** tab in the deployment sections below.         |
+| **Your own Backstage app**       | A Backstage workspace you own, with the `@openchoreo/*` plugins installed per [Installing into an existing Backstage app](./backstage-plugins/installing-into-existing-backstage.mdx). | Pick the **"Own Backstage app"** tab in the deployment sections below. |
 
 :::info Backstage scaffolder concepts
 
@@ -34,15 +34,15 @@ This page does **not** re-document Backstage's scaffolder template format. For t
 - [Writing Templates](https://backstage.io/docs/features/software-templates/writing-templates)
 - [Built-in actions](https://backstage.io/docs/features/software-templates/builtin-actions)
 
-What follows is only the OpenChoreo-specific piece: the actions, how to authenticate them, and how to deploy the template.
+What follows is only the OpenRiti-specific piece: the actions, how to authenticate them, and how to deploy the template.
 
 :::
 
-## Available OpenChoreo Actions
+## Available OpenRiti Actions
 
 ### Resource-Creation Actions (Structured Input)
 
-Use these when you want your template's form fields to drive a specific resource. Inputs map directly to fields on the OpenChoreo CRD.
+Use these when you want your template's form fields to drive a specific resource. Inputs map directly to fields on the OpenRiti CRD.
 
 | Action ID                               | Creates                                             | Audience          | Required input                                                         |
 | --------------------------------------- | --------------------------------------------------- | ----------------- | ---------------------------------------------------------------------- |
@@ -55,7 +55,7 @@ Use these when you want your template's form fields to drive a specific resource
 
 :::note Type-driven parameters
 
-`openchoreo:component:create` and `openchoreo:resource:create` reference an OpenChoreo `ComponentType` / `ResourceType` whose own schema can declare additional parameters. Both actions forward any extra template inputs to that schema, so a template targeting a type that declares required parameters must collect and pass those inputs as well. The default ComponentTypes and ResourceTypes shipped with OpenChoreo declare no required parameters, so the columns above are sufficient out of the box; types published by your platform team may require more.
+`openchoreo:component:create` and `openchoreo:resource:create` reference an OpenRiti `ComponentType` / `ResourceType` whose own schema can declare additional parameters. Both actions forward any extra template inputs to that schema, so a template targeting a type that declares required parameters must collect and pass those inputs as well. The default ComponentTypes and ResourceTypes shipped with OpenRiti declare no required parameters, so the columns above are sufficient out of the box; types published by your platform team may require more.
 
 :::
 
@@ -78,9 +78,9 @@ Each action also emits an `entityRef` output (and `projectName` / `namespaceName
 
 ## The User-Token Form Decorator
 
-When OpenChoreo runs with authentication enabled, every OpenChoreo action checks for an `OPENCHOREO_USER_TOKEN` secret in the template execution context. The secret is the **signed-in user's OpenChoreo IDP access token** — actions present it to the OpenChoreo API so writes are attributed to (and authorized for) the real user, not a shared service account.
+When OpenRiti runs with authentication enabled, every OpenRiti action checks for an `OPENCHOREO_USER_TOKEN` secret in the template execution context. The secret is the **signed-in user's OpenRiti IDP access token** — actions present it to the OpenRiti API so writes are attributed to (and authorized for) the real user, not a shared service account.
 
-The token is injected by a Backstage **form decorator** that runs in the browser at form-submit time, retrieves the OAuth token from the OpenChoreo auth API, and stashes it into the template's `secrets` map. Any template that calls an OpenChoreo action **must** opt into that decorator in its `spec`:
+The token is injected by a Backstage **form decorator** that runs in the browser at form-submit time, retrieves the OAuth token from the OpenRiti auth API, and stashes it into the template's `secrets` map. Any template that calls an OpenRiti action **must** opt into that decorator in its `spec`:
 
 ```yaml title="my-template.yaml"
 apiVersion: scaffolder.backstage.io/v1beta3
@@ -99,7 +99,7 @@ The decorator ships as a `FormDecoratorBlueprint` extension inside `@openchoreo/
 
 ## Example Template
 
-The template below is an example of what a custom scaffolder template can look like. It onboards a new team by chaining three OpenChoreo scaffolder actions — `openchoreo:namespace:create`, `openchoreo:deployment-pipeline:create`, and `openchoreo:project:create` — into a single user-facing form, with each step's outputs feeding the next.
+The template below is an example of what a custom scaffolder template can look like. It onboards a new team by chaining three OpenRiti scaffolder actions — `openchoreo:namespace:create`, `openchoreo:deployment-pipeline:create`, and `openchoreo:project:create` — into a single user-facing form, with each step's outputs feeding the next.
 
 ```yaml title="onboard-team/template.yaml"
 apiVersion: scaffolder.backstage.io/v1beta3
@@ -117,8 +117,8 @@ spec:
   owner: platform-engineering
   type: team
 
-  # Inject the signed-in user's OpenChoreo IDP token as OPENCHOREO_USER_TOKEN.
-  # Required by every OpenChoreo action whenever the cluster runs with auth enabled.
+  # Inject the signed-in user's OpenRiti IDP token as OPENCHOREO_USER_TOKEN.
+  # Required by every OpenRiti action whenever the cluster runs with auth enabled.
   EXPERIMENTAL_formDecorators:
     - id: openchoreo:inject-user-token
 
@@ -185,7 +185,7 @@ spec:
         entityRef: ${{ steps.project.output.entityRef }}
 ```
 
-The example uses plain JSON Schema input fields so the template is portable to any Backstage instance. If you're running the OpenChoreo shell app, several OpenChoreo-specific field extensions are also available — `NamespaceEntityPicker`, `ResourceNamePicker`, `DeploymentPipelinePicker`, `ComponentNamePicker`, `BuildWorkflowPicker`, `TraitsField`, and others — that you can swap in via `ui:field:` for richer dropdowns, validation, and entity-aware behavior. See the [in-tree templates](https://github.com/openchoreo/backstage-plugins/tree/main/templates) for examples of how each is wired up.
+The example uses plain JSON Schema input fields so the template is portable to any Backstage instance. If you're running the OpenRiti shell app, several OpenRiti-specific field extensions are also available — `NamespaceEntityPicker`, `ResourceNamePicker`, `DeploymentPipelinePicker`, `ComponentNamePicker`, `BuildWorkflowPicker`, `TraitsField`, and others — that you can swap in via `ui:field:` for richer dropdowns, validation, and entity-aware behavior. See the [in-tree templates](https://github.com/openchoreo/backstage-plugins/tree/main/templates) for examples of how each is wired up.
 
 ## Making the Template Discoverable
 
@@ -254,7 +254,7 @@ backstage:
 
 Backstage ships a wizard at **Create** → **Import to Catalog** (route: `/catalog-import`) that accepts a URL to any entity file and registers it as a `Location` in the catalog database. This is the lowest-friction path for one-off template additions.
 
-**One-time setup: allow `Template` entities globally.** The OpenChoreo shell app's bundled `catalog.rules.allow` does **not** include `Template` at the global level — the default templates work because each is declared in `catalog.locations` with its own per-location `allow: [Template]` rule. UI-imported Locations live in the database and have no per-location rules to fall back on, so the global rules apply, and Backstage rejects the Template entity with `NotAllowedError` unless `Template` is in the global allow list.
+**One-time setup: allow `Template` entities globally.** The OpenRiti shell app's bundled `catalog.rules.allow` does **not** include `Template` at the global level — the default templates work because each is declared in `catalog.locations` with its own per-location `allow: [Template]` rule. UI-imported Locations live in the database and have no per-location rules to fall back on, so the global rules apply, and Backstage rejects the Template entity with `NotAllowedError` unless `Template` is in the global allow list.
 
 Fragment for `values.override.yaml`:
 
@@ -437,7 +437,7 @@ Once the template's `Location` is ingested (and, for `catalog.locations` changes
 
 <img
   src={require("./images/custom-templates-in-scaffolder.png").default}
-  alt="Custom enterprise template appearing on the Backstage Create page alongside the built-in OpenChoreo templates"
+  alt="Custom enterprise template appearing on the Backstage Create page alongside the built-in OpenRiti templates"
 />
 
 </TabItem>

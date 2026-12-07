@@ -4,7 +4,7 @@ title: Release and Support Process
 
 # Overview
 
-OpenChoreo uses an open, community-first release model. Version numbers are expressed using the `x.y.z` format, where `x` represents the major version, `y` the minor version, and `z` the patch version, in accordance with [semantic versioning](https://semver.org/) terminology.
+OpenRiti uses an open, community-first release model. Version numbers are expressed using the `x.y.z` format, where `x` represents the major version, `y` the minor version, and `z` the patch version, in accordance with [semantic versioning](https://semver.org/) terminology.
 
 We publish minor releases on a regular basis and maintain community support for the most recent **three** minor release lines. Patch releases are published on a cadence-based schedule for supported release lines, with additional out-of-band patch releases when required for critical issues.
 
@@ -20,7 +20,7 @@ This page describes release cadence, supported versions, planned future releases
 
 # Release Cadence
 
-OpenChoreo aims to publish new minor releases as and when needed during the early phase of the project. Release cadence will be more regular once the project enters the mature phase. Once a new minor release becomes generally available, community support continues for the latest three minor release lines.
+OpenRiti aims to publish new minor releases as and when needed during the early phase of the project. Release cadence will be more regular once the project enters the mature phase. Once a new minor release becomes generally available, community support continues for the latest three minor release lines.
 
 This "latest three minors" rule is the controlling rule for community support. As the next minor release approaches, the oldest supported minor release line enters maintenance mode. When the next minor release is published, that line reaches end of life. The project will keep the EOL dates updated well in advance with future release planning.
 

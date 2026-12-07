@@ -22,7 +22,7 @@
         <mxCell id="mir" parent="laneC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;verticalAlign=middle;spacingTop=45;" value="&lt;b&gt;Private mirror registry&lt;/b&gt;" vertex="1">
           <mxGeometry height="120" width="200" x="320" y="80" as="geometry" />
         </mxCell>
-        <mxCell id="clu" parent="laneC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;verticalAlign=middle;spacingTop=40;" value="&lt;b&gt;Kubernetes cluster(s)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#595959&quot;&gt;OpenChoreo planes + workloads&lt;br&gt;&lt;/font&gt;" vertex="1">
+        <mxCell id="clu" parent="laneC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=12;verticalAlign=middle;spacingTop=40;" value="&lt;b&gt;Kubernetes cluster(s)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot; color=&quot;#595959&quot;&gt;OpenRiti planes + workloads&lt;br&gt;&lt;/font&gt;" vertex="1">
           <mxGeometry height="120" width="200" x="320" y="350" as="geometry" />
         </mxCell>
         <mxCell id="cluIc" parent="clu" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;image=img/lib/mscae/Kubernetes.svg;" value="" vertex="1">

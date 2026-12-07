@@ -1,12 +1,12 @@
 ---
 title: Traces
-description: How the tracing module collects OpenTelemetry traces from components, and how traces are queried by OpenChoreo concepts.
+description: How the tracing module collects OpenTelemetry traces from components, and how traces are queried by OpenRiti concepts.
 ---
 
 # Traces
 
-OpenChoreo observability tracing module collects traces from applications that are instrumented to publish traces via [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/).
-The traces are enriched with Kubernetes metadata to support querying by OpenChoreo concepts (projects, components, environments, etc.).
+OpenRiti observability tracing module collects traces from applications that are instrumented to publish traces via [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/).
+The traces are enriched with Kubernetes metadata to support querying by OpenRiti concepts (projects, components, environments, etc.).
 
 ## Collecting Traces
 
@@ -16,8 +16,8 @@ When using multi-cluster mode, install the tracing module's collector on each da
 
 ## Querying Traces
 
-The Observer API provides REST APIs for querying traces and spans using OpenChoreo concepts as filters.
-This can be accessed via the Backstage portal or the OpenChoreo MCP server.
-Observer handles the authentication and authorization based on OpenChoreo user identity.
+The Observer API provides REST APIs for querying traces and spans using OpenRiti concepts as filters.
+This can be accessed via the Backstage portal or the OpenRiti MCP server.
+Observer handles the authentication and authorization based on OpenRiti user identity.
 
 For questions the trace query API can't answer, platform engineers can send the tracing backend's own search request. See [Raw Trace Queries](./raw-trace-queries.mdx).

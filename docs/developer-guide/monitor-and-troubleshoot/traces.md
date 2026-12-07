@@ -1,11 +1,11 @@
 ---
 title: Traces
-description: Set up distributed tracing for a component with OpenTelemetry, send its spans over OTLP to OpenChoreo, and follow requests across your components in the Backstage portal.
+description: Set up distributed tracing for a component with OpenTelemetry, send its spans over OTLP to OpenRiti, and follow requests across your components in the Backstage portal.
 ---
 
 # Traces
 
-When the observability plane has a tracing module, OpenChoreo collects the traces your components send with the [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/). Each span is linked to the component, project and environment it came from, so you can find a component's traces without adding OpenChoreo-specific attributes yourself.
+When the observability plane has a tracing module, OpenRiti collects the traces your components send with the [OpenTelemetry Protocol (OTLP)](https://opentelemetry.io/docs/specs/otlp/). Each span is linked to the component, project and environment it came from, so you can find a component's traces without adding OpenRiti-specific attributes yourself.
 
 ## Prerequisites
 

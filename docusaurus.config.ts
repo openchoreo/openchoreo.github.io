@@ -85,18 +85,18 @@ function movedDocRedirects(existingPath: string): string[] {
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'OpenChoreo',
+  title: 'OpenRiti',
   tagline:
-    'Build your Internal Developer Platform with OpenChoreo. Go from zero to platform, or take what you have further. One IDP for humans and agents.',
+    'Build your Internal Developer Platform with OpenRiti. Go from zero to platform, or take what you have further. One IDP for humans and agents.',
   favicon: 'img/favicon.ico',
   customFields: {
     buildTimestamp: new Date().toISOString(),
-    // The canonical one-sentence definition of OpenChoreo. Used as the
+    // The canonical one-sentence definition of OpenRiti. Used as the
     // homepage meta description and structured data, the llms.txt summary
-    // and the "What is OpenChoreo?" homepage section. The docs overview page
+    // and the "What is OpenRiti?" homepage section. The docs overview page
     // and README.md repeat it word for word; keep them in sync.
     definition:
-      'OpenChoreo is an open-source, self-hostable internal developer platform to run your apps, infrastructure resources and AI agents on Kubernetes.',
+      'OpenRiti is an open-source, self-hostable internal developer platform to run your apps, infrastructure resources and AI agents on Kubernetes.',
   },
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -113,8 +113,8 @@ const config: Config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'openchoreo', // Usually your GitHub org/user name.
-  projectName: 'openchoreo.github.io', // Usually your repo name.
+  organizationName: 'openriti-platform', // Usually your GitHub org/user name.
+  projectName: 'openriti-platform.github.io', // Usually your repo name.
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
@@ -259,12 +259,12 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/openchoreo/openchoreo.github.io/edit/main/',
+            'https://github.com/openriti-platform/openriti-platform.github.io/edit/main/',
         },
         blog: {
-          blogTitle: 'OpenChoreo Blog',
+          blogTitle: 'OpenRiti Blog',
           blogDescription:
-            'Guides, release notes and stories from the OpenChoreo maintainers and the community on platform engineering, internal developer platforms and Kubernetes.',
+            'Guides, release notes and stories from the OpenRiti maintainers and the community on platform engineering, internal developer platforms and Kubernetes.',
           showReadingTime: true,
           postsPerPage: 'ALL',
           feedOptions: {
@@ -276,7 +276,7 @@ const config: Config = {
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           editUrl:
-            'https://github.com/openchoreo/openchoreo.github.io/edit/main/',
+            'https://github.com/openriti-platform/openriti-platform.github.io/edit/main/',
           // Useful options to enforce blogging best practices
           onInlineTags: 'throw',
           onInlineAuthors: 'throw',
@@ -333,9 +333,12 @@ const config: Config = {
 
   themeConfig: {
     announcementBar: {
-      id: 'release_v1_3_4',
+      id: 'openchoreo_is_now_openriti',
+      // The link is a placeholder until the announcement post exists.
       content:
-        '🎉️ OpenChoreo <a target="_blank" rel="noopener noreferrer" href="https://github.com/openchoreo/openchoreo/releases/tag/v1.3.4">v1.3.4</a> has been released! 🎉',
+        '🎉 OpenChoreo is now <strong>OpenRiti</strong>. <a href="/blog/">Read the announcement →</a> 🎉',
+      backgroundColor: 'var(--site-announcement-bg)',
+      textColor: 'var(--site-announcement-text)',
       isCloseable: true,
     },
     docsearch: {
@@ -359,9 +362,9 @@ const config: Config = {
     },
     image: 'img/openchoreo-opengraph.png',
     navbar: {
-      title: 'OpenChoreo',
+      title: 'OpenRiti',
       logo: {
-        alt: 'OpenChoreo',
+        alt: 'OpenRiti',
         src: 'img/openchoreo-logo.svg',
         srcDark: 'img/openchoreo-logo-dark.svg',
       },
@@ -448,7 +451,7 @@ const config: Config = {
           title: 'Community',
           items: [
             {
-              label: 'CNCF Slack (#openchoreo)',
+              label: 'CNCF Slack (#openriti)',
               href: 'https://slack.cncf.io/',
             },
             {
@@ -471,7 +474,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © 2026 OpenChoreo Project Authors. All rights reserved.<br>The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.`,
+      copyright: `Copyright © 2026 OpenRiti Project Authors. All rights reserved.<br>The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.`,
     },
     prism: {
       theme: prismThemes.github,

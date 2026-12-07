@@ -33,7 +33,7 @@ const proofPoints = [
   {
     title: "Cost-effective with data sovereignty",
     description:
-      "OpenChoreo keeps observability within your infrastructure, reducing reliance on external tools, lowering costs, and giving you full ownership of your telemetry data.",
+      "OpenRiti keeps observability within your infrastructure, reducing reliance on external tools, lowering costs, and giving you full ownership of your telemetry data.",
   },
 ];
 
@@ -44,7 +44,7 @@ const sections: StorySection[] = [
     description: (
       <>
         <p>
-          OpenChoreo gives developers direct access to runtime signals in the
+          OpenRiti gives developers direct access to runtime signals in the
           same place they build and deploy applications. Instead of switching
           between logging tools, metrics dashboards, tracing systems, and
           cluster views, application teams can investigate issues without
@@ -60,7 +60,7 @@ const sections: StorySection[] = [
       </>
     ),
     image: "/img/explore/observability/observability-self-service.png",
-    alt: "Self-service logs and metrics for an OpenChoreo component.",
+    alt: "Self-service logs and metrics for an OpenRiti component.",
   },
   {
     eyebrow: "Integrated Data Model",
@@ -68,7 +68,7 @@ const sections: StorySection[] = [
     description: (
       <>
         <p>
-          OpenChoreo maps telemetry data to the platform model your teams
+          OpenRiti maps telemetry data to the platform model your teams
           already use. Logs, metrics, traces, alerts, and incidents are tied to
           domain-based components, projects, and environments rather than raw
           infrastructure data.
@@ -90,7 +90,7 @@ const sections: StorySection[] = [
     description: (
       <>
         <p>
-          OpenChoreo structures observability data in a way that AI agents can
+          OpenRiti structures observability data in a way that AI agents can
           efficiently query and reason about through the observability MCP and
           API. Because telemetry is tied to platform concepts and runtime
           topology, you can query telemetry data using natural language.
@@ -98,7 +98,7 @@ const sections: StorySection[] = [
       </>
     ),
     image: "/img/explore/observability/natural-language-queries.png",
-    alt: "Natural language queries for observability data in OpenChoreo.",
+    alt: "Natural language queries for observability data in OpenRiti.",
     terminal: true,
   },
   {
@@ -107,7 +107,7 @@ const sections: StorySection[] = [
     description: (
       <>
         <p>
-          OpenChoreo integrates proven open source observability technologies
+          OpenRiti integrates proven open source observability technologies
           into a unified platform experience. Teams get the flexibility and
           extensibility of open ecosystems without having to stitch together and
           operate multiple tools themselves.
@@ -118,14 +118,14 @@ const sections: StorySection[] = [
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explore other observability modules in the OpenChoreo Ecosystem{" "}
+            Explore other observability modules in the OpenRiti Ecosystem{" "}
             <span aria-hidden="true">↗</span>
           </a>
         </p>
       </>
     ),
     image: "/img/explore/observability/observability-stack.png",
-    alt: "Open source observability technologies integrated into OpenChoreo.",
+    alt: "Open source observability technologies integrated into OpenRiti.",
     plain: true,
   },
 ];
@@ -134,7 +134,7 @@ export default function Observability(): ReactNode {
   return (
     <Layout
       title="Observability"
-      description="Explore how OpenChoreo brings platform-native observability into the developer experience."
+      description="Explore how OpenRiti brings platform-native observability into the developer experience."
     >
       <main className={styles.page}>
         <section className={styles.hero}>
@@ -145,7 +145,7 @@ export default function Observability(): ReactNode {
                 <h1 className={styles.heroTitle}>Observability</h1>
                 <p className={styles.heroLead}>
                   Observability is expensive and fragmented when it is bolted
-                  on. OpenChoreo makes it part of the developer platform, mapped
+                  on. OpenRiti makes it part of the developer platform, mapped
                   to the application model, so teams can troubleshoot faster
                   without learning every underlying tool.
                 </p>
@@ -173,7 +173,7 @@ export default function Observability(): ReactNode {
                   src={useBaseUrl(
                     "/img/explore/observability/observability-with-ai.gif",
                   )}
-                  alt="Observability with AI in OpenChoreo"
+                  alt="Observability with AI in OpenRiti"
                   className={styles.heroVisual}
                   fillContainer
                   gutterBottom={false}
@@ -303,7 +303,7 @@ export default function Observability(): ReactNode {
                   Observability that doesn't slow you down.
                 </h2>
                 <p className={styles.ctaText}>
-                  OpenChoreo brings observability with AI into the developer
+                  OpenRiti brings observability with AI into the developer
                   platform, so teams can troubleshoot issues without switching
                   tools or translating infrastructure signals. This reduces
                   investigation time and MTTR, removes unnecessary friction on
