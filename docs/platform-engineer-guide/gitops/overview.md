@@ -1,29 +1,29 @@
 ---
 title: Overview
-description: Learn how to use GitOps principles with OpenChoreo for declarative, versioned, and auditable infrastructure and application management.
+description: Learn how to use GitOps principles with OpenRiti for declarative, versioned, and auditable infrastructure and application management.
 sidebar_position: 1
 ---
 
-# GitOps with OpenChoreo
+# GitOps with OpenRiti
 
-OpenChoreo embraces GitOps principles by treating Git repositories as the single source of truth for both platform configuration and application deployments. This approach enables declarative, versioned, and auditable infrastructure and application management across multiple Environments and clusters.
+OpenRiti embraces GitOps principles by treating Git repositories as the single source of truth for both platform configuration and application deployments. This approach enables declarative, versioned, and auditable infrastructure and application management across multiple Environments and clusters.
 
 ## GitOps Principles
 
-OpenChoreo implements GitOps through the four [OpenGitOps](https://opengitops.dev/) principles:
+OpenRiti implements GitOps through the four [OpenGitOps](https://opengitops.dev/) principles:
 
-1. **Declarative**: The desired state of the system is expressed declaratively through OpenChoreo CRDs and YAML manifests
+1. **Declarative**: The desired state of the system is expressed declaratively through OpenRiti CRDs and YAML manifests
 2. **Versioned and Immutable**: Desired state is stored in Git, which enforces immutability, versioning, and retains a complete version history
 3. **Pulled Automatically**: GitOps agents (such as Flux CD) automatically pull the desired state declarations from the Git repository
 4. **Continuously Reconciled**: Software agents continuously observe the actual system state and attempt to apply the desired state
 
 ## Repository Organization Patterns
 
-OpenChoreo is designed to work with any repository structure by adhering to core GitOps principles. Choose the pattern that best fits your team's size, structure, and governance requirements.
+OpenRiti is designed to work with any repository structure by adhering to core GitOps principles. Choose the pattern that best fits your team's size, structure, and governance requirements.
 
 ### Cluster-Scoped and Namespace-Scoped Resources
 
-Many OpenChoreo platform resources have both cluster-scoped and namespace-scoped variants (see [Platform Abstractions](../../concepts/platform-abstractions.md) for details). This distinction has a direct impact on how you organize your GitOps repository:
+Many OpenRiti platform resources have both cluster-scoped and namespace-scoped variants (see [Platform Abstractions](../../concepts/platform-abstractions.md) for details). This distinction has a direct impact on how you organize your GitOps repository:
 
 - **Cluster-scoped resources** (e.g., ClusterProjectType, ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane, ClusterObservabilityPlane, ClusterAuthzRole, ClusterAuthzRoleBinding) are shared across all namespaces and organized under `platform-shared/`.
 - **Namespace-scoped resources** (e.g., ProjectType, ComponentType, Trait, Workflow, DataPlane, WorkflowPlane, ObservabilityPlane, AuthzRole, AuthzRoleBinding) are specific to a namespace and organized under `namespaces/<namespace>/platform/`.
@@ -32,7 +32,7 @@ The default setup uses cluster-scoped variants, which provide platform-wide defa
 
 ### Mono Repository
 
-A single repository containing all OpenChoreo resources - ideal for smaller teams or organizations where platform and development teams work closely together.
+A single repository containing all OpenRiti resources - ideal for smaller teams or organizations where platform and development teams work closely together.
 
 ```text
 .
@@ -233,7 +233,7 @@ Separate repositories for platform configuration and application resources. This
 - **Easier compliance and auditing** - Clear separation for regulatory requirements
 
 :::tip Flexible Repository Structures
-The patterns above are common starting points, but OpenChoreo is designed to work with **any repository structure** that fits your team's needs. Since OpenChoreo reconciles resources based on their content rather than their location, you have complete flexibility in how you organize your Git repositories. Other patterns you might consider:
+The patterns above are common starting points, but OpenRiti is designed to work with **any repository structure** that fits your team's needs. Since OpenRiti reconciles resources based on their content rather than their location, you have complete flexibility in how you organize your Git repositories. Other patterns you might consider:
 
 - **Repository per Project** - Each development team owns their Project in a dedicated repository
 - **Repository per Component** - Individual Components managed in separate repositories for maximum isolation
@@ -245,14 +245,14 @@ Choose the structure that aligns with your team's governance policies, boundarie
 :::
 
 :::note Cluster-Scoped vs Namespace-Scoped Resources in the Trees
-The directory trees above show both cluster-scoped resources (under `platform-shared/`) and namespace-scoped resources (under `namespaces/<namespace>/platform/`). The default OpenChoreo setup uses cluster-scoped variants (e.g., ClusterProjectType, ClusterComponentType, ClusterDataPlane) to provide platform-wide defaults. Namespace-scoped variants (e.g., ProjectType, ComponentType, DataPlane) provide per-namespace customization. See [Authoring ProjectTypes](../project-types.md) for project type configuration.
+The directory trees above show both cluster-scoped resources (under `platform-shared/`) and namespace-scoped resources (under `namespaces/<namespace>/platform/`). The default OpenRiti setup uses cluster-scoped variants (e.g., ClusterProjectType, ClusterComponentType, ClusterDataPlane) to provide platform-wide defaults. Namespace-scoped variants (e.g., ProjectType, ComponentType, DataPlane) provide per-namespace customization. See [Authoring ProjectTypes](../project-types.md) for project type configuration.
 :::
 
 ## Best Practices
 
 ### Repository Organization
 
-OpenChoreo's declarative nature means it works with any repository structure - resources are reconciled based on their content, not their location. However, following consistent patterns provides significant benefits:
+OpenRiti's declarative nature means it works with any repository structure - resources are reconciled based on their content, not their location. However, following consistent patterns provides significant benefits:
 
 **Choose the right repository strategy**
 
@@ -268,7 +268,7 @@ OpenChoreo's declarative nature means it works with any repository structure - r
 
 **Use consistent directory structures**
 
-While OpenChoreo doesn't enforce directory layouts, consistent structure helps teams:
+While OpenRiti doesn't enforce directory layouts, consistent structure helps teams:
 
 - Quickly locate resources across projects
 - Onboard new team members faster
@@ -276,13 +276,13 @@ While OpenChoreo doesn't enforce directory layouts, consistent structure helps t
 
 ### Configuration Management
 
-**OpenChoreo handles resource dependencies automatically**
+**OpenRiti handles resource dependencies automatically**
 
-OpenChoreo resources don't require specific ordering or dependency management. The controllers reconcile resources based on their relationships, not their application order.
+OpenRiti resources don't require specific ordering or dependency management. The controllers reconcile resources based on their relationships, not their application order.
 
-**OpenChoreo supports multiple Environments natively**
+**OpenRiti supports multiple Environments natively**
 
-Unlike traditional Kubernetes GitOps where you need separate branches or Kustomize overlays per environment, OpenChoreo handles multi-environment deployments through its built-in resources ([`Environment`](../../reference/api/platform/environment.md), [`ComponentRelease`](../../reference/api/runtime/componentrelease.md), [`ReleaseBinding`](../../reference/api/platform/releasebinding.md), [`ProjectRelease`](../../reference/api/runtime/projectrelease.md), [`ProjectReleaseBinding`](../../reference/api/platform/projectreleasebinding.md)). Define Projects and Components once, then use ProjectReleaseBindings and ReleaseBindings to deploy their releases across Environments with environment-specific configuration.
+Unlike traditional Kubernetes GitOps where you need separate branches or Kustomize overlays per environment, OpenRiti handles multi-environment deployments through its built-in resources ([`Environment`](../../reference/api/platform/environment.md), [`ComponentRelease`](../../reference/api/runtime/componentrelease.md), [`ReleaseBinding`](../../reference/api/platform/releasebinding.md), [`ProjectRelease`](../../reference/api/runtime/projectrelease.md), [`ProjectReleaseBinding`](../../reference/api/platform/projectreleasebinding.md)). Define Projects and Components once, then use ProjectReleaseBindings and ReleaseBindings to deploy their releases across Environments with environment-specific configuration.
 
 **Consider Kustomize for operational concerns (optional)**
 
@@ -359,7 +359,7 @@ Note that the `platform-shared` Kustomization does not set `targetNamespace`, si
 
 ## Secrets Management
 
-OpenChoreo integrates with the [External Secrets Operator (ESO)](https://external-secrets.io/) to provide secure, GitOps-friendly secrets management. Platform teams define [SecretReference](../../reference/api/platform/secretreference.md) resources to bring in secrets from external secret stores without committing plaintext secrets to Git.
+OpenRiti integrates with the [External Secrets Operator (ESO)](https://external-secrets.io/) to provide secure, GitOps-friendly secrets management. Platform teams define [SecretReference](../../reference/api/platform/secretreference.md) resources to bring in secrets from external secret stores without committing plaintext secrets to Git.
 
 In a GitOps repository, SecretReference resources are typically organized under the platform-level directory (e.g., `namespaces/<namespace>/platform/secret-references/`), managed by the platform team alongside other infrastructure resources.
 
@@ -367,7 +367,7 @@ For complete setup instructions, provider configuration, and usage examples, see
 
 ## Deployment Strategy
 
-OpenChoreo uses immutable releases and environment-specific bindings for GitOps-friendly deployments:
+OpenRiti uses immutable releases and environment-specific bindings for GitOps-friendly deployments:
 
 | Resource                                                                           | Purpose                                                                                      |
 | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
@@ -380,7 +380,7 @@ This separation allows the same release to be deployed across multiple Environme
 
 For a hands-on walkthrough of component promotion, see the [Using Flux CD](./using-flux-cd.mdx) tutorial.
 
-:::tip OpenChoreo CLI (`occ`)
+:::tip OpenRiti CLI (`occ`)
 The `occ` CLI simplifies GitOps operations such as creating Workloads, generating ComponentReleases and ReleaseBindings, and scaffolding Projects with ProjectReleaseBindings (`occ project scaffold`, or `--no-bindings` to omit bindings). Resource commands such as `occ projecttype`, `occ clusterprojecttype`, `occ projectrelease`, and `occ projectreleasebinding` provide management and inspection operations. Deployment commands such as `occ project deploy` update the API directly; commit binding changes when using GitOps. See the [CLI Reference](../../reference/cli-reference.md) for available commands.
 :::
 
@@ -392,9 +392,9 @@ GitOps operators provide built-in monitoring for sync status, drift detection, r
 
 - [Flux CD Monitoring](https://fluxcd.io/flux/monitoring/)
 
-### OpenChoreo Resource Monitoring
+### OpenRiti Resource Monitoring
 
-OpenChoreo tracks the health of deployed resources through ReleaseBinding status conditions:
+OpenRiti tracks the health of deployed resources through ReleaseBinding status conditions:
 
 | Condition          | Description                                                  |
 | ------------------ | ------------------------------------------------------------ |
@@ -413,6 +413,6 @@ occ projectreleasebinding get <name> -n <namespace>
 
 ## Next Steps
 
-Get started on GitOps with OpenChoreo:
+Get started on GitOps with OpenRiti:
 
-- [Using Flux CD](./using-flux-cd.mdx) - Configure Flux CD with OpenChoreo for GitOps-based deployments
+- [Using Flux CD](./using-flux-cd.mdx) - Configure Flux CD with OpenRiti for GitOps-based deployments

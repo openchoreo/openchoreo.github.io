@@ -1,16 +1,16 @@
 ---
 title: Backstage Entity Ownership
-description: Assign owners to Projects and Components in the OpenChoreo portal using the backstage.io/owner annotation.
+description: Assign owners to Projects and Components in the OpenRiti portal using the backstage.io/owner annotation.
 sidebar_position: 5
 ---
 
 # Backstage Entity Ownership
 
-OpenChoreo does not yet have a native ownership concept on its resources. Until first-class ownership lands in OpenChoreo, you can assign owners to **Projects** and **Components** by adding a `backstage.io/owner` annotation on the corresponding custom resources. The portal reads this annotation during catalog sync and writes it to the `spec.owner` field of the resulting catalog entity.
+OpenRiti does not yet have a native ownership concept on its resources. Until first-class ownership lands in OpenRiti, you can assign owners to **Projects** and **Components** by adding a `backstage.io/owner` annotation on the corresponding custom resources. The portal reads this annotation during catalog sync and writes it to the `spec.owner` field of the resulting catalog entity.
 
-This is primarily useful if you extend the OpenChoreo portal with additional Backstage plugins that depend on ownership metadata — for example, "My Components" / "Owned Entities" views, ownership-based permission policies, or third-party plugins that filter by owner. The built-in OpenChoreo portal views do not themselves depend on this annotation, but setting it ensures ownership is populated correctly for any plugin you bring alongside.
+This is primarily useful if you extend the OpenRiti portal with additional Backstage plugins that depend on ownership metadata — for example, "My Components" / "Owned Entities" views, ownership-based permission policies, or third-party plugins that filter by owner. The built-in OpenRiti portal views do not themselves depend on this annotation, but setting it ensures ownership is populated correctly for any plugin you bring alongside.
 
-No OpenChoreo backend, CRD, or API changes are required — `backstage.io/owner` is a regular Kubernetes annotation already exposed through the OpenChoreo API.
+No OpenRiti backend, CRD, or API changes are required — `backstage.io/owner` is a regular Kubernetes annotation already exposed through the OpenRiti API.
 
 ## How resolution works
 
@@ -25,7 +25,7 @@ A Project's ownership annotation therefore propagates to every Component inside 
 
 Empty or whitespace-only annotation values are treated as unset and fall through to the next tier. Ownership changes are picked up on the next catalog sync cycle (~30 seconds) — no portal restart or redeploy is needed.
 
-All other entity types surfaced by the portal continue to use the configured `defaultOwner` until OpenChoreo gains a native ownership model.
+All other entity types surfaced by the portal continue to use the configured `defaultOwner` until OpenRiti gains a native ownership model.
 
 :::note
 APIs exposed in the portal are derived internally from their parent Component's endpoints and automatically inherit that Component's resolved owner. You do not need to annotate them separately.

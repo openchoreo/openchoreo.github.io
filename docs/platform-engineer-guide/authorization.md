@@ -1,12 +1,12 @@
 ---
 title: Authorization Configuration
-description: Configure authorization settings, default roles, and subject types for OpenChoreo.
+description: Configure authorization settings, default roles, and subject types for OpenRiti.
 sidebar_position: 5
 ---
 
 # Authorization Configuration
 
-OpenChoreo includes a built-in authorization system that controls access to resources based on roles and bindings. This guide covers how to configure authorization settings, customize the default roles and mappings, and manage subject types through Helm values.
+OpenRiti includes a built-in authorization system that controls access to resources based on roles and bindings. This guide covers how to configure authorization settings, customize the default roles and mappings, and manage subject types through Helm values.
 
 For an overview of how authorization works, see the [Authorization Overview](./authorization/overview.md).
 
@@ -36,7 +36,7 @@ Subject types control:
 - **Which JWT claim** is used to match the identifier value against incoming tokens
 - **How the identifier field is labeled** in the UI (e.g., "User Group" or "Client ID")
 
-This configuration bridges the gap between your identity provider's JWT token structure and OpenChoreo's authorization system. If your identity provider uses different claims or you need additional subject categories, you can customize this to match.
+This configuration bridges the gap between your identity provider's JWT token structure and OpenRiti's authorization system. If your identity provider uses different claims or you need additional subject categories, you can customize this to match.
 
 ### Configuration
 
@@ -150,7 +150,7 @@ openchoreoApi:
 
 ## Default Roles
 
-OpenChoreo ships with several default cluster roles that are created automatically during installation. These roles are designed to cover common organizational personas and can be used as-is or as a starting point for customization.
+OpenRiti ships with several default cluster roles that are created automatically during installation. These roles are designed to cover common organizational personas and can be used as-is or as a starting point for customization.
 
 :::warning
 The `backstage-catalog-reader`, `finops-agent`, `rca-agent` (SRE Agent), `observer-resource-reader`, and `workload-publisher` roles and their bindings are required for internal integrations. Do not remove them unless you know what you are doing.
@@ -314,7 +314,7 @@ Access for operations engineers focused on reliability and incident response. In
 
 ### platform-engineer
 
-Access for engineers managing OpenChoreo platform infrastructure. Includes full lifecycle management of environments, data planes, workflow planes, observability planes, deployment pipelines, and cluster-scoped resources.
+Access for engineers managing OpenRiti platform infrastructure. Includes full lifecycle management of environments, data planes, workflow planes, observability planes, deployment pipelines, and cluster-scoped resources.
 
 ```yaml
 - name: platform-engineer
@@ -639,7 +639,7 @@ The following default role bindings are created to connect the default roles to 
 
 ## Scoping Roles Below Cluster Level
 
-OpenChoreo's authorization hierarchy spans four levels: **Cluster → Namespace → Project → Component**. Permissions granted at a higher level cascade down, but permissions granted at a lower level do **not** grant access to resources at a higher level.
+OpenRiti's authorization hierarchy spans four levels: **Cluster → Namespace → Project → Component**. Permissions granted at a higher level cascade down, but permissions granted at a lower level do **not** grant access to resources at a higher level.
 
 This matters when you assign a role at the namespace or project level: the user will only have access to resources within that scope and will not be able to see cluster-scoped resources such as `ClusterDataPlane`, `ClusterWorkflowPlane`, `ClusterObservabilityPlane`, `ClusterTrait`, and similar resources. These resources live at the cluster level and are not visible through a namespace-scoped binding alone.
 
@@ -829,6 +829,6 @@ After configuring authorization, verify the setup:
 
 ## See Also
 
-- [Authorization Overview](./authorization/overview.md) — How authorization works in OpenChoreo
+- [Authorization Overview](./authorization/overview.md) — How authorization works in OpenRiti
 - [Custom Roles and Bindings](./authorization/custom-roles.mdx) — Creating roles and bindings via the UI
 - [Identity Provider Configuration](./identity-configuration.mdx) — Configure authentication and identity providers

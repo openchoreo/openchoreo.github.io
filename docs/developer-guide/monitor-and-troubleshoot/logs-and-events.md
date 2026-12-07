@@ -5,7 +5,7 @@ description: Search the runtime logs of your components and Resources and the Ku
 
 # Logs and Events
 
-OpenChoreo collects the logs your components write to standard output and standard error, and the Kubernetes events of the resources it creates for them, such as pod scheduling, image pulls and restarts. It collects the same for your [Resources](../dependencies/resources.md), such as a database or a cache.
+OpenRiti collects the logs your components write to standard output and standard error, and the Kubernetes events of the resources it creates for them, such as pod scheduling, image pulls and restarts. It collects the same for your [Resources](../dependencies/resources.md), such as a database or a cache.
 
 ## Logs
 

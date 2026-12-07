@@ -1,11 +1,11 @@
 ---
 title: Built-in Functions
-description: OpenChoreo CEL built-in functions for templates
+description: OpenRiti CEL built-in functions for templates
 ---
 
 # Built-in Functions
 
-OpenChoreo provides several built-in CEL functions for common operations in ComponentType and Trait templates.
+OpenRiti provides several built-in CEL functions for common operations in ComponentType and Trait templates.
 
 ## oc_omit()
 

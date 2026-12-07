@@ -1,11 +1,11 @@
 ---
 title: Overview
-description: Understand how Projects and Components organize your applications in OpenChoreo
+description: Understand how Projects and Components organize your applications in OpenRiti
 ---
 
 # Projects and Components
 
-OpenChoreo organizes applications using a simple hierarchy: **Namespaces** contain **Projects**, and Projects contain **Components**. As a developer, you create Projects to group related services and Components to define each deployable unit.
+OpenRiti organizes applications using a simple hierarchy: **Namespaces** contain **Projects**, and Projects contain **Components**. As a developer, you create Projects to group related services and Components to define each deployable unit.
 
 ## Resource Hierarchy
 
@@ -55,18 +55,18 @@ traits:
 
 ## Deployment Patterns
 
-There are two ways to deploy a component, depending on whether you have a pre-built container image or want OpenChoreo to build from source.
+There are two ways to deploy a component, depending on whether you have a pre-built container image or want OpenRiti to build from source.
 
 ### From a Pre-built Image
 
-You provide the container image directly in a Workload resource. OpenChoreo deploys it without any build step.
+You provide the container image directly in a Workload resource. OpenRiti deploys it without any build step.
 
 ```text
 Component (references ComponentType)
     +
 Workload (container image, endpoints, env vars)
     ↓
-OpenChoreo deploys to environments
+OpenRiti deploys to environments
 ```
 
 This pattern is used when:
@@ -77,7 +77,7 @@ This pattern is used when:
 
 ### From Source Code
 
-You configure a workflow on the Component that builds your source code into a container image. OpenChoreo runs the build and creates the Workload automatically.
+You configure a workflow on the Component that builds your source code into a container image. OpenRiti runs the build and creates the Workload automatically.
 
 ```text
 Component (references ComponentType + Workflow)
@@ -86,12 +86,12 @@ WorkflowRun (builds container image)
     ↓
 Workload (generated from build output + workload.yaml descriptor)
     ↓
-OpenChoreo deploys to environments
+OpenRiti deploys to environments
 ```
 
 This pattern is used when:
 
-- You want OpenChoreo to handle your CI pipeline
+- You want OpenRiti to handle your CI pipeline
 - You are using Docker, Buildpacks, or other supported build methods
 - You want auto-build on Git push
 

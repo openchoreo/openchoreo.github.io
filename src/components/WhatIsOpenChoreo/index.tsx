@@ -74,7 +74,7 @@ function responsiveSrcSet(
 }
 
 // The points under the one-sentence definition in the section header. The
-// "What is OpenChoreo" docs page (docs/ and versioned_docs/) repeats them as a
+// "What is OpenRiti" docs page (docs/ and versioned_docs/) repeats them as a
 // Markdown list; keep the wording in sync.
 const definitionPoints = [
   {
@@ -105,7 +105,7 @@ const features: Feature[] = [
     tone: "ocean",
     layout: "wide",
     image: "/img/homepage/openchoreo-architecture-diagram.svg",
-    imageAlt: "OpenChoreo high-level architecture diagram",
+    imageAlt: "OpenRiti high-level architecture diagram",
     aspectRatio: "1999 / 1206",
     expandableImage: true,
     plainMedia: true,
@@ -156,7 +156,7 @@ const features: Feature[] = [
     tone: "slate",
     layout: "half",
     imageAlt:
-      "AI-assisted engineering and operations view showing the OpenChoreo agent interface",
+      "AI-assisted engineering and operations view showing the OpenRiti agent interface",
     aspectRatio: "1999 / 1206",
     expandableImage: true,
     fullBleedMedia: true,
@@ -211,7 +211,7 @@ const features: Feature[] = [
         label: "Define your platform topology",
         image: "/img/homepage/platform-topology-overview.svg",
         imageAlt:
-          "Platform topology overview diagram showing OpenChoreo planes and relationships",
+          "Platform topology overview diagram showing OpenRiti planes and relationships",
         aspectRatio: "1999 / 1206",
         expandableImage: true,
         plainMedia: true,
@@ -331,7 +331,7 @@ const features: Feature[] = [
     image:
       "/img/explore/backstage-powered-developer-portal/built-in-observability.png",
     imageAlt:
-      "Observability view showing logs, metrics, traces, and alerts in the OpenChoreo portal",
+      "Observability view showing logs, metrics, traces, and alerts in the OpenRiti portal",
     aspectRatio: "1999 / 1206",
     expandableImage: true,
     fullBleedMedia: true,
@@ -340,7 +340,7 @@ const features: Feature[] = [
         label: "Self-service logs",
         image: "/img/homepage/logs.png",
         imageAlt:
-          "Observability view showing self-service logs in the OpenChoreo portal",
+          "Observability view showing self-service logs in the OpenRiti portal",
         aspectRatio: "1999 / 1206",
         expandableImage: true,
         fullBleedMedia: true,
@@ -349,7 +349,7 @@ const features: Feature[] = [
         label: "Metrics",
         image: "/img/homepage/metrics.png",
         imageAlt:
-          "Metrics view showing CPU, memory, and network telemetry for an OpenChoreo component",
+          "Metrics view showing CPU, memory, and network telemetry for an OpenRiti component",
         aspectRatio: "2000 / 1254",
         expandableImage: true,
         fullBleedMedia: true,
@@ -707,7 +707,7 @@ function IntegrationsCard() {
       <div className={styles.featureContent}>
         <h3 className={styles.featureTitle}>Integrate your toolchain</h3>
         <p className={styles.featureDescription}>
-          OpenChoreo’s modular architecture lets you integrate, extend, and
+          OpenRiti’s modular architecture lets you integrate, extend, and
           standardize platform capabilities without abandoning your existing
           tools.
         </p>
@@ -718,7 +718,7 @@ function IntegrationsCard() {
             rel="noopener noreferrer"
             className={styles.learnMoreLink}
           >
-            Explore the OpenChoreo Ecosystem
+            Explore the OpenRiti Ecosystem
           </a>
         </div>
       </div>
@@ -731,7 +731,7 @@ function IntegrationsCard() {
 
 /**
  * WhatIsOpenChoreo Component
- * This section explains what OpenChoreo is and highlights the core platform capabilities
+ * This section explains what OpenRiti is and highlights the core platform capabilities
  */
 export default function WhatIsOpenChoreo(): ReactNode {
   const { siteConfig } = useDocusaurusContext();
@@ -745,7 +745,7 @@ export default function WhatIsOpenChoreo(): ReactNode {
   return (
     <section className={styles.section} data-section-bg="white">
       <div className="container">
-        <SectionHeader title="What is OpenChoreo?">
+        <SectionHeader title="What is OpenRiti?">
           <p className={styles.definition}>
             {siteConfig.customFields.definition as string}
           </p>

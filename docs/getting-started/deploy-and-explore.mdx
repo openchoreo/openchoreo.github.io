@@ -1,6 +1,6 @@
 ---
 title: Deploy and Explore
-description: Deploy a sample service and explore the resources OpenChoreo creates automatically
+description: Deploy a sample service and explore the resources OpenRiti creates automatically
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -8,9 +8,9 @@ import { versions } from "../_constants.mdx";
 
 # Deploy and Explore
 
-This guide walks you through deploying a component on OpenChoreo and exploring what the platform creates behind the scenes. By the end, you'll understand the full resource chain, from the Component you define to the Kubernetes Deployment running your code.
+This guide walks you through deploying a component on OpenRiti and exploring what the platform creates behind the scenes. By the end, you'll understand the full resource chain, from the Component you define to the Kubernetes Deployment running your code.
 
-This guide contains steps to deploy an OpenChoreo sample service or to deploy from your own codebase.
+This guide contains steps to deploy an OpenRiti sample service or to deploy from your own codebase.
 
 :::tip Already deployed via Quick Start?
 If you followed the [Quick Start Guide](./quick-start-guide.mdx), you've already deployed a sample app. This page revisits the process step by step so you can understand what each resource does.
@@ -18,8 +18,8 @@ If you followed the [Quick Start Guide](./quick-start-guide.mdx), you've already
 
 ## Prerequisites
 
-- **OpenChoreo installed** on your cluster (see [Local Setup](./try-it-out/on-k3d-locally.mdx) or [Your Own Cluster](./try-it-out/on-your-environment.mdx))
-- **[`occ` CLI](./cli-installation.mdx)** installed and configured for your OpenChoreo installation
+- **OpenRiti installed** on your cluster (see [Local Setup](./try-it-out/on-k3d-locally.mdx) or [Your Own Cluster](./try-it-out/on-your-environment.mdx))
+- **[`occ` CLI](./cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured and pointing at your cluster (for the Kubernetes-level steps in this guide)
 
 ## Deploy the Sample
@@ -39,16 +39,16 @@ Wait for the deployment to be ready:
 kubectl wait --for=condition=Ready component/greeter-service -n default --timeout=120s
 ```
 
-Skip ahead to [Explore What OpenChoreo Created](#explore-what-openchoreo-created), or read on to deploy your own code instead.
+Skip ahead to [Explore What OpenRiti Created](#explore-what-openriti-created), or read on to deploy your own code instead.
 
 ## Deploy Your Own Codebase
 
-If you already have your own codebase, you can follow the steps below to deploy it in OpenChoreo. There are two routes to follow.
+If you already have your own codebase, you can follow the steps below to deploy it in OpenRiti. There are two routes to follow.
 
 1. If you only have the source code, you can build and deploy it by following [Route A](#route-a-build-from-source).
 2. If you already have a container image, you can deploy it by following [Route B](#route-b-deploy-an-image-you-already-built).
 
-Whichever route you take, OpenChoreo needs two things:
+Whichever route you take, OpenRiti needs two things:
 
 - a **Component**, declaring which ComponentType to deploy with and where your code or image lives
 - a **Workload**, declaring how your container runs: image, endpoints, environment variables, files, and dependencies
@@ -57,7 +57,7 @@ The way the Workload gets created differs based on the route you take.
 
 | Where your image comes from        | What you author                                                                  | How the Workload is created |
 | ---------------------------------- | -------------------------------------------------------------------------------- | --------------------------- |
-| OpenChoreo builds your source code | A Component with `spec.workflow`, plus a `workload.yaml` file in your repository | The build generates it      |
+| OpenRiti builds your source code   | A Component with `spec.workflow`, plus a `workload.yaml` file in your repository | The build generates it      |
 | You already have a container image | A `Component` and a `Workload` resource                                          | You write it                |
 
 ### Route A: Build from Source
@@ -210,7 +210,7 @@ Confirm the image and endpoints are what you expected:
 occ workload get my-service-workload -n default
 ```
 
-Since we set `autoDeploy: true` earlier, the Workload should now be deploying. Continue at [Explore What OpenChoreo Created](#explore-what-openchoreo-created).
+Since we set `autoDeploy: true` earlier, the Workload should now be deploying. Continue at [Explore What OpenRiti Created](#explore-what-openriti-created).
 
 ### Route B: Deploy an Image You Already Built
 
@@ -259,11 +259,11 @@ occ apply -f my-service.yaml
 kubectl wait --for=condition=Ready component/my-service -n default --timeout=120s
 ```
 
-Continue at [Explore What OpenChoreo Created](#explore-what-openchoreo-created).
+Continue at [Explore What OpenRiti Created](#explore-what-openriti-created).
 
-## Explore What OpenChoreo Created
+## Explore What OpenRiti Created
 
-When you followed the steps above, OpenChoreo's controllers reconciled your Component and Workload into the same chain of resources. Let's walk through each one.
+When you followed the steps above, OpenRiti's controllers reconciled your Component and Workload into the same chain of resources. Let's walk through each one.
 
 The commands in this section take the component name from a shell variable. Run only the line that matches the component you just deployed:
 
@@ -286,7 +286,7 @@ flowchart TD
 
 ### 1. Component
 
-The Component declares your application and links it to a platform-defined template (ClusterComponentType). With `autoDeploy: true`, OpenChoreo automatically creates a release and deploys it to the first environment in the deployment pipeline. Later environments in the pipeline are not deployed automatically; each one requires a promotion.
+The Component declares your application and links it to a platform-defined template (ClusterComponentType). With `autoDeploy: true`, OpenRiti automatically creates a release and deploys it to the first environment in the deployment pipeline. Later environments in the pipeline are not deployed automatically; each one requires a promotion.
 
 ```bash
 occ component get $COMPONENT -n default
@@ -324,7 +324,7 @@ The name follows the convention `{component}-{environment}`.
 
 ### 4. Underlying Kubernetes Resources
 
-From the ReleaseBinding, OpenChoreo renders the final Kubernetes manifests and applies them to a data plane namespace:
+From the ReleaseBinding, OpenRiti renders the final Kubernetes manifests and applies them to a data plane namespace:
 
 - **Deployment**: manages the pod running your container image
 - **Service**: provides stable networking for the pod
@@ -368,7 +368,7 @@ The URL structure is: `http://{environment}-{namespace}.{gateway-host}/{componen
 
 ## Summary
 
-However you supplied the Component and Workload, a sample, a build from your source, or an image you already had, OpenChoreo created the same deployment chain:
+However you supplied the Component and Workload, a sample, a build from your source, or an image you already had, OpenRiti created the same deployment chain:
 
 **Component** → **ComponentRelease** (immutable snapshot) → **ReleaseBinding** (binds to environment) → **Deployment + Service + HTTPRoute** (running on data plane)
 

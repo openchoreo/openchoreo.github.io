@@ -1,6 +1,6 @@
 ---
 title: CLI Configuration
-description: Configure the OpenChoreo CLI (occ) for authentication and usage.
+description: Configure the OpenRiti CLI (occ) for authentication and usage.
 sidebar_position: 11
 ---
 
@@ -9,19 +9,19 @@ import { versions } from "../_constants.mdx";
 
 # CLI Configuration
 
-The OpenChoreo CLI (`occ`) is the command-line interface for managing OpenChoreo resources, projects, and deployments. It provides commands to create, read, update, and delete OpenChoreo resources from your terminal.
+The OpenRiti CLI (`occ`) is the command-line interface for managing OpenRiti resources, projects, and deployments. It provides commands to create, read, update, and delete OpenRiti resources from your terminal.
 
 ## Prerequisites
 
 Before configuring the CLI, ensure the following:
 
-- OpenChoreo Control Plane installed and accessible
+- OpenRiti Control Plane installed and accessible
 - CLI installed (see [CLI Installation](../getting-started/cli-installation.mdx))
-- Network connectivity to the OpenChoreo API endpoint
+- Network connectivity to the OpenRiti API endpoint
 
 ## Using an External Identity Provider
 
-By default, OpenChoreo configures ThunderID as the identity provider for the CLI with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, create an OAuth 2.0 client with the following requirements:
+By default, OpenRiti configures ThunderID as the identity provider for the CLI with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, create an OAuth 2.0 client with the following requirements:
 
 **OAuth Client Requirements:**
 
@@ -44,7 +44,7 @@ The CLI uses the OAuth 2.0 Authorization Code flow with PKCE extension. This is 
 
 ### Configuring the CLI OAuth Client
 
-Once you have created the OAuth client in your identity provider, update the OpenChoreo control plane configuration with the client ID:
+Once you have created the OAuth client in your identity provider, update the OpenRiti control plane configuration with the client ID:
 
 ```yaml
 security:

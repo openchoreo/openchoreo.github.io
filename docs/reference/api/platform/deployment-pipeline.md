@@ -6,7 +6,7 @@ description: Defines promotion paths and ordering across environments from devel
 # DeploymentPipeline
 
 A DeploymentPipeline defines the promotion paths for deploying applications across different
-environments in OpenChoreo. It establishes the progression order from development to production environments.
+environments in OpenRiti. It establishes the progression order from development to production environments.
 
 ## API Version
 

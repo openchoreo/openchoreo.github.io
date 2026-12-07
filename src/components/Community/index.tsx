@@ -31,11 +31,11 @@ interface Testimonial {
 
 /**
  * Community actions data
- * Three ways to engage with the OpenChoreo community
+ * Three ways to engage with the OpenRiti community
  */
 const communityActions: CommunityAction[] = [
   {
-    description: 'Help shape OpenChoreo by submitting features, fixes, or improvements.',
+    description: 'Help shape OpenRiti by submitting features, fixes, or improvements.',
     buttonText: 'Contribute',
     link: 'https://github.com/openchoreo/openchoreo/blob/main/docs/contributors/README.md',
     iconLight: '/img/icons/community-icon-contribute.webp',
@@ -49,7 +49,7 @@ const communityActions: CommunityAction[] = [
     iconDark: '/img/icons/community-icon-issues-dark.webp'
   },
   {
-    description: 'Join #openchoreo channel to get real-time support, ask questions, and engage with other users.',
+    description: 'Join #openriti channel to get real-time support, ask questions, and engage with other users.',
     buttonText: 'Join CNCF Slack',
     link: '/slack',
     iconLight: '/img/icons/community-icon-slack.png',
@@ -65,7 +65,7 @@ const communityActions: CommunityAction[] = [
 const testimonials: Testimonial[] = [
   {
     quote:
-      'The market is moving from internal developer platforms to agentic developer platforms and OpenChoreo is already there. Not just as a common interface, but as a platform where your developer agents become first-class citizens.',
+      'The market is moving from internal developer platforms to agentic developer platforms and OpenRiti is already there. Not just as a common interface, but as a platform where your developer agents become first-class citizens.',
     name: 'Artem Lajko',
     role: 'Head of Platform Engineering',
     company: 'iits-consulting',
@@ -75,7 +75,7 @@ const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'A common pitfall of many developer platforms is the attempt to hide Kubernetes behind proprietary layers. OpenChoreo takes a different approach by augmenting it. It delivers a complete, multi-plane developer platform that provides developers with self-service golden paths without stripping operational control away from infrastructure teams.',
+      'A common pitfall of many developer platforms is the attempt to hide Kubernetes behind proprietary layers. OpenRiti takes a different approach by augmenting it. It delivers a complete, multi-plane developer platform that provides developers with self-service golden paths without stripping operational control away from infrastructure teams.',
     name: 'Abdel Sghiouar',
     role: 'Senior Developer Advocate',
     company: 'Google',
@@ -85,7 +85,7 @@ const testimonials: Testimonial[] = [
   },
   {
     quote:
-      'OpenChoreo doesn’t hide the cluster. It gives the right abstractions and makes agents first-class citizens of the platform.',
+      'OpenRiti doesn’t hide the cluster. It gives the right abstractions and makes agents first-class citizens of the platform.',
     name: 'Saiyam Pathak',
     role: 'Head of Developer Relations',
     company: 'vCluster',
@@ -200,9 +200,9 @@ export default function Community(): ReactNode {
   return (
     <section className={styles.section}>
       <div className='container'>
-        <SectionHeader title='Join the OpenChoreo community'>
+        <SectionHeader title='Join the OpenRiti community'>
           <p>
-            We're building OpenChoreo with you — for the next generation of
+            We're building OpenRiti with you — for the next generation of
             platform engineering.
           </p>
         </SectionHeader>

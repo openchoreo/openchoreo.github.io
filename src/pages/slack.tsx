@@ -19,7 +19,7 @@ type SlackOption = {
 const slackOptions: SlackOption[] = [
   {
     title: 'No, not yet',
-    description: 'Get your CNCF Slack invite first, then join the OpenChoreo channel.',
+    description: 'Get your CNCF Slack invite first, then join the OpenRiti channel.',
     buttonLabel: 'Get CNCF Slack Invite',
     buttonLink: 'https://slack.cncf.io/',
     icon: <UserPlus size={22} aria-hidden="true" />,
@@ -27,9 +27,9 @@ const slackOptions: SlackOption[] = [
   },
   {
     title: "Yes, I'm already in",
-    description: 'Jump straight into the OpenChoreo channel and join the conversation.',
-    buttonLabel: 'Join OpenChoreo',
-    buttonLink: 'https://cloud-native.slack.com/channels/openchoreo',
+    description: 'Jump straight into the OpenRiti channel and join the conversation.',
+    buttonLabel: 'Join OpenRiti',
+    buttonLink: 'https://cloud-native.slack.com/channels/openriti',
     icon: <Users size={22} aria-hidden="true" />,
     iconVariant: 'positive',
   },
@@ -58,7 +58,7 @@ export default function SlackCommunity(): ReactNode {
   return (
     <Layout
       title="Slack Community"
-      description="Join the OpenChoreo community on CNCF Slack."
+      description="Join the OpenRiti community on CNCF Slack."
     >
       <main className={styles.page}>
         <div className="container">
@@ -76,7 +76,7 @@ export default function SlackCommunity(): ReactNode {
               </div>
 
               <div className={styles.header}>
-                <h1>Join OpenChoreo on Slack</h1>
+                <h1>Join OpenRiti on Slack</h1>
                 <p className={styles.subtitle}>Connect with the community, ask questions, and stay updated.</p>
                 <div className={styles.titleUnderline} />
               </div>

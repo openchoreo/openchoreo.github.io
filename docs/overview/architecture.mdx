@@ -1,6 +1,6 @@
 ---
-title: "OpenChoreo Architecture: Planes and Components"
-description: Explore how OpenChoreo is architected across control, data, workflow, and observability planes, and how these components work together to deliver a comprehensive Internal Developer Platform.
+title: "OpenRiti Architecture: Planes and Components"
+description: Explore how OpenRiti is architected across control, data, workflow, and observability planes, and how these components work together to deliver a comprehensive Internal Developer Platform.
 ---
 
 import DeveloperAPIOverviewDiagram from "../resources/developer-api-overview.svg";
@@ -10,16 +10,16 @@ import PlatformTopologyOverviewDiagram from "../resources/platform-topology-over
 import ReleaseTransformationDiagram from "../resources/release-transformation-diagram.svg";
 import CellRuntimeWithScreenshot from "../resources/cell-runtime-with-portal-screenshot.png";
 
-# OpenChoreo Architecture
+# OpenRiti Architecture
 
 ## Overview
 
-OpenChoreo is architected as a modular, multi-plane Kubernetes-native system that integrates deeply
+OpenRiti is architected as a modular, multi-plane Kubernetes-native system that integrates deeply
 with other open-source projects to provide a complete, extensible **Internal Developer Platform (IDP)**.
 It uses a domain-and-abstraction-driven, API-first approach as its core design philosophy,
 which sets it apart from platforms that are primarily built from disparate tools stitched together with scripts.
 
-OpenChoreo is designed to provide platform builders a strong foundation to stand up their IDP
+OpenRiti is designed to provide platform builders a strong foundation to stand up their IDP
 with minimal effort, while also offering the flexibility to customize and extend every aspect of
 the platform as needed. It achieves this through a clear separation of concerns across multiple
 planes, each responsible for specific aspects of the platform's functionality. It also uses a
@@ -35,7 +35,7 @@ development teams via the **CLI** (called _occ_) and an optional Backstage-based
 Both the control plane and the observability plane expose their own **_OpenAPI-v3-based_ API** and **MCP server**,
 which together power these experience surfaces.
 
-The declarative nature of OpenChoreo’s APIs allows it to be operated imperatively via the UI, CLI, and MCPs,
+The declarative nature of OpenRiti’s APIs allows it to be operated imperatively via the UI, CLI, and MCPs,
 or declaratively with Git as the source of truth for both platform and application state, if desired (native GitOps).
 
 In summary,
@@ -55,10 +55,10 @@ _Figure 1_ (below) illustrates the components and interactions of the platform a
 
 <ExpandableImage
   src={ArchitectureComponentsDiagram}
-  alt="Diagram: OpenChoreo's Component Architecture"
+  alt="Diagram: OpenRiti's Component Architecture"
 />
 
-Each plane in OpenChoreo operates as a distinct functional unit, with its own deployment and
+Each plane in OpenRiti operates as a distinct functional unit, with its own deployment and
 upgrade lifecycle, scaling behavior, and security boundaries. The control plane and the data planes
 together form the core of the platform, while the workflow and observability planes remain optional
 but highly recommended for a complete IDP experience.
@@ -67,20 +67,20 @@ but highly recommended for a complete IDP experience.
 
 ## Control Plane
 
-The control plane is a Kubernetes cluster that acts as the _brain_ of OpenChoreo.
+The control plane is a Kubernetes cluster that acts as the _brain_ of OpenRiti.
 It runs a central control loop that continuously monitors the state of the platform and developer
 resources. It takes actions to ensure that the desired state (as declared via the Developer and
 Platform APIs) is reflected in the actual state across all planes.
 
 The control plane consists of the following key components:
 
-- **API Server**: Exposes the OpenChoreo API, which is used by both developers and platform teams
+- **API Server**: Exposes the OpenRiti API, which is used by both developers and platform teams
   to interact with the system. It serves as the main entry point for all API requests, handling
   authentication, authorization, and request validation. The API server is exposed via a Kubernetes
   Gateway API, and powers both the OpenAPI-v3-based API and the MCP servers. The API server also hosts
-  OpenChoreo's **authorization engine**, that provides fine-grained RBAC (Role-Based Access Control),
+  OpenRiti's **authorization engine**, that provides fine-grained RBAC (Role-Based Access Control),
   ABAC (Attribute-Based Access Control) and hierarchical instance-level access control to all
-  resources created in OpenChoreo.
+  resources created in OpenRiti.
 - **Controller Manager**: A set of Kubernetes controllers that implement the core reconciliation
   logic of the platform. These controllers watch for changes to the CRD instances defined in the
   Developer and Platform APIs, and take appropriate actions to ensure that the desired state is
@@ -98,7 +98,7 @@ The control plane consists of the following key components:
 
 ### Experience Plane
 
-The experience plane is the user-facing layer of OpenChoreo, built for platform teams, development teams and agents
+The experience plane is the user-facing layer of OpenRiti, built for platform teams, development teams and agents
 to interact with the IDP based on their respective roles and permissions.
 
 It includes the following components:
@@ -106,41 +106,41 @@ It includes the following components:
 - OpenAPI-v3-based APIs exposed by the control plane and observability plane
 - The CLI (called _occ_)
 - The Backstage-based Internal Developer Portal, installed by default and optional
-  > OpenChoreo ships a Backstage app for its UI that supports native Backstage plugins
-  > and custom plugins built specifically for OpenChoreo's APIs and concepts. It can be
+  > OpenRiti ships a Backstage app for its UI that supports native Backstage plugins
+  > and custom plugins built specifically for OpenRiti's APIs and concepts. It can be
   > excluded at install time, and its plugins can be installed into a Backstage app you
   > already run.
 - MCP servers for AI-assisted/driven development and operations (exposed by the control plane and observability plane)
 
 #### Authentication and Authorization
 
-OpenChoreo integrates with any OAuth2/OIDC-compatible Identity Provider (IdP) for authentication (_who you are_).
-By default, OpenChoreo ships with [ThunderID](https://thunderid.dev/), an open-source identity server to
+OpenRiti integrates with any OAuth2/OIDC-compatible Identity Provider (IdP) for authentication (_who you are_).
+By default, OpenRiti ships with [ThunderID](https://thunderid.dev/), an open-source identity server to
 help you get started.
 
 [Learn more about configuring your Identity Provider →](../platform-engineer-guide/identity-configuration.mdx)
 
-OpenChoreo comes built-in with a flexible, declarative **authorization engine** (_that defines what you can do_)
+OpenRiti comes built-in with a flexible, declarative **authorization engine** (_that defines what you can do_)
 for all interactions based on fine-grained RBAC (Role-Based Access Control),
 ABAC (Attribute-Based Access Control) and specific instance-level (namespace, project,
 component-level) access controls that can allow or deny actions on resources. It works by mapping
 _groups_ provided from your Identity Provider when a user logs in (via the UI, CLI, API and MCP
-servers) to extensible _roles_ and _authorization policies_ defined in OpenChoreo.
+servers) to extensible _roles_ and _authorization policies_ defined in OpenRiti.
 This authorization engine is powered by [Apache Casbin](https://casbin.apache.org/).
 
 [Learn more about configuring authorization policies →](../platform-engineer-guide/authorization.md)
 
 #### AI as a First-Class Platform Construct
 
-OpenChoreo was designed from the ground up to support AI-assisted/driven development and operations,
-and this is reflected in its architecture. Whether your team currently uses AI or not, OpenChoreo
+OpenRiti was designed from the ground up to support AI-assisted/driven development and operations,
+and this is reflected in its architecture. Whether your team currently uses AI or not, OpenRiti
 provides a future-proof foundation for integrating AI tools and agents that can interact with the
 platform following the same golden paths, guardrails and authorization policies as human users.
 It also ships with a set of optional platform agents that can assist with site reliability
 engineering, cost control and architecture governance use cases. These agents also serve as references
 for how you can build your own.
 
-[Learn more about working with AI in OpenChoreo →](../ai/overview.mdx)
+[Learn more about working with AI in OpenRiti →](../ai/overview.mdx)
 
 ### Platform API
 
@@ -155,7 +155,7 @@ The Platform API also includes programmable abstractions such as ComponentTypes,
 Workflows that allow platform teams to define reusable templates and golden paths for their
 development teams. These abstractions enable platform teams to encapsulate best practices, enforce
 organizational standards, and provide a consistent developer experience across the platform.
-These concepts together enable OpenChoreo's approach to policy, security and governance by design.
+These concepts together enable OpenRiti's approach to policy, security and governance by design.
 
 _Figure 2_ (below) illustrates some of the core concepts of the Platform API and how they relate to each
 other. It serves only as a high-level representation of one possible platform topology, but does
@@ -163,7 +163,7 @@ not enforce strict limitations on what your platform topology should look like.
 
 <ExpandableImage
   src={PlatformTopologyOverviewDiagram}
-  alt="Diagram: A high-level overview of a platform topology defined using the OpenChoreo Platform API"
+  alt="Diagram: A high-level overview of a platform topology defined using the OpenRiti Platform API"
 />
 
 [Learn more about the Platform API abstractions and concepts →](../concepts/platform-abstractions.md)
@@ -176,10 +176,10 @@ the entire configuration surface of the Kubernetes API, these abstractions provi
 and domain-driven way to define projects, their components, and their interactions via endpoints
 and dependencies.
 
-OpenChoreo avoids "black-box" abstractions that completely obscure Kubernetes. Instead, these
+OpenRiti avoids "black-box" abstractions that completely obscure Kubernetes. Instead, these
 provide a way for platform teams to create opinionated, reusable templates that define organizational
 best practices and standards as intent-driven interfaces for their development teams.
-This **shift-down approach** in OpenChoreo is enabled by programmable Component Types, Traits
+This **shift-down approach** in OpenRiti is enabled by programmable Component Types, Traits
 and Workflows (that are part of the platform API).
 
 > _shift-down_ reduces developer cognitive load by offloading complexity to the platform,
@@ -205,13 +205,13 @@ allow platform teams to define reusable CI/CD, resource provisioning and other w
 
 <ExpandableImage
   src={DeveloperAPIOverviewDiagram}
-  alt="Figure 3: An overview of OpenChoreo's Developer API abstractions"
+  alt="Figure 3: An overview of OpenRiti's Developer API abstractions"
 />
 
 _Figure 4_ (below) illustrates how a developer-created Component is transformed into
 Kubernetes resources in the data plane at runtime, based on the definitions provided in the platform API.
 
-With OpenChoreo, platform teams retain complete control of what gets deployed on their infrastructure, while developers get a simplified,
+With OpenRiti, platform teams retain complete control of what gets deployed on their infrastructure, while developers get a simplified,
 intent-driven experience that abstracts away the underlying complexity.
 
 <ExpandableImage
@@ -236,11 +236,11 @@ dependencies as instructed by the control plane. By definition, a data plane may
 federated clusters, but in common practice, a data plane will be 1:1 with a Kubernetes cluster.
 
 Each data plane is registered with the control plane and is authenticated via mutual TLS.
-OpenChoreo uses a cluster agent (not an AI agent) that establishes a long-lived, outbound secure
+OpenRiti uses a cluster agent (not an AI agent) that establishes a long-lived, outbound secure
 websocket (wss) connection to the control plane's Cluster Gateway, and listens for instructions
 or queries.
 
-An OpenChoreo deployment can have one or more data planes, and these can span clusters in different
+An OpenRiti deployment can have one or more data planes, and these can span clusters in different
 geographies and infrastructure providers, depending on the needs of the organization. Environments
 (and ClusterEnvironments) define logically isolated runtime environments on a data plane, and a
 DeploymentPipeline (or a ClusterDeploymentPipeline) can be used to promote components across these
@@ -271,7 +271,7 @@ Optional modules can be installed in the data plane to provide additional platfo
 
 #### Runtime Model
 
-The runtime model describes how OpenChoreo's abstractions transform into running systems. When
+The runtime model describes how OpenRiti's abstractions transform into running systems. When
 development teams declare projects and components, the platform orchestrates a sophisticated runtime
 environment that provides isolation, security, and observability on the data planes.
 
@@ -285,7 +285,7 @@ while still benefiting from shared infrastructure capabilities.
 
 #### Gateway Topology
 
-Another advantage of using the Cell as the runtime boundary is that it allows OpenChoreo to
+Another advantage of using the Cell as the runtime boundary is that it allows OpenRiti to
 implement a structured gateway topology for all northbound, southbound, eastbound and westbound
 traffic entering or leaving the cell. It simplifies how developers expose their components via a
 set of abstractions for direction (ingress, egress) and visibility levels (external, internal,
@@ -299,14 +299,14 @@ Kubernetes Gateway instances, standardizing the gateway topology across the plat
   alt="Diagram: A runtime view of a Cell in the data plane, showing the gateway topology and how component endpoints are exposed with different visibility levels"
 />
 
-Figure 5 (above): A screenshot of a Cell diagram as shown in the OpenChoreo Portal, depicting the gateways and component interactions.
+Figure 5 (above): A screenshot of a Cell diagram as shown in the OpenRiti Portal, depicting the gateways and component interactions.
 
 ---
 
 ## Workflow Plane
 
 A workflow plane is a Kubernetes cluster that is responsible for executing platform-defined
-workflows. At a high level, OpenChoreo has two categories of workflows: **CI workflows** that
+workflows. At a high level, OpenRiti has two categories of workflows: **CI workflows** that
 provide developer self-service for building, testing and deploying their components, and
 **generic workflows**, that cover all other automation use cases in the platform, including
 GitOps workflows, resource provisioning workflows, and any custom workflows defined by platform teams.
@@ -319,8 +319,8 @@ actions as necessary.
 
 #### Modules
 
-The default workflow module for the OpenChoreo Workflow Plane is powered by **Argo Workflows**,
-a powerful Kubernetes-native workflow engine. However, OpenChoreo's workflow concepts are designed
+The default workflow module for the OpenRiti Workflow Plane is powered by **Argo Workflows**,
+a powerful Kubernetes-native workflow engine. However, OpenRiti's workflow concepts are designed
 to work with any CRD-based workflow/pipeline engine, so you can customize the Workflow Plane to
 use an alternative Kubernetes-native (CRD-based) module like Tekton, for example.
 
@@ -328,15 +328,15 @@ use an alternative Kubernetes-native (CRD-based) module like Tekton, for example
 
 The Workflow Plane is an optional plane. If you already have an existing CI system, such as
 GitHub Actions, GitLab CI, or Jenkins, you can continue to use it. When using an external CI
-system, OpenChoreo does not control the execution of CI workflows. Instead, builds must be executed
+system, OpenRiti does not control the execution of CI workflows. Instead, builds must be executed
 outside the platform, and integrated so that when a new build artifact is created, the control
 plane is notified with the relevant metadata (e.g., image and workload CR).
 
-OpenChoreo provides a set of curated Backstage plugins for its Internal Developer Portal for a few
+OpenRiti provides a set of curated Backstage plugins for its Internal Developer Portal for a few
 select external CI systems to make this easier, but you can also choose to build your own UI
 integrations using APIs.
 
-In practice, you could use both external CI and OpenChoreo's workflow plane. A common pattern is
+In practice, you could use both external CI and OpenRiti's workflow plane. A common pattern is
 using the Git provider's native system for pre-pull-request-merge checks, and the workflow plane
 to create and deploy the final build when the PR is merged. Generic workflows can be used for
 GitOps, and also for running post-deployment/pre-promotion workflows such as integration tests.
@@ -361,14 +361,14 @@ assistants/agents) can query observability data directly via the Observer API an
 which are secured with the same authentication and authorization policies as the rest of the platform.
 
 This design prevents observability data from being proxied through the control plane to end-users,
-which can be a concern in larger multi-regional, multi-tenant OpenChoreo deployments where regional
+which can be a concern in larger multi-regional, multi-tenant OpenRiti deployments where regional
 data privacy regulations may apply.
 
 Observability data collection from other planes is carried out by collection agents configured via
 the observability modules. These agents run on each target plane, enrich logs with domain metadata
 (such as plane, namespace, project, and component), and forward them to the observability modules
 in the observability plane. The observability modules are responsible for receiving this data, and
-providing the backends/adapters for OpenChoreo's Observer API that provide a rich, domain-centric
+providing the backends/adapters for OpenRiti's Observer API that provide a rich, domain-centric
 querying experience.
 
 #### Modules
@@ -388,10 +388,10 @@ storage, tracing storage, configurable retention, and complex queries.
 #### Using External Observability Systems
 
 The observability plane is optional. If you have an existing observability system, you can choose
-to integrate it with OpenChoreo instead of using the default observability plane and modules. This
+to integrate it with OpenRiti instead of using the default observability plane and modules. This
 is a common pattern for organizations that already have a significant investment in an observability
 stack such as Datadog, Splunk, New Relic, Grafana Cloud, cloud provider specific solutions, etc.
-OpenChoreo's observability plane uses an adapter pattern that can allow a minimal observability
+OpenRiti's observability plane uses an adapter pattern that can allow a minimal observability
 plane to plug into an external system's API, providing the same domain-centric Observer API and
 MCPs for querying across the unified experience plane.
 
@@ -399,7 +399,7 @@ MCPs for querying across the unified experience plane.
 
 ## Deployment Topologies
 
-OpenChoreo supports multiple deployment patterns to suit different organizational needs, from local
+OpenRiti supports multiple deployment patterns to suit different organizational needs, from local
 development to large-scale, multi-cluster production setups.
 
 - In development or testing setups, all planes can be deployed into a single Kubernetes cluster
@@ -413,9 +413,9 @@ For detailed topology configurations, see the [Deployment Topology](../platform-
 
 ## What's Next
 
-1. **[Quick Start Guide](../getting-started/quick-start-guide.mdx)** - Experience OpenChoreo locally in a few minutes with just Docker
+1. **[Quick Start Guide](../getting-started/quick-start-guide.mdx)** - Experience OpenRiti locally in a few minutes with just Docker
 1. **Try It Out** - [Run Locally](../getting-started/try-it-out/on-k3d-locally.mdx) or [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx)
-1. **[Concepts](../concepts/developer-abstractions.md)** - Learn more about OpenChoreo's core concepts and abstractions
+1. **[Concepts](../concepts/developer-abstractions.md)** - Learn more about OpenRiti's core concepts and abstractions
 1. **[Platform Engineer Guide](../platform-engineer-guide/deployment-topology.mdx)** - Learn how to set up in production, configure developer workflows and govern your platform
 1. **[Developer Guide](../developer-guide/projects-and-components/overview.md)** - For end-users of the platform: learn how to build, deploy and observe your applications with self-service
-1. **[Working with AI](../ai/overview.mdx)** - Learn how to use your AI assistants (_Claude Code, Codex, etc._) with OpenChoreo and set up the built-in platform agents
+1. **[Working with AI](../ai/overview.mdx)** - Learn how to use your AI assistants (_Claude Code, Codex, etc._) with OpenRiti and set up the built-in platform agents

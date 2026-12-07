@@ -5,7 +5,7 @@ description: Platform engineer-defined automation template for builds, pipelines
 
 # Workflow
 
-A Workflow is a platform engineer-defined template for running automation tasks in OpenChoreo. Workflows provide
+A Workflow is a platform engineer-defined template for running automation tasks in OpenRiti. Workflows provide
 a flexible mechanism to execute any type of automation — component builds, infrastructure provisioning, data pipelines,
 end-to-end testing, package publishing, and more.
 

@@ -1,15 +1,15 @@
 ---
 title: Overview
-description: Understand how OpenChoreo deploys your components across environments
+description: Understand how OpenRiti deploys your components across environments
 ---
 
 # Deploying Applications
 
-OpenChoreo deploys your components through a chain of resources that separate what you want to deploy from where and how it gets deployed. This model enables reliable rollbacks, environment-specific configuration, and controlled promotion across environments.
+OpenRiti deploys your components through a chain of resources that separate what you want to deploy from where and how it gets deployed. This model enables reliable rollbacks, environment-specific configuration, and controlled promotion across environments.
 
 ## How Deployment Works
 
-When you create a Component and Workload, OpenChoreo creates a deployment chain:
+When you create a Component and Workload, OpenRiti creates a deployment chain:
 
 ```mermaid
 flowchart TD
@@ -34,7 +34,7 @@ When you deploy a component, it goes to the first environment in the pipeline. Y
 
 ## autoDeploy
 
-When `autoDeploy: true` is set on a Component, OpenChoreo automatically creates a ReleaseBinding for the first environment in the deployment pipeline whenever a new ComponentRelease is created. This means:
+When `autoDeploy: true` is set on a Component, OpenRiti automatically creates a ReleaseBinding for the first environment in the deployment pipeline whenever a new ComponentRelease is created. This means:
 
 - Creating a Component with `autoDeploy: true` deploys it to the first environment immediately
 - Updating the Workload creates a new release and deploys it automatically

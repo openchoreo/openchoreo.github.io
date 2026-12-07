@@ -1,6 +1,6 @@
 ---
 title: FinOps Agent
-description: Configure the FinOps Agent in OpenChoreo for AI-powered cloud cost analysis and optimization.
+description: Configure the FinOps Agent in OpenRiti for AI-powered cloud cost analysis and optimization.
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -8,13 +8,13 @@ import { versions } from "../_constants.mdx";
 
 # FinOps Agent
 
-The FinOps Agent is an AI-powered component that analyzes Kubernetes resource usage and cloud cost data from your OpenChoreo components to generate reports with cost optimization recommendations. It integrates with Large Language Models (LLMs) to provide cost attribution, rightsizing suggestions, and actionable insights to help teams reduce cloud spend.
+The FinOps Agent is an AI-powered component that analyzes Kubernetes resource usage and cloud cost data from your OpenRiti components to generate reports with cost optimization recommendations. It integrates with Large Language Models (LLMs) to provide cost attribution, rightsizing suggestions, and actionable insights to help teams reduce cloud spend.
 
 ## Prerequisites
 
 Before enabling the FinOps Agent, ensure the following:
 
-- OpenChoreo Observability Plane installed with at least a metrics module.
+- OpenRiti Observability Plane installed with at least a metrics module.
 - An LLM API key from [OpenAI](https://platform.openai.com/) (support for other providers coming soon)
 - [Metrics collection configured](../platform-engineer-guide/observability/metrics.mdx) for your components.
 
@@ -108,7 +108,7 @@ If you are using the default identity provider (ThunderID) and the default SQLit
 <details id="authentication-and-authorization">
 <summary><strong>Authentication and Authorization (External IdP)</strong></summary>
 
-By default, OpenChoreo configures ThunderID as the identity provider for the FinOps Agent with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, follow the steps below.
+By default, OpenRiti configures ThunderID as the identity provider for the FinOps Agent with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, follow the steps below.
 
 #### Authentication
 
@@ -139,7 +139,7 @@ See [Identity Provider Configuration](../platform-engineer-guide/identity-config
 
 #### Authorization
 
-The FinOps Agent uses the `client_credentials` grant to authenticate with the OpenChoreo API as a service account. The API matches the `client_id` claim in the issued JWT to identify the caller, so the new client must be granted the `finops-agent` role via a bootstrap authorization mapping.
+The FinOps Agent uses the `client_credentials` grant to authenticate with the OpenRiti API as a service account. The API matches the `client_id` claim in the issued JWT to identify the caller, so the new client must be granted the `finops-agent` role via a bootstrap authorization mapping.
 
 Add the following to your Control Plane values override, replacing `<your-client-id>` with the same client ID used above:
 

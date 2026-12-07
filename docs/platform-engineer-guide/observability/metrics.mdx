@@ -1,15 +1,15 @@
 ---
 title: Metrics
-description: Collect container resource and HTTP request metrics and query them by OpenChoreo concepts.
+description: Collect container resource and HTTP request metrics and query them by OpenRiti concepts.
 ---
 
 # Metrics
 
-OpenChoreo observability metrics module collects metrics using for container resource metrics (CPU, memory) and HTTP request metrics (when instrumented via Hubble with Cilium CNI).
-The metrics are also supported to be queried by OpenChoreo concepts (projects, components, environments, etc.).
+OpenRiti observability metrics module collects metrics using for container resource metrics (CPU, memory) and HTTP request metrics (when instrumented via Hubble with Cilium CNI).
+The metrics are also supported to be queried by OpenRiti concepts (projects, components, environments, etc.).
 
 ## Querying Metrics
 
-The Observer API provides a REST API for querying metrics of a specific OpenChoreo component or Resource using OpenChoreo concepts as filters.
-This can be accessed via the Backstage portal or the OpenChoreo MCP server. The CPU and memory metrics of a Resource are available in the Backstage portal, and need a metrics module that supports Resources. Resources have no HTTP metrics.
-Observer handles the authentication and authorization based on OpenChoreo user identity.
+The Observer API provides a REST API for querying metrics of a specific OpenRiti component or Resource using OpenRiti concepts as filters.
+This can be accessed via the Backstage portal or the OpenRiti MCP server. The CPU and memory metrics of a Resource are available in the Backstage portal, and need a metrics module that supports Resources. Resources have no HTTP metrics.
+Observer handles the authentication and authorization based on OpenRiti user identity.

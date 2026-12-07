@@ -1,12 +1,12 @@
 ---
 title: Post-Quantum Cryptography
-description: What OpenChoreo protects with post-quantum key exchange by default, how to tighten it on the gateway endpoints, and how to verify it.
+description: What OpenRiti protects with post-quantum key exchange by default, how to tighten it on the gateway endpoints, and how to verify it.
 sidebar_position: 8
 ---
 
 # Post-Quantum Cryptography
 
-Traffic recorded today could be decrypted later by a quantum computer that breaks classical key exchange. OpenChoreo protects against this with the hybrid TLS 1.3 key exchange group `X25519MLKEM768`, which combines X25519 with the post-quantum ML-KEM-768. An attacker has to break both to recover the session keys.
+Traffic recorded today could be decrypted later by a quantum computer that breaks classical key exchange. OpenRiti protects against this with the hybrid TLS 1.3 key exchange group `X25519MLKEM768`, which combines X25519 with the post-quantum ML-KEM-768. An attacker has to break both to recover the session keys.
 
 Post-quantum support covers key exchange only. Certificates and token signatures stay classical for now, because a signature that is broken later does not expose traffic recorded earlier.
 
@@ -20,7 +20,7 @@ Post-quantum support covers key exchange only. Certificates and token signatures
 | Clients to the gateway HTTPS endpoints on the control, data and observability planes | Yes, when the client offers it         | No                                     |
 | Portal and AI agents to external services                                            | Yes, when the server offers it         | No                                     |
 
-The connections between OpenChoreo's own components need no configuration. With `clusterGateway.agentAuth.mode: forwarded-header`, a TLS-terminating proxy sits in front of the cluster gateway, so the proxy's TLS settings decide the key exchange on that path and TLS 1.2 is still accepted.
+The connections between OpenRiti's own components need no configuration. With `clusterGateway.agentAuth.mode: forwarded-header`, a TLS-terminating proxy sits in front of the cluster gateway, so the proxy's TLS settings decide the key exchange on that path and TLS 1.2 is still accepted.
 
 On the gateway HTTPS endpoints, the charts add `kgateway.dev/ecdh-curves: "X25519MLKEM768,X25519,P-256"` to the HTTPS listener when `gateway.gatewayClassName` is `kgateway`. Clients that don't support the hybrid group fall back to X25519 or P-256, so existing clients keep working. With another gateway class the charts don't add this option, and post-quantum support depends on that gateway controller.
 
@@ -72,4 +72,4 @@ To confirm that classical clients still connect, run the same command with `-gro
 ## Not yet covered
 
 - The certificates that the charts issue through cert-manager use RSA keys.
-- OpenChoreo verifies access tokens only with RSA keys from the identity provider's JWKS. Keep your identity provider signing access tokens with RSA.
+- OpenRiti verifies access tokens only with RSA keys from the identity provider's JWKS. Keep your identity provider signing access tokens with RSA.

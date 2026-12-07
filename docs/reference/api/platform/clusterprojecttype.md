@@ -45,7 +45,7 @@ ClusterProjectType does not report status fields.
 
 ## The Default ClusterProjectType
 
-OpenChoreo ships a `default` ClusterProjectType that provisions only the cell namespace. When a project is created through the OpenChoreo API or the Backstage UI without an explicit type, `spec.type` defaults to it. Its `environmentConfigs` schema accepts `namespaceLabels` and `namespaceAnnotations` maps, so per-environment labels and annotations can be added to the namespace through the binding:
+OpenRiti ships a `default` ClusterProjectType that provisions only the cell namespace. When a project is created through the OpenRiti API or the Backstage UI without an explicit type, `spec.type` defaults to it. Its `environmentConfigs` schema accepts `namespaceLabels` and `namespaceAnnotations` maps, so per-environment labels and annotations can be added to the namespace through the binding:
 
 ```yaml
 apiVersion: openchoreo.dev/v1alpha1

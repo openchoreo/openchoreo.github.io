@@ -1,6 +1,6 @@
 ---
 title: Deploy an Application with Configurations and Secrets
-description: Learn how to inject environment variables, config files, and secrets into your OpenChoreo worker deployments.
+description: Learn how to inject environment variables, config files, and secrets into your OpenRiti worker deployments.
 sidebar_position: 6
 ---
 
@@ -9,7 +9,7 @@ import { versions } from "../_constants.mdx";
 
 # Deploy an Application with Configurations and Secrets
 
-This guide walks you through deploying an application that uses environment variables, configuration files, and secrets. OpenChoreo lets you inject all of these into your workload without baking them into your container image.
+This guide walks you through deploying an application that uses environment variables, configuration files, and secrets. OpenRiti lets you inject all of these into your workload without baking them into your container image.
 
 ## Overview
 
@@ -19,14 +19,14 @@ When deploying real applications, you typically need to:
 - Mount **configuration files** (app settings, certificates)
 - Inject **secrets** (database passwords, API tokens) from an external secret store
 
-OpenChoreo handles all of these through the `Workload` resource and the `SecretReference` resource.
+OpenRiti handles all of these through the `Workload` resource and the `SecretReference` resource.
 
 ## Prerequisites
 
 Before you begin, ensure you have:
 
-- **OpenChoreo installed** in your Kubernetes cluster
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenChoreo installation
+- **OpenRiti installed** in your Kubernetes cluster
+- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster (for the Kubernetes-level checks in this guide)
 - **External Secrets Operator (ESO)** installed (required for secrets)
 - Secrets stored in your secret backend (this guide uses the default OpenBao dev setup)
@@ -49,7 +49,7 @@ kubectl exec -n openbao openbao-0 -- sh -c '
 
 ## Step 2 — Create SecretReferences
 
-`SecretReference` resources tell OpenChoreo how to pull a specific secret from your external store and make it available to your workload.
+`SecretReference` resources tell OpenRiti how to pull a specific secret from your external store and make it available to your workload.
 
 ```bash
 kubectl apply -f - <<EOF
@@ -239,7 +239,7 @@ kubectl get secrets -A | grep config-tutorial-app
 
 ## Summary
 
-You've learned how to deploy an application with environment variables, configuration files, and secrets using OpenChoreo's `Workload` and `SecretReference` resources, and how to override configurations per environment using `ReleaseBinding`.
+You've learned how to deploy an application with environment variables, configuration files, and secrets using OpenRiti's `Workload` and `SecretReference` resources, and how to override configurations per environment using `ReleaseBinding`.
 
 ## Next Steps
 

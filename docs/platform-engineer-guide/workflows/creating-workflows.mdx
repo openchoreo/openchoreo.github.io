@@ -1,6 +1,6 @@
 ---
 title: Creating Workflows
-description: Step-by-step guide for creating custom Workflows in OpenChoreo
+description: Step-by-step guide for creating custom Workflows in OpenRiti
 ---
 
 import { CardGrid, Card } from "@site/src/components/common/CardGrid";
@@ -22,7 +22,7 @@ Before diving in, you'll need:
     Experience writing custom resources with <code>apiVersion</code>,{" "}
     <code>kind</code>, <code>metadata</code>, and <code>spec</code>.
   </Card>
-  <Card title="OpenChoreo installed" variant="flat">
+  <Card title="OpenRiti installed" variant="flat">
     WorkflowPlane installed with Argo Workflows.
   </Card>
 </CardGrid>
@@ -179,7 +179,7 @@ spec:
         value: registry-push-secret
 
   # Service account with workflow plane permissions
-  # Don't change this - OpenChoreo automatically creates it in the workflow plane cluster
+  # Don't change this - OpenRiti automatically creates it in the workflow plane cluster
   serviceAccountName: workflow-sa
 
   entrypoint: build-workflow
@@ -263,14 +263,14 @@ From the workflow parameters defined above, you need to categorize them into thr
     <div className="workflow-guide-step-number" style={{background: '#8B5CF6'}}>3️⃣</div>
     <div>
       <strong>System-generated Parameters</strong>
-      <p><strong>Who:</strong> OpenChoreo</p>
+      <p><strong>Who:</strong> OpenRiti</p>
       <p><strong>Examples:</strong> <code>workflowRunName</code>, <code>namespaceName</code>, <code>externalRefs</code></p>
       <p>Automatically injected from runtime context. Managed entirely by the platform.</p>
     </div>
   </div>
 </div>
 
-After identifying these three types of parameters, you can create the Workflow, which is an OpenChoreo Custom Resource (CR).
+After identifying these three types of parameters, you can create the Workflow, which is an OpenRiti Custom Resource (CR).
 
 ## Step 3: Define Workflow
 
@@ -434,7 +434,7 @@ spec:
           - name: registry
             value: "ghcr.io"
 
-      # Auto-created by OpenChoreo with necessary permissions
+      # Auto-created by OpenRiti with necessary permissions
       serviceAccountName: workflow-sa
 
       # Entry point for the workflow execution
@@ -530,7 +530,7 @@ External references allow your Workflow to resolve and access external Custom Re
 
 #### How External References Work
 
-External references are resolved by OpenChoreo **before** the Workflow is instantiated. You can access the full referenced object and its fields in your expressions.
+External references are resolved by OpenRiti **before** the Workflow is instantiated. You can access the full referenced object and its fields in your expressions.
 
 #### Example: Using a SecretReference
 

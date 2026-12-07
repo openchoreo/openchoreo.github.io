@@ -5,7 +5,7 @@ description: Single execution instance of a Workflow with specific parameter val
 
 # WorkflowRun
 
-A WorkflowRun represents a single execution instance of a [Workflow](../platform/workflow.md) in OpenChoreo. While
+A WorkflowRun represents a single execution instance of a [Workflow](../platform/workflow.md) in OpenRiti. While
 Workflows define the template and parameter schema for what can be executed, WorkflowRuns represent actual executions
 with specific parameter values. When created, the controller renders and executes the Argo Workflow in the workflow plane.
 

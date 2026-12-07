@@ -5,7 +5,7 @@ description: Learn how a Component consumes a project-bound Resource by binding 
 
 # Resource Dependencies
 
-Components in OpenChoreo consume managed infrastructure—databases, queues, caches, object stores—by declaring **resource dependencies** in their Workload. Each entry references a project-bound [Resource](../../concepts/developer-abstractions.md#resource) and wires the named outputs declared on the referenced ResourceType into the consuming container.
+Components in OpenRiti consume managed infrastructure—databases, queues, caches, object stores—by declaring **resource dependencies** in their Workload. Each entry references a project-bound [Resource](../../concepts/developer-abstractions.md#resource) and wires the named outputs declared on the referenced ResourceType into the consuming container.
 
 When a resource dependency is declared, the platform automatically:
 

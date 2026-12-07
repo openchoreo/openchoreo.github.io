@@ -32,6 +32,8 @@ html[data-theme='dark'] {
   --ifm-color-primary-lightest: #75b6fa;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --site-announcement-bg: #e8f2fe;
+  --site-announcement-text: #0b2f5e;
 }
 
 /* For readability concerns, you should choose a lighter palette in dark mode. */
@@ -44,6 +46,8 @@ html[data-theme='dark'] {
   --ifm-color-primary-lighter: #69affa;
   --ifm-color-primary-lightest: #8ec4fb;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --site-announcement-bg: #14283f;
+  --site-announcement-text: #dcebfd;
 }
 
 /* Custom styles for the quick start guide step cards */

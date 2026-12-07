@@ -16,7 +16,7 @@ keywords:
 
 # Conditions
 
-A role binding answers _who_, _what_, and _where_. **Conditions** add a fourth constraint — _under what circumstances_. This is attribute-based access control (ABAC), layered on top of OpenChoreo's RBAC and expressed through CEL (Common Expression Language) policy. For example, you can grant a developer permission to manage release bindings in the `crm` project, but only when the target environment is `dev` or `staging` — keeping production off-limits.
+A role binding answers _who_, _what_, and _where_. **Conditions** add a fourth constraint — _under what circumstances_. This is attribute-based access control (ABAC), layered on top of OpenRiti's RBAC and expressed through CEL (Common Expression Language) policy. For example, you can grant a developer permission to manage release bindings in the `crm` project, but only when the target environment is `dev` or `staging` — keeping production off-limits.
 
 Conditions are optional. Omit them and the role mapping behaves like any other RBAC grant — every action the role grants applies within the binding's scope.
 
@@ -29,7 +29,7 @@ A condition has two parts: a list of **actions** it applies to, and an **express
 | `actions`    | string[] | Yes      | Action patterns this condition applies to — the entry's `expression` is attached to each listed action. Supports exact matches and wildcards. |
 | `expression` | string   | Yes      | A CEL expression that must evaluate to `true` for the action to be permitted by this role mapping.                                            |
 
-Action patterns follow the same wildcard rules used elsewhere in OpenChoreo RBAC:
+Action patterns follow the same wildcard rules used elsewhere in OpenRiti RBAC:
 
 - `releasebinding:create` — a single concrete action
 - `releasebinding:*` — every action on the `releasebinding` resource
@@ -54,7 +54,7 @@ When a condition lists multiple actions — whether explicitly (`["releasebindin
 
 ### Resource Identifiers (Dual-Scoped)
 
-Some resource kinds in OpenChoreo come in two variants — one namespace-scoped, one cluster-scoped (for example, `ComponentType` and `ClusterComponentType`). In conditions, both variants share a single logical attribute — `environment`, `componentType`, `resourceType`, or `workflow`. Conditions don't pick the variant by kind; they pick it by the **shape of the identifier**.
+Some resource kinds in OpenRiti come in two variants — one namespace-scoped, one cluster-scoped (for example, `ComponentType` and `ClusterComponentType`). In conditions, both variants share a single logical attribute — `environment`, `componentType`, `resourceType`, or `workflow`. Conditions don't pick the variant by kind; they pick it by the **shape of the identifier**.
 
 These dual-scoped attributes carry one of two forms:
 
@@ -78,10 +78,10 @@ For a role mapping to permit a request, four things must all be true:
 
 A mapping with no `conditions` skips step four. A mapping with conditions that don't target the request action also skips step four — steps one through three still apply.
 
-Aggregation across bindings is unchanged. For a single entitlement value, access is **allowed** only if at least one matching binding has `effect: allow` and no matching binding has `effect: deny`; across entitlement values the results are unioned. See [How OpenChoreo RBAC determines access](./overview.md#how-openchoreo-rbac-determines-access) for the full algorithm.
+Aggregation across bindings is unchanged. For a single entitlement value, access is **allowed** only if at least one matching binding has `effect: allow` and no matching binding has `effect: deny`; across entitlement values the results are unioned. See [How OpenRiti RBAC determines access](./overview.md#how-openriti-rbac-determines-access) for the full algorithm.
 
 :::note
-If a condition expression cannot be evaluated cleanly at runtime, OpenChoreo treats it as failing closed — see [Fail-Closed Evaluation](./overview.md#fail-closed-evaluation).
+If a condition expression cannot be evaluated cleanly at runtime, OpenRiti treats it as failing closed — see [Fail-Closed Evaluation](./overview.md#fail-closed-evaluation).
 :::
 
 ### Multiple Entries on the Same Mapping

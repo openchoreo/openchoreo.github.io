@@ -14,7 +14,7 @@ module.exports = function pluginLlmsTxt(context, options = {}) {
     { group: 'agent', heading: 'Agents', slug: 'agents' },
   ];
   const ECOSYSTEM_BLURB =
-    'Catalogs of components that extend OpenChoreo, split by type. Each entry links to its source (GitHub) or its documentation page.';
+    'Catalogs of components that extend OpenRiti, split by type. Each entry links to its source (GitHub) or its documentation page.';
 
   let loadedVersions = null;
 

@@ -8,7 +8,7 @@ import { defaultCredentials } from "../_constants.mdx";
 
 # Configuring MCP Servers with AI Assistants
 
-This guide shows how to connect your AI assistant to OpenChoreo MCP servers using the pre-configured default OAuth applications or custom setups.
+This guide shows how to connect your AI assistant to OpenRiti MCP servers using the pre-configured default OAuth applications or custom setups.
 
 ## Prerequisites
 
@@ -67,7 +67,7 @@ To connect to a local setup, start Claude Code with its earlier MCP client:
 MCP_SDK_GENERATION=v1 claude
 ```
 
-The setting lasts until you exit and applies to every MCP server in that session. The earlier client also skips the issuer check that protects OAuth sign-ins against mix-up attacks, so use it only in sessions where you work with a local OpenChoreo setup, and don't set it globally. To keep the newer client, use the **Client Credentials** method instead.
+The setting lasts until you exit and applies to every MCP server in that session. The earlier client also skips the issuer check that protects OAuth sign-ins against mix-up attacks, so use it only in sessions where you work with a local OpenRiti setup, and don't set it globally. To keep the newer client, use the **Client Credentials** method instead.
 
 Any installation that serves ThunderID over plain HTTP on any host other than `localhost`, `127.0.0.1` or `::1` has the same problem. Installations that serve it over HTTPS aren't affected. See [Claude Code's error reference](https://code.claude.com/docs/en/errors#refusing-to-send-credentials-to-non-https-token-endpoint) for details.
 :::
@@ -317,7 +317,7 @@ Access tokens expire (default: 1 hour). When your token expires, re-run the `cur
 </Tabs>
 
 :::tip To get the most out of MCP, pair it with skills
-MCP gives your agent the **capabilities** to talk to OpenChoreo. **Skills** teach it how to use them well, so it gets it right first try instead of you correcting it along the way. You can stay in your agentic environment instead of jumping to the UI or CLI. To get started, install one (or both) of the skills below:
+MCP gives your agent the **capabilities** to talk to OpenRiti. **Skills** teach it how to use them well, so it gets it right first try instead of you correcting it along the way. You can stay in your agentic environment instead of jumping to the UI or CLI. To get started, install one (or both) of the skills below:
 
 - **[`openchoreo-developer`](https://openchoreo.dev/ecosystem/skill-openchoreo-developer)**: daily developer tasks like deploying components, triggering builds, configuring workloads, promoting across environments, and troubleshooting.
 - **[`openchoreo-platform-engineer`](https://openchoreo.dev/ecosystem/skill-openchoreo-platform-engineer)**: daily platform engineering tasks like authoring ComponentTypes, Traits, and Workflows, setting up environments and pipelines, registering planes, and configuring identity and authorization.
@@ -342,7 +342,7 @@ If you need to create your own OAuth application (e.g., for a different IdP, cus
 | **Client Secret** | Your chosen client secret |
 
 :::info Custom Role and Role Binding Required
-Client credentials clients require a role binding to authorize access to OpenChoreo resources. See the [Custom Roles and Bindings](../platform-engineer-guide/authorization/custom-roles.mdx) guide for details on creating roles and role bindings via the UI.
+Client credentials clients require a role binding to authorize access to OpenRiti resources. See the [Custom Roles and Bindings](../platform-engineer-guide/authorization/custom-roles.mdx) guide for details on creating roles and role bindings via the UI.
 :::
 
 **Authorization Code (Browser-Based Access):**
@@ -361,4 +361,4 @@ The redirect URI must match your AI agent's OAuth callback URL. Refer to your AI
 
 ### Configuring Non-Default Installations
 
-If your OpenChoreo installation uses a custom base domain or non-standard ports, refer to the [MCP Servers Reference](../reference/mcp-servers.mdx#finding-mcp-server-urls) for instructions on constructing the correct MCP server URLs. Replace the `openchoreo.localhost` URLs in the examples above with your actual MCP server URLs.
+If your OpenRiti installation uses a custom base domain or non-standard ports, refer to the [MCP Servers Reference](../reference/mcp-servers.mdx#finding-mcp-server-urls) for instructions on constructing the correct MCP server URLs. Replace the `openchoreo.localhost` URLs in the examples above with your actual MCP server URLs.

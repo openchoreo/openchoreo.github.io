@@ -5,7 +5,7 @@ description: Trigger builds automatically when code is pushed to your Git reposi
 
 # Auto-Build
 
-Auto-build triggers a CI workflow automatically whenever you push code to your Git repository. Instead of manually creating a WorkflowRun for each build, OpenChoreo creates one for you based on the workflow configuration in your Component.
+Auto-build triggers a CI workflow automatically whenever you push code to your Git repository. Instead of manually creating a WorkflowRun for each build, OpenRiti creates one for you based on the workflow configuration in your Component.
 
 :::info Platform Engineer Setup Required
 Auto-build requires your platform engineer to set up a webhook secret and configure the webhook endpoint. See the [PE Auto Build guide](../../../platform-engineer-guide/workflows/auto-build.mdx) for infrastructure setup.
@@ -56,7 +56,7 @@ occ apply -f component.yaml
 
 ## What Triggers a Build
 
-When a push event is received, OpenChoreo matches it to Components by checking:
+When a push event is received, OpenRiti matches it to Components by checking:
 
 1. The **repository URL** matches the Component's `repository.url`
 2. The **branch** matches the Component's `repository.revision.branch`

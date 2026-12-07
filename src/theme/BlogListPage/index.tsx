@@ -497,7 +497,7 @@ export default function BlogListPage(props: Props): ReactNode {
       <div className="container margin-vert--lg">
         <main className={styles.content}>
             <header className={styles.pageHeader}>
-              <h1 className={styles.pageTitle}>OpenChoreo Blog</h1>
+              <h1 className={styles.pageTitle}>OpenRiti Blog</h1>
               <p className={styles.pageDescription}>{blogDescription}</p>
             </header>
 

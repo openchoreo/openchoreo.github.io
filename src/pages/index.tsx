@@ -16,9 +16,9 @@ import PersonaBasedValueProps from '@site/src/components/PersonaBasedValueProps'
 import styles from "./index.module.css";
 
 // The hero heading in HomepageHero, in title case. Set directly rather than
-// through Layout's title prop, which would append " | OpenChoreo" and repeat
+// through Layout's title prop, which would append " | OpenRiti" and repeat
 // the name.
-const PAGE_TITLE = "Build Your Internal Developer Platform with OpenChoreo";
+const PAGE_TITLE = "Build Your Internal Developer Platform with OpenRiti";
 
 /**
  * Main Homepage Component
@@ -36,7 +36,7 @@ export default function Home(): ReactNode {
       {
         "@type": "Organization",
         "@id": `${siteConfig.url}/#organization`,
-        name: "OpenChoreo",
+        name: "OpenRiti",
         description: definition,
         url: `${siteConfig.url}/`,
         logo: `${siteConfig.url}/img/openchoreo-logo.png`,
@@ -51,7 +51,7 @@ export default function Home(): ReactNode {
       {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
-        name: "OpenChoreo",
+        name: "OpenRiti",
         url: `${siteConfig.url}/`,
         publisher: { "@id": `${siteConfig.url}/#organization` },
       },
@@ -59,7 +59,7 @@ export default function Home(): ReactNode {
         // The open-source project itself, as distinct from the organization.
         "@type": "SoftwareSourceCode",
         "@id": `${siteConfig.url}/#software`,
-        name: "OpenChoreo",
+        name: "OpenRiti",
         description: definition,
         url: `${siteConfig.url}/`,
         codeRepository: "https://github.com/openchoreo/openchoreo",

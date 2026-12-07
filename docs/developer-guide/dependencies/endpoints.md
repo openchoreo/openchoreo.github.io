@@ -5,7 +5,7 @@ description: Learn how to define dependencies between components by consuming en
 
 # Endpoint Dependencies
 
-Components in OpenChoreo can consume endpoints exposed by other components by declaring **endpoint dependencies** in their Workload. When a dependency is declared, the platform automatically:
+Components in OpenRiti can consume endpoints exposed by other components by declaring **endpoint dependencies** in their Workload. When a dependency is declared, the platform automatically:
 
 - Resolves the target component's endpoint address
 - Injects connection details as environment variables into the consuming component's container

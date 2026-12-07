@@ -9,7 +9,7 @@ A ProjectRelease is an immutable snapshot of a [Project](../application/project.
 
 The ProjectRelease is the unit that [ProjectReleaseBindings](../platform/projectreleasebinding.md) pin to environments. Promoting a project from one environment to the next means pointing the higher environment's binding at the same release; the release itself never changes.
 
-The Project controller cuts releases automatically: whenever the inlined type snapshot or the parameter values change, a new ProjectRelease named `<project>-<hash>` is created and recorded on the Project's `status.latestRelease`. Releases can also be authored externally (GitOps, the OpenChoreo API, or `kubectl`). There is no ProjectRelease controller logic beyond that; the resource is a pure artifact.
+The Project controller cuts releases automatically: whenever the inlined type snapshot or the parameter values change, a new ProjectRelease named `<project>-<hash>` is created and recorded on the Project's `status.latestRelease`. Releases can also be authored externally (GitOps, the OpenRiti API, or `kubectl`). There is no ProjectRelease controller logic beyond that; the resource is a pure artifact.
 
 ## API Version
 
@@ -104,7 +104,7 @@ ProjectRelease's spec is enforced immutable by a CEL validation rule (`self == o
 
 ## Lifecycle
 
-1. **Create.** The Project controller computes the hash of the inlined (Cluster)ProjectType spec plus `Project.spec.parameters`. When it drifts from `status.latestRelease.hash`, the controller creates a release named `{project}-{hash}` and updates `Project.status.latestRelease`. Releases can also be authored externally (GitOps, the OpenChoreo API, or `kubectl`); the controller refuses to claim an existing name owned by a different project.
+1. **Create.** The Project controller computes the hash of the inlined (Cluster)ProjectType spec plus `Project.spec.parameters`. When it drifts from `status.latestRelease.hash`, the controller creates a release named `{project}-{hash}` and updates `Project.status.latestRelease`. Releases can also be authored externally (GitOps, the OpenRiti API, or `kubectl`); the controller refuses to claim an existing name owned by a different project.
 2. **Promote.** A [ProjectReleaseBinding](../platform/projectreleasebinding.md)'s `spec.projectRelease` is advanced to point at this snapshot, through `occ project deploy --to <env>`, a GitOps commit, or a kubectl patch. The binding controller renders the snapshot's `projectType.spec` with the snapshot's `parameters` and the binding's `environmentConfigs`, creates the cell namespace, and applies the rendered manifests to the data plane.
 3. **Delete.** When the parent Project is deleted, its cleanup finalizer removes the project's Components, Resources, and ProjectReleaseBindings, tearing down the data-plane namespaces the bindings own. Direct `kubectl delete projectrelease ...` is not blocked by a finalizer but breaks the binding chain if any binding still pins the snapshot.
 

@@ -1,6 +1,6 @@
 ---
 title: Identity Provider Configuration
-description: Configure identity providers for OpenChoreo.
+description: Configure identity providers for OpenRiti.
 sidebar_position: 3
 ---
 
@@ -9,22 +9,22 @@ import { versions } from "../_constants.mdx";
 
 # Identity Provider Configuration
 
-OpenChoreo supports standard OAuth2/OIDC compliant identity providers for user management and authentication. This guide covers the default identity provider setup and how to integrate your own OAuth2/OIDC compliant identity provider.
+OpenRiti supports standard OAuth2/OIDC compliant identity providers for user management and authentication. This guide covers the default identity provider setup and how to integrate your own OAuth2/OIDC compliant identity provider.
 
 ## Overview
 
-OpenChoreo's authentication system supports:
+OpenRiti's authentication system supports:
 
 - **Flexible OAuth2/OIDC compliant identity provider configuration** for secure authentication
 - **User and service account identity management** for different access patterns
 - **JWT-based token validation** with audience claim verification
-- **Multi-plane authentication** with consistent identity management across different OpenChoreo planes
+- **Multi-plane authentication** with consistent identity management across different OpenRiti planes
 
 The identity provider configuration is managed through helm chart values during installation.
 
 ## Default Identity Provider
 
-OpenChoreo ships with **[ThunderID](https://thunderid.dev)** as the default identity provider. ThunderID is a lightweight, OAuth2/OIDC compliant identity management platform that enables quick setup for development and testing environments.
+OpenRiti ships with **[ThunderID](https://thunderid.dev)** as the default identity provider. ThunderID is a lightweight, OAuth2/OIDC compliant identity management platform that enables quick setup for development and testing environments.
 
 ### Features
 
@@ -33,11 +33,11 @@ ThunderID provides out-of-the-box:
 - OAuth2 and OIDC compliant authentication flows
 - User and service account identity management
 - JWT token issuance and validation
-- Pre-configured OAuth applications for OpenChoreo components
+- Pre-configured OAuth applications for OpenRiti components
 
 ### Trying Out ThunderID
 
-ThunderID includes a console where you can manage users, applications, and OAuth clients. After deploying OpenChoreo, access the ThunderID console to configure additional identity settings:
+ThunderID includes a console where you can manage users, applications, and OAuth clients. After deploying OpenRiti, access the ThunderID console to configure additional identity settings:
 
 **Access ThunderID console:**
 
@@ -52,10 +52,10 @@ The default ThunderID deployment is intended for development and testing. For pr
 
 ## Integrating Your Identity Provider
 
-OpenChoreo allows you to integrate your own OAuth2/OIDC compliant identity provider for production environments. This enables you to leverage your organization's existing identity management infrastructure for user authentication and service account management.
+OpenRiti allows you to integrate your own OAuth2/OIDC compliant identity provider for production environments. This enables you to leverage your organization's existing identity management infrastructure for user authentication and service account management.
 
 :::note
-If you installed ThunderID during your initial OpenChoreo installation, you can uninstall its Helm release once you have configured and verified your external identity provider.
+If you installed ThunderID during your initial OpenRiti installation, you can uninstall its Helm release once you have configured and verified your external identity provider.
 :::
 
 ### Prerequisites
@@ -72,7 +72,7 @@ Before integrating your identity provider, ensure you have:
 
 ### Configuration Steps
 
-OpenChoreo requires identity provider configuration across multiple planes. The following sections describe how to configure each plane during installation.
+OpenRiti requires identity provider configuration across multiple planes. The following sections describe how to configure each plane during installation.
 
 #### Control Plane Configuration
 
@@ -159,7 +159,7 @@ Different identity providers use different JWT claim names (for example, `roles`
 
 ## OAuth Client Configurations
 
-After integrating your identity provider, configure OAuth applications/clients for OpenChoreo components that require authentication. Each component needs specific redirect URIs and scopes configured in your identity provider.
+After integrating your identity provider, configure OAuth applications/clients for OpenRiti components that require authentication. Each component needs specific redirect URIs and scopes configured in your identity provider.
 
 The following components require OAuth client configuration:
 
@@ -246,13 +246,13 @@ After configuring your identity provider, verify the setup:
 - Check firewall rules and network policies
 - Ensure TLS certificates are valid and trusted
 
-For additional support, refer to the [OpenChoreo GitHub issues](https://github.com/openchoreo/openchoreo/issues) or join the [CNCF Slack (#openchoreo)](https://slack.cncf.io/).
+For additional support, refer to the [OpenRiti GitHub issues](https://github.com/openchoreo/openchoreo/issues) or join the [CNCF Slack (#openriti)](https://slack.cncf.io/).
 
 ## Next Steps
 
 After configuring your identity provider:
 
-- [Configure Authorization](./authorization.md) to set up roles, role bindings, and subject types that map JWT claims to OpenChoreo's authorization system
+- [Configure Authorization](./authorization.md) to set up roles, role bindings, and subject types that map JWT claims to OpenRiti's authorization system
 - [Configure Backstage](./backstage-configuration.mdx#authentication) OAuth client for the Backstage Portal
 - [Set up Secret Management](./secret-management.mdx) for secure credential storage
 - Review the [Control Plane](../reference/helm/control-plane.mdx) and [Observability Plane](../reference/helm/observability-plane.mdx) Helm references for all available configuration options

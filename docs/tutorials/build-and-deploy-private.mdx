@@ -1,6 +1,6 @@
 ---
 title: Build from a Private Repository and Deploy via a Private Registry
-description: Pull source code from a private Git repository, build and push the image to a private container registry, then deploy from that registry using OpenChoreo.
+description: Pull source code from a private Git repository, build and push the image to a private container registry, then deploy from that registry using OpenRiti.
 sidebar_position: 10
 ---
 
@@ -11,7 +11,7 @@ import { versions } from "../_constants.mdx";
 
 ## Overview
 
-This tutorial covers a fully private end-to-end pipeline: your source code lives in a private Git repository, the container image is built inside OpenChoreo's Workflow Plane, pushed to a private container registry, and then pulled and deployed on the Data Plane.
+This tutorial covers a fully private end-to-end pipeline: your source code lives in a private Git repository, the container image is built inside OpenRiti's Workflow Plane, pushed to a private container registry, and then pulled and deployed on the Data Plane.
 
 Each stage of the pipeline requires its own credentials:
 
@@ -27,8 +27,8 @@ This tutorial uses **GitHub** as the Git host and **Docker Hub** as the containe
 
 Before you begin, ensure you have:
 
-- **OpenChoreo installed** in your Kubernetes cluster
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenChoreo installation
+- **OpenRiti installed** in your Kubernetes cluster
+- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster (for the Kubernetes-level checks in this guide)
 - **A private GitHub repository** containing your application source code.
 - **A private Docker Hub repository** to push and pull your built image
@@ -43,7 +43,7 @@ Before you begin, ensure you have:
 Store your Git credentials in your secret backend so the Workflow Plane can clone the private repository.
 
 :::note
-This example uses OpenBao, the default secret store in a local OpenChoreo development setup. For production, see [Secret Management](../platform-engineer-guide/secret-management.mdx).
+This example uses OpenBao, the default secret store in a local OpenRiti development setup. For production, see [Secret Management](../platform-engineer-guide/secret-management.mdx).
 :::
 
 Store a username and personal access token (PAT) under the key `secret/git/github-token`:
@@ -393,7 +393,7 @@ Wait for both `WorkflowCompleted: True` and `WorkflowSucceeded: True` before pro
 
 ## Step 9 — Verify the Deployment
 
-Once the WorkflowRun succeeds, OpenChoreo automatically creates a Workload CR with the pushed image reference and deploys it on the Data Plane.
+Once the WorkflowRun succeeds, OpenRiti automatically creates a Workload CR with the pushed image reference and deploys it on the Data Plane.
 
 Check the component and workload:
 
@@ -440,7 +440,7 @@ curl http://development-default.openchoreoapis.localhost:19080/private-go-servic
 
 ## Summary
 
-You have set up a fully private end-to-end pipeline in OpenChoreo:
+You have set up a fully private end-to-end pipeline in OpenRiti:
 
 - Source code is cloned from a private Git repository using a `SecretReference`
 - The image is built in the Workflow Plane and pushed to a private registry using a push secret

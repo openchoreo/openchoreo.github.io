@@ -8,7 +8,7 @@ import { versions } from "../../_constants.mdx";
 
 # Pod Rollouts on Configuration Changes
 
-Kubernetes rolls the pods of a Deployment or StatefulSet only when its pod template changes. A change to a ConfigMap or Secret that the pods use does not change the pod template, so OpenChoreo adds an `openchoreo.dev/dp-resource-hash` annotation to the pod template of components whose ComponentType has the `deployment` or `statefulset` workload type. The annotation holds a hash of the component's other resources. When the hash changes, the pods roll.
+Kubernetes rolls the pods of a Deployment or StatefulSet only when its pod template changes. A change to a ConfigMap or Secret that the pods use does not change the pod template, so OpenRiti adds an `openchoreo.dev/dp-resource-hash` annotation to the pod template of components whose ComponentType has the `deployment` or `statefulset` workload type. The annotation holds a hash of the component's other resources. When the hash changes, the pods roll.
 
 This page covers what the hash includes by default, and how to limit it to the configuration the pods use.
 
@@ -16,7 +16,7 @@ This page covers what the hash includes by default, and how to limit it to the c
 
 By default, the hash covers every data plane resource that the ComponentType and its Traits render, except the workload itself and any other resource of the same kind. A change to any of them rolls the pods, including resources the pods don't use, such as a Service, an HTTPRoute, or a HorizontalPodAutoscaler. For example, raising `maxReplicas` of the autoscaler restarts every pod of the component.
 
-The hash leaves out the `metadata` of each resource, so a change to only its labels or annotations does not restart the pods. Resources rendered for the observability plane, and the network policies OpenChoreo adds for each component, are not part of the hash.
+The hash leaves out the `metadata` of each resource, so a change to only its labels or annotations does not restart the pods. Resources rendered for the observability plane, and the network policies OpenRiti adds for each component, are not part of the hash.
 
 ## Referenced-Config Rollout
 
@@ -52,7 +52,7 @@ An ExternalSecret is included when the pod template references the Secret it cre
 
 With the default component types, these are the ConfigMaps and ExternalSecrets generated from a Workload's environment variables and files. A change to the configuration of a Workload still rolls the pods, while a change to its Service, HTTPRoutes, or autoscaler does not.
 
-Only resources the component renders are included, as OpenChoreo renders them. The Secrets and ConfigMaps behind a Workload's [resource dependencies](../../developer-guide/dependencies/resources.md) belong to the Resource, not to the component, so a change to them does not restart the pods, whether the setting is on or off. Neither does a change that another controller makes on the data plane, see [Caveats](#caveats).
+Only resources the component renders are included, as OpenRiti renders them. The Secrets and ConfigMaps behind a Workload's [resource dependencies](../../developer-guide/dependencies/resources.md) belong to the Resource, not to the component, so a change to them does not restart the pods, whether the setting is on or off. Neither does a change that another controller makes on the data plane, see [Caveats](#caveats).
 
 ## The restart-on-change Annotation
 
@@ -114,7 +114,7 @@ spec:
                       value: ${metadata.name}-settings
 ```
 
-`"true"` works on a resource of any kind, but only on the resource as OpenChoreo renders it. It does not see what another controller writes on the data plane later, see [Caveats](#caveats).
+`"true"` works on a resource of any kind, but only on the resource as OpenRiti renders it. It does not see what another controller writes on the data plane later, see [Caveats](#caveats).
 
 ### Exclude a Resource
 
@@ -269,8 +269,8 @@ With the Trait attached, the pods pick up new configuration only when they resta
 ## Caveats
 
 - **The built-in configuration helpers mount files with `subPath`.** Kubernetes never updates a `subPath` mount in place, and a container reads its environment variables only when it starts. So `"false"` on a ConfigMap or Secret that `configurations.toContainerVolumeMounts()` mounts, or that the pods load as environment variables, means the pods pick up the new configuration on their next restart, not right away. To reload a file in place, mount the ConfigMap or Secret as a directory without `subPath`, as in [Exclude a Resource](#exclude-a-resource).
-- **Changes made only on the data plane do not restart pods.** The hash covers the resources as OpenChoreo renders them, not what other controllers write on the data plane later. When cert-manager renews a certificate, or External Secrets Operator refreshes a Secret after a value changes in the secret store, the rendered resources stay the same, so the pods do not restart, whether the setting is on or off. Marking the Certificate or ExternalSecret with `"true"` does not change this. It is the same limit as a Helm checksum annotation or a Kustomize name hash, which also see only what they render. For these changes, a controller that watches the data plane, such as [Reloader](https://github.com/stakater/Reloader), is the better fit. Otherwise, restart the pods manually.
-- **Restarting pods manually.** Use the **Rollout restart** action of the environment in the portal, or set the `openchoreo.dev/restartedAt` annotation on the ReleaseBinding to a new value. Either one restarts Deployments only. OpenChoreo has no manual restart for StatefulSets.
+- **Changes made only on the data plane do not restart pods.** The hash covers the resources as OpenRiti renders them, not what other controllers write on the data plane later. When cert-manager renews a certificate, or External Secrets Operator refreshes a Secret after a value changes in the secret store, the rendered resources stay the same, so the pods do not restart, whether the setting is on or off. Marking the Certificate or ExternalSecret with `"true"` does not change this. It is the same limit as a Helm checksum annotation or a Kustomize name hash, which also see only what they render. For these changes, a controller that watches the data plane, such as [Reloader](https://github.com/stakater/Reloader), is the better fit. Otherwise, restart the pods manually.
+- **Restarting pods manually.** Use the **Rollout restart** action of the environment in the portal, or set the `openchoreo.dev/restartedAt` annotation on the ReleaseBinding to a new value. Either one restarts Deployments only. OpenRiti has no manual restart for StatefulSets.
 
   ```bash
   kubectl annotate releasebinding my-api-production -n default \

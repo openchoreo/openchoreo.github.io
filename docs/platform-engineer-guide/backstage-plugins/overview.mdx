@@ -1,30 +1,30 @@
 ---
 title: Overview
-description: Install OpenChoreo plugins into your existing Backstage app.
+description: Install OpenRiti plugins into your existing Backstage app.
 sidebar_position: 1
 ---
 
-# Backstage Plugins for OpenChoreo
+# Backstage Plugins for OpenRiti
 
-OpenChoreo ships its own Backstage portal preconfigured for the platform. If you already run a Backstage instance and just want to add OpenChoreo capabilities, this guide is for you.
+OpenRiti ships its own Backstage portal preconfigured for the platform. If you already run a Backstage instance and just want to add OpenRiti capabilities, this guide is for you.
 
 This is an alternative to forking the [`openchoreo/backstage-plugins`](https://github.com/openchoreo/backstage-plugins) repository. You install a small set of npm packages into your own Backstage workspace and wire them up.
 
-If you want the full OpenChoreo portal with your own plugins and branding, rather than OpenChoreo inside an existing app, see [Building a custom portal](./custom-portal.mdx).
+If you want the full OpenRiti portal with your own plugins and branding, rather than OpenRiti inside an existing app, see [Building a custom portal](./custom-portal.mdx).
 
 ## What you get
 
 **Core** (required) — delivered by a single install path:
 
-| Capability                 | Details                                                                                                                                                                               |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Catalog sync**           | OpenChoreo namespaces become `Domain` entities, projects become `System` entities, components become `Component` entities, with relations preserved.                                  |
-| **OpenChoreo sign-in**     | OIDC sign-in against the OpenChoreo IDP. The signed-in user's token flows into entity-page tab calls. Falls through to guest sign-in when your OpenChoreo cluster runs with auth off. |
-| **Domain entity views**    | **Overview**, **Definition**.                                                                                                                                                         |
-| **System entity views**    | **Overview**, **Definition**, **Cell** (architectural diagram), **Diagram** (catalog graph).                                                                                          |
-| **Component entity views** | **Overview**, **Definition**, **Deploy** (per-environment runtime state).                                                                                                             |
-| **Permission policy**      | Composable Backstage permission policy that delegates `openchoreo.*` permissions to the OpenChoreo authorization service and falls back to ALLOW for everything else.                 |
-| **Scaffolder actions**     | OpenChoreo-aware actions for use in your own scaffolder templates.                                                                                                                    |
+| Capability                 | Details                                                                                                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Catalog sync**           | OpenRiti namespaces become `Domain` entities, projects become `System` entities, components become `Component` entities, with relations preserved.                                |
+| **OpenRiti sign-in**       | OIDC sign-in against the OpenRiti IDP. The signed-in user's token flows into entity-page tab calls. Falls through to guest sign-in when your OpenRiti cluster runs with auth off. |
+| **Domain entity views**    | **Overview**, **Definition**.                                                                                                                                                     |
+| **System entity views**    | **Overview**, **Definition**, **Cell** (architectural diagram), **Diagram** (catalog graph).                                                                                      |
+| **Component entity views** | **Overview**, **Definition**, **Deploy** (per-environment runtime state).                                                                                                         |
+| **Permission policy**      | Composable Backstage permission policy that delegates `openchoreo.*` permissions to the OpenRiti authorization service and falls back to ALLOW for everything else.               |
+| **Scaffolder actions**     | OpenRiti-aware actions for use in your own scaffolder templates.                                                                                                                  |
 
 **Optional tab packs** — install only the ones you want:
 
@@ -47,11 +47,11 @@ If you need any of these today, fork the upstream repo or file an issue at [open
 
 ## Compatibility
 
-OpenChoreo plugins target a specific Backstage release line. See the [compatibility matrix](./compatibility-matrix.mdx) for the tested combinations. Installing into a Backstage app on a different release line may surface dependency-resolution issues; the [troubleshooting](./troubleshooting.mdx) guide lists the common ones and how to pin around them.
+OpenRiti plugins target a specific Backstage release line. See the [compatibility matrix](./compatibility-matrix.mdx) for the tested combinations. Installing into a Backstage app on a different release line may surface dependency-resolution issues; the [troubleshooting](./troubleshooting.mdx) guide lists the common ones and how to pin around them.
 
 ## Install paths
 
-There are two ways to install OpenChoreo plugins:
+There are two ways to install OpenRiti plugins:
 
 - **New Frontend System (NFS)** — the default for hosts scaffolded with `npx @backstage/create-app@latest`. Plugins are added to `createApp({ features: [...] })`, tabs and overview cards auto-mount, and you do not edit `EntityPage.tsx`. This is the recommended path.
 - **Legacy frontend system** — for hosts scaffolded with `--legacy` or with heavy `EntityPage.tsx` customization. See [Section 9 of the install guide](./installing-into-existing-backstage.mdx#9-legacy-frontend-system-fallback) for the legacy wiring.
@@ -61,10 +61,10 @@ If you are upgrading from a plugin version `^1.1.x` install, see the [1.1.x to 1
 ## Where to start
 
 1. [Installing into an existing Backstage app](./installing-into-existing-backstage.mdx) — the canonical step-by-step. Core first; opt-in tab packs follow.
-2. [Building a custom portal](./custom-portal.mdx) — scaffold your own copy of the OpenChoreo portal instead.
+2. [Building a custom portal](./custom-portal.mdx) — scaffold your own copy of the OpenRiti portal instead.
 3. [Catalog sync](./catalog-sync.mdx) — what gets synced and how to tune it.
 4. [Entity views](./entity-views.mdx) — the full tab matrix and per-tab package mapping.
-5. [Permission policy](./permission-policy.mdx) — composing OpenChoreo authorization with your existing policy.
+5. [Permission policy](./permission-policy.mdx) — composing OpenRiti authorization with your existing policy.
 6. [Troubleshooting](./troubleshooting.mdx) — failure-mode index keyed by exact error message.
 
-To author your own scaffolder templates that reuse the OpenChoreo scaffolder actions, see [Custom Backstage Scaffolder Templates](../backstage-scaffolder-templates.mdx) under Platform Setup.
+To author your own scaffolder templates that reuse the OpenRiti scaffolder actions, see [Custom Backstage Scaffolder Templates](../backstage-scaffolder-templates.mdx) under Platform Setup.

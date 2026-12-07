@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # Troubleshooting
 
-Issues you will most likely run into when installing the OpenChoreo plugins into an existing Backstage app, drawn from observed failures.
+Issues you will most likely run into when installing the OpenRiti plugins into an existing Backstage app, drawn from observed failures.
 
 ## NFS: tab missing on entity page
 
@@ -32,7 +32,7 @@ export default createApp({
 
 ## NFS: 401 on tab data fetches / "No permissions" on Deploy
 
-**Cause:** from `1.4.0`, the user token and the permission override both ship inside the plugins, so this almost always means a module is missing from `features: [...]` rather than something you need to author. `openChoreoFetchApiRef` (the user token on OC requests) is registered by `openchoreoPluginAlpha`; the `permissionApiRef` override is registered by `openChoreoAppModule`. Dropping either produces this symptom.
+**Cause:** from `1.4.0`, the user token and the permission override both ship inside the plugins, so this almost always means a module is missing from `features: [...]` rather than something you need to author. `openChoreoFetchApiRef` (the user token on OpenRiti requests) is registered by `openchoreoPluginAlpha`; the `permissionApiRef` override is registered by `openChoreoAppModule`. Dropping either produces this symptom.
 
 On `1.3.x` both overrides shipped inside `openChoreoAppModule`, so the symptom still meant a missing module. On `1.2.x` and earlier you authored the `OpenChoreoFetchApi` / `OpenChoreoPermissionApi` overrides yourself, and the symptom meant the ones in your own `customAppModule` weren't loading.
 
@@ -90,9 +90,9 @@ Service or extension point dependencies of plugin 'catalog' are missing
 for the following ref(s): serviceRef{alpha.core.metrics}
 ```
 
-**Cause:** your host app resolved a newer minor of `@backstage/plugin-catalog-backend` than the OpenChoreo plugins were tested against. Newer versions depend on alpha services (`alpha.core.metrics`, `catalogPermissionExtensionPoint`) that the older `backend-defaults` does not provide.
+**Cause:** your host app resolved a newer minor of `@backstage/plugin-catalog-backend` than the OpenRiti plugins were tested against. Newer versions depend on alpha services (`alpha.core.metrics`, `catalogPermissionExtensionPoint`) that the older `backend-defaults` does not provide.
 
-**Fix:** pin every `@backstage/*` package to the version line tested by OpenChoreo. The full set is in the [compatibility matrix](./compatibility-matrix.mdx). Add the listed `resolutions` to your workspace root `package.json`, then:
+**Fix:** pin every `@backstage/*` package to the version line tested by OpenRiti. The full set is in the [compatibility matrix](./compatibility-matrix.mdx). Add the listed `resolutions` to your workspace root `package.json`, then:
 
 ```bash
 rm -rf node_modules yarn.lock
@@ -151,14 +151,14 @@ openchoreo:
     # frequency: { seconds: 30 }   ❌ wrong — produces this error
 ```
 
-## Catalog sync fails with 401 from OpenChoreo
+## Catalog sync fails with 401 from OpenRiti
 
 ```
 Failed to fetch namespaces: 401 Unauthorized - missing or invalid
 authentication token
 ```
 
-**Cause:** the catalog provider tried to call the OpenChoreo API without a token. This happens when **either** `openchoreo.features.auth.enabled` is `false` **or** the OAuth `clientId` / `clientSecret` / `tokenUrl` are missing or wrong.
+**Cause:** the catalog provider tried to call the OpenRiti API without a token. This happens when **either** `openchoreo.features.auth.enabled` is `false` **or** the OAuth `clientId` / `clientSecret` / `tokenUrl` are missing or wrong.
 
 **Fix:** keep `auth.enabled: true` and confirm the credentials work:
 
@@ -203,7 +203,7 @@ Cannot link @openchoreo/backstage-plugin-react ... dependency
 Property.AlignmentBaseline ... is not assignable
 ```
 
-**Cause:** version drift on `csstype` between the OpenChoreo plugin tree and your app's tree.
+**Cause:** version drift on `csstype` between the OpenRiti plugin tree and your app's tree.
 
 **Fix:**
 
@@ -239,7 +239,7 @@ kill <pid>
 
 ## Catalog provider runs but no entities show up
 
-Check `catalog.rules.allow` includes `Domain` and any other custom kinds the OpenChoreo provider produces. The catalog silently drops disallowed kinds.
+Check `catalog.rules.allow` includes `Domain` and any other custom kinds the OpenRiti provider produces. The catalog silently drops disallowed kinds.
 
 ```yaml
 catalog:
@@ -256,7 +256,7 @@ Uncaught TypeError: Cannot read properties of undefined (reading 'id')
 
 **Cause:** the create-app template installs `@backstage/plugin-notifications`, which in versions newer than the 1.43.3 release line expects exports (`toastApiRef`, `Tag`, `Dialog`, `DialogHeader`, ...) that the pinned `@backstage/ui` and `@backstage/frontend-plugin-api` do not provide.
 
-**Fix (legacy 1.43-era hosts only):** remove `NotificationsSidebarItem` from `packages/app/src/components/Root/Root.tsx` and `<NotificationsPage />` from `packages/app/src/App.tsx`. The 1.51 NFS scaffold does not exhibit this crash — if you are on `^1.2.x` of the OpenChoreo plugins against Backstage 1.51, you can leave the notifications wiring in place.
+**Fix (legacy 1.43-era hosts only):** remove `NotificationsSidebarItem` from `packages/app/src/components/Root/Root.tsx` and `<NotificationsPage />` from `packages/app/src/App.tsx`. The 1.51 NFS scaffold does not exhibit this crash — if you are on `^1.2.x` of the OpenRiti plugins against Backstage 1.51, you can leave the notifications wiring in place.
 
 ## `choreoPlugin` API factories not registered on entity tabs
 
@@ -308,9 +308,9 @@ or the environment variables used are not defined.
 HTTP 401: Unauthorized
 ```
 
-**Cause:** you're signed in to Backstage but the OpenChoreo backend modules (`-observability-backend`, `-ci-backend`, `-workflows-backend`) reject your requests because they can't find the IDP token. Backstage's default `fetchApi` only injects the Backstage identity token in `Authorization`; it has no concept of the `x-openchoreo-token` header the backend modules read.
+**Cause:** you're signed in to Backstage but the OpenRiti backend modules (`-observability-backend`, `-ci-backend`, `-workflows-backend`) reject your requests because they can't find the IDP token. Backstage's default `fetchApi` only injects the Backstage identity token in `Authorization`; it has no concept of the `x-openchoreo-token` header the backend modules read.
 
-**Fix on `1.4.0` and later:** nothing to install — `openchoreoPluginAlpha` registers `openChoreoFetchApiRef` and the bundled tabs use it. Check that the plugin is in `features: [...]`. If the 401s come from **your own** code calling an OpenChoreo backend, it is using `fetchApiRef`; switch it to `openChoreoFetchApiRef`, per [install guide Section 4.3.4](./installing-into-existing-backstage.mdx#own-openchoreo-calls).
+**Fix on `1.4.0` and later:** nothing to install — `openchoreoPluginAlpha` registers `openChoreoFetchApiRef` and the bundled tabs use it. Check that the plugin is in `features: [...]`. If the 401s come from **your own** code calling an OpenRiti backend, it is using `fetchApiRef`; switch it to `openChoreoFetchApiRef`, per [install guide Section 4.3.4](./installing-into-existing-backstage.mdx#own-openchoreo-calls).
 
 **Fix on `1.3.x`:** `openChoreoAppModule` ships the `fetchApiRef` override, so there is nothing to author — confirm the module is in `features: [...]`.
 
@@ -323,7 +323,7 @@ Permission requests are separate and unchanged — `OpenChoreoPermissionApi` aga
 **Cause:** one of two things, in order of likelihood:
 
 1. **`OpenChoreoPermissionApi` not registered.** The default `PermissionClient` bypasses `fetchApi` entirely and never gets the IDP token, so every authorize call fails. Fix: register `OpenChoreoPermissionApi` against `permissionApiRef` — via the `customAppModule` `ApiBlueprint` extension under NFS (see [install guide Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module)), or via `createApiFactory` in `apis.ts` on the legacy frontend.
-2. **Your user genuinely has no capabilities** in OpenChoreo. The IDP token is valid but the user's entitlements from ThunderID have not been mapped to a role in OpenChoreo that grants `release-binding:read` / `environment:read`. Confirm with `LOG_LEVEL=debug yarn start`, hit a Deploy tab, and grep backend logs for `[AUTHZ] Parsed capabilities` — that dumps what the OpenChoreo authz service returned. If the expected capabilities aren't there, fix the user's role bindings on the OpenChoreo control plane, not in Backstage.
+2. **Your user genuinely has no capabilities** in OpenRiti. The IDP token is valid but the user's entitlements from ThunderID have not been mapped to a role in OpenRiti that grants `release-binding:read` / `environment:read`. Confirm with `LOG_LEVEL=debug yarn start`, hit a Deploy tab, and grep backend logs for `[AUTHZ] Parsed capabilities` — that dumps what the OpenRiti authz service returned. If the expected capabilities aren't there, fix the user's role bindings on the OpenRiti control plane, not in Backstage.
 
 ## `JWKSNoMatchingKey` warnings in permission backend logs
 
@@ -332,4 +332,4 @@ permission warn Failed to verify incoming user token no applicable key
 found in the JSON Web Key Set
 ```
 
-Benign. It means the permission backend is trying to verify an incoming user token against the OpenChoreo IDP's JWKS but the token was issued by another provider (typically Backstage's guest provider when your cluster is in auth-off mode). Catalog sync still works because the catalog provider uses its own client-credentials flow, not the user token. The warning disappears once users sign in via OpenChoreo (i.e. when the cluster runs with `auth.enabled: true` and your Backstage config mirrors it).
+Benign. It means the permission backend is trying to verify an incoming user token against the OpenRiti IDP's JWKS but the token was issued by another provider (typically Backstage's guest provider when your cluster is in auth-off mode). Catalog sync still works because the catalog provider uses its own client-credentials flow, not the user token. The warning disappears once users sign in via OpenRiti (i.e. when the cluster runs with `auth.enabled: true` and your Backstage config mirrors it).

@@ -5,15 +5,15 @@ description: Configure OAuth authentication and authorization for CI workflows t
 
 # Workload Publishing Credentials
 
-CI workflows in OpenChoreo use the `generate-workload` ClusterWorkflowTemplate to create and update Workload CRs via the OpenChoreo API. This workflow step authenticates as a service account using the OAuth 2.0 client credentials grant.
+CI workflows in OpenRiti use the `generate-workload` ClusterWorkflowTemplate to create and update Workload CRs via the OpenRiti API. This workflow step authenticates as a service account using the OAuth 2.0 client credentials grant.
 
-By default, OpenChoreo ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. When using an external identity provider, platform engineers must configure the OAuth application, store the credentials, update the workflow template, and set up the authorization binding.
+By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. When using an external identity provider, platform engineers must configure the OAuth application, store the credentials, update the workflow template, and set up the authorization binding.
 
 ## Prerequisites
 
 Before configuring, ensure you have:
 
-1. An external identity provider integrated with OpenChoreo (see [Identity Provider Configuration](../identity-configuration.mdx))
+1. An external identity provider integrated with OpenRiti (see [Identity Provider Configuration](../identity-configuration.mdx))
 2. Access to create OAuth applications in your identity provider
 3. `kubectl` access to the cluster
 
@@ -42,7 +42,7 @@ For managing secrets in production environments, refer to the [Secret Management
 
 ## Step 3: Update the ClusterWorkflowTemplate
 
-`ClusterWorkflowTemplate` is an [Argo Workflows](https://argo-workflows.readthedocs.io/) resource, not an OpenChoreo abstraction — none of OpenChoreo's tooling (CLI, Backstage plugin, MCP) can create or update it, so this step is done directly with `kubectl` against the Workflow Plane cluster:
+`ClusterWorkflowTemplate` is an [Argo Workflows](https://argo-workflows.readthedocs.io/) resource, not an OpenRiti abstraction — none of OpenRiti's tooling (CLI, Backstage plugin, MCP) can create or update it, so this step is done directly with `kubectl` against the Workflow Plane cluster:
 
 ```bash
 kubectl edit clusterworkflowtemplate generate-workload
@@ -69,7 +69,7 @@ The `generate-workload` ClusterWorkflowTemplate accepts OAuth and API server par
 | `oauth-token-url`     | Your identity provider's token endpoint              |
 | `oauth-client-id`     | Client ID of the OAuth application created in Step 1 |
 | `oauth-client-secret` | Client secret (or reference to Kubernetes secret)    |
-| `api-server-url`      | URL of the OpenChoreo API server                     |
+| `api-server-url`      | URL of the OpenRiti API server                       |
 
 :::tip
 For production deployments, mount the client secret from the Kubernetes secret into the workflow step as an environment variable or volume, rather than passing it as a workflow parameter. Refer to the [Argo Workflows documentation](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/) for details on referencing secrets in workflow templates.
@@ -79,9 +79,9 @@ See the [sample workflow template](https://github.com/openchoreo/openchoreo/blob
 
 ## Step 4: Configure Authorization
 
-The workload publisher authenticates as a service account using the `client_credentials` grant. The OpenChoreo API matches the `client_id` claim in the JWT to identify the caller. You must grant the new client the `workload-publisher` role via a bootstrap authorization mapping.
+The workload publisher authenticates as a service account using the `client_credentials` grant. The OpenRiti API matches the `client_id` claim in the JWT to identify the caller. You must grant the new client the `workload-publisher` role via a bootstrap authorization mapping.
 
-OpenChoreo ships with a default `workload-publisher` role that has the minimum required permissions:
+OpenRiti ships with a default `workload-publisher` role that has the minimum required permissions:
 
 ```yaml
 - name: workload-publisher
@@ -145,7 +145,7 @@ After configuring, verify the setup:
 
 ## See Also
 
-- [Identity Provider Configuration](../identity-configuration.mdx) — Configure identity providers for OpenChoreo
+- [Identity Provider Configuration](../identity-configuration.mdx) — Configure identity providers for OpenRiti
 - [Authorization Configuration](../authorization.md) — Configure roles, bindings, and subject types
 - [Secret Management](../secret-management.mdx) — Manage secrets with External Secrets Operator
 - [Workload Generation](./workload-generation.md) — How CI workflows create Workload CRs

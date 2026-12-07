@@ -1,12 +1,12 @@
 ---
 title: Compatibility matrix
-description: Tested combinations of OpenChoreo plugins with Backstage releases.
+description: Tested combinations of OpenRiti plugins with Backstage releases.
 sidebar_position: 7
 ---
 
 # Compatibility matrix
 
-The OpenChoreo plugin set is tested against a specific Backstage release line. Installing into a Backstage app on a different line typically requires pinning every `@backstage/*` package; see [Troubleshooting](./troubleshooting.mdx).
+The OpenRiti plugin set is tested against a specific Backstage release line. Installing into a Backstage app on a different line typically requires pinning every `@backstage/*` package; see [Troubleshooting](./troubleshooting.mdx).
 
 ## Tested combination
 
@@ -17,7 +17,7 @@ The OpenChoreo plugin set is tested against a specific Backstage release line. I
 | TypeScript             | 5.9.x        |
 | Yarn                   | 4.13.x       |
 | `@backstage/cli`       | 0.36.x       |
-| OpenChoreo plugin set  | `1.4.x`      |
+| OpenRiti plugin set    | `1.4.x`      |
 
 The `1.3.x` plugin set is tested against Backstage `1.51.0` on Node.js 22.x or 24.x. To move from it, see [Migrating from 1.3.x to 1.4.x](./migration-1.3-to-1.4.mdx).
 
@@ -50,7 +50,7 @@ yarn backstage-cli versions:bump --release 1.57.1
 yarn install
 ```
 
-…before adding the OpenChoreo packages.
+…before adding the OpenRiti packages.
 
 ## Plugin packages
 
@@ -64,13 +64,13 @@ Installed and wired by [section 4 of the install guide](./installing-into-existi
 | -------------------------------------------------------------------------- | ----------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
 | `@openchoreo/backstage-plugin`                                             | `frontend-plugin`       | ✓        | Cell, Deploy, Definition tabs; overview cards.                                                                    |
 | `@openchoreo/backstage-plugin-react`                                       | `web-library`           | —        | Shared React hooks (permission hooks, etc.); owns `openChoreoFetchApiRef` and `openChoreoTokenApiRef` from 1.4.0. |
-| `@openchoreo/backstage-design-system`                                      | `web-library`           | —        | MUI v4 theme + form widgets; owns the published OpenChoreo themes and `app.branding` config from 1.4.0.           |
+| `@openchoreo/backstage-design-system`                                      | `web-library`           | —        | MUI v4 theme + form widgets; owns the published OpenRiti themes and `app.branding` config from 1.4.0.             |
 | `@openchoreo/backstage-plugin-common`                                      | `common-library`        | —        | Constants, types, relation refs.                                                                                  |
 | `@openchoreo/backstage-plugin-backend`                                     | `backend-plugin`        | —        | Powers `/api/openchoreo/*`.                                                                                       |
 | `@openchoreo/backstage-plugin-catalog-backend-module`                      | `backend-plugin-module` | —        | Catalog entity provider + service factories.                                                                      |
 | `@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy` | `backend-plugin-module` | —        | Permission policy.                                                                                                |
 | `@openchoreo/backstage-plugin-scaffolder-backend-module`                   | `backend-plugin-module` | —        | Scaffolder actions.                                                                                               |
-| `@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth`         | `backend-plugin-module` | —        | OpenChoreo OIDC sign-in.                                                                                          |
+| `@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth`         | `backend-plugin-module` | —        | OpenRiti OIDC sign-in.                                                                                            |
 | `@openchoreo/openchoreo-client-node`                                       | `node-library`          | —        | Generated typed API client.                                                                                       |
 | `@openchoreo/openchoreo-auth`                                              | `node-library`          | —        | Token service + IDP middleware.                                                                                   |
 
@@ -91,13 +91,13 @@ Installed and wired by [sections 5–7 of the install guide](./installing-into-e
 
 These packages live in the `@openchoreo` scope and ship on the same release cadence as the rest, but the canonical install guide does not wire them. They exist for downstream tools and special-case installs.
 
-| Package                                                                | Use                                                                                                                                                                       |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@openchoreo/openapi-client-generator-node`                            | Build-time generator for the typed OpenChoreo API clients. Consumed by plugin authors, not Backstage runtime.                                                             |
-| `@openchoreo/backstage-plugin-platform-engineer-core`                  | Platform-engineer home/dashboard surface used by the in-tree portal. Not part of the canonical install. Ships an `/alpha` entry point.                                    |
-| `@openchoreo/backstage-plugin-platform-engineer-core-backend`          | Backend for the above.                                                                                                                                                    |
-| `@openchoreo/backstage-plugin-thunder-idp-client-node`                 | TypeScript client for the ThunderID IDP user/group API. Used by `catalog-backend-module-openchoreo-users` below.                                                          |
-| `@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users` | Syncs ThunderID users/groups into the Backstage catalog. Install only if your OpenChoreo cluster uses ThunderID as its IDP and you want user/group entities in Backstage. |
+| Package                                                                | Use                                                                                                                                                                     |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@openchoreo/openapi-client-generator-node`                            | Build-time generator for the typed OpenRiti API clients. Consumed by plugin authors, not Backstage runtime.                                                             |
+| `@openchoreo/backstage-plugin-platform-engineer-core`                  | Platform-engineer home/dashboard surface used by the in-tree portal. Not part of the canonical install. Ships an `/alpha` entry point.                                  |
+| `@openchoreo/backstage-plugin-platform-engineer-core-backend`          | Backend for the above.                                                                                                                                                  |
+| `@openchoreo/backstage-plugin-thunder-idp-client-node`                 | TypeScript client for the ThunderID IDP user/group API. Used by `catalog-backend-module-openchoreo-users` below.                                                        |
+| `@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users` | Syncs ThunderID users/groups into the Backstage catalog. Install only if your OpenRiti cluster uses ThunderID as its IDP and you want user/group entities in Backstage. |
 
 ## Reporting compatibility issues
 

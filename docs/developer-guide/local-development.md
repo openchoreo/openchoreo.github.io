@@ -7,10 +7,10 @@ description: Run your code on your machine against an environment's real upstrea
 
 `occ remote` gives you a fast inner loop. It resolves a workload's declared [endpoint](./dependencies/endpoints.md) and [resource](./dependencies/resources.md) dependencies for one environment, opens a local TCP listener for each **dialable address** they resolve to, and starts a subshell whose environment variables point at those listeners, so your code runs on your machine against the environment's **real upstreams** without deploying it first. Listeners are per address, not per dependency: a dependency that declares no dialable address opens none, and one that declares several opens several.
 
-Nothing is checked about the component you are running. It does not need to exist in OpenChoreo, so you can tunnel dependencies before a component's first deploy, and try a new dependency before committing it.
+Nothing is checked about the component you are running. It does not need to exist in OpenRiti, so you can tunnel dependencies before a component's first deploy, and try a new dependency before committing it.
 
 :::note
-`occ remote` is available from OpenChoreo **v1.3.0**. It is **already enabled** if your cluster was installed with the [k3d quick start](../getting-started/try-it-out/on-k3d-locally.mdx), whose values files turn it on. On any other install it is off until your platform team enables it on both planes. See [Prerequisites](#prerequisites).
+`occ remote` is available from OpenRiti **v1.3.0**. It is **already enabled** if your cluster was installed with the [k3d quick start](../getting-started/try-it-out/on-k3d-locally.mdx), whose values files turn it on. On any other install it is off until your platform team enables it on both planes. See [Prerequisites](#prerequisites).
 :::
 
 ## How It Works

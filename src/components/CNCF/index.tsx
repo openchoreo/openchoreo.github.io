@@ -6,14 +6,14 @@ import styles from './styles.module.css';
 
 /**
  * CNCF Component
- * Displays OpenChoreo's CNCF incubation project status
+ * Displays OpenRiti's CNCF incubation project status
  */
 export default function CNCF(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
         <p className={styles.text}>
-          OpenChoreo is a{' '}
+          OpenRiti is a{' '}
           <a href="https://www.cncf.io/" target="_blank" rel="noopener noreferrer">
             CNCF (Cloud Native Computing Foundation)
           </a>{' '}sandbox project.

@@ -11,9 +11,9 @@ Auto Build enables automatic component builds when code is pushed to a Git repos
 
 Before configuring auto-build, ensure you have:
 
-1. OpenChoreo installed and running
-2. Workflow plane installed in your OpenChoreo cluster
-3. A Component created in OpenChoreo pointing to a Git repository
+1. OpenRiti installed and running
+2. Workflow plane installed in your OpenRiti cluster
+3. A Component created in OpenRiti pointing to a Git repository
 4. Access to create webhooks in your Git repository
 
 ## Configuration
@@ -42,7 +42,7 @@ Save the `$WEBHOOK_SECRET` value. You will need it when configuring the webhook 
 
 ### Step 2: Configure the Webhook in Your Git Provider
 
-Create a webhook in your Git provider that points to OpenChoreo's webhook endpoint. OpenChoreo uses a single unified endpoint (`/api/v1alpha1/autobuild`) for all Git providers — the provider is identified automatically from the request headers sent by the Git provider (e.g. `X-GitHub-Event` for GitHub, `X-Event-Key` for Bitbucket).
+Create a webhook in your Git provider that points to OpenRiti's webhook endpoint. OpenRiti uses a single unified endpoint (`/api/v1alpha1/autobuild`) for all Git providers — the provider is identified automatically from the request headers sent by the Git provider (e.g. `X-GitHub-Event` for GitHub, `X-Event-Key` for Bitbucket).
 
 The following example shows how to configure this in GitHub:
 
@@ -76,7 +76,7 @@ occ workflowrun list
 
 ## Local Development Testing
 
-For local testing with a development cluster, you can use ngrok to expose your local OpenChoreo instance to receive webhooks from your Git provider:
+For local testing with a development cluster, you can use ngrok to expose your local OpenRiti instance to receive webhooks from your Git provider:
 
 ```bash
 ngrok http --host-header=api.openchoreo.localhost 8080

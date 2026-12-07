@@ -1,6 +1,6 @@
 ---
 title: Run in Your Environment
-description: Run OpenChoreo on any Kubernetes cluster. Install each plane step-by-step, verify it works, and understand what every piece does.
+description: Run OpenRiti on any Kubernetes cluster. Install each plane step-by-step, verify it works, and understand what every piece does.
 sidebar_position: 2
 ---
 
@@ -10,20 +10,20 @@ import { versions, defaultCredentials } from "../../_constants.mdx";
 import AgentSetupBuilder from "@site/src/components/AgentSetupBuilder";
 import { SetupSwitch, SetupOption } from "@site/src/components/SetupSwitch";
 
-# Run OpenChoreo in Your Environment
+# Run OpenRiti in Your Environment
 
-This guide runs OpenChoreo on any Kubernetes cluster (k3s, GKE, EKS, DOKS, AKS, or self-managed), using a **single-cluster topology** with all planes in one cluster. For split-cluster setups, follow [Multi-Cluster Connectivity](../../platform-engineer-guide/multi-cluster-connectivity.mdx). For clusters without internet access, follow [Air-Gapped Installation](../../platform-engineer-guide/air-gapped-installation.mdx).
+This guide runs OpenRiti on any Kubernetes cluster (k3s, GKE, EKS, DOKS, AKS, or self-managed), using a **single-cluster topology** with all planes in one cluster. For split-cluster setups, follow [Multi-Cluster Connectivity](../../platform-engineer-guide/multi-cluster-connectivity.mdx). For clusters without internet access, follow [Air-Gapped Installation](../../platform-engineer-guide/air-gapped-installation.mdx).
 
 Gateways use HTTPS with self-signed certificates by default; you can swap in certificates from a real CA later.
 
-OpenChoreo has four planes:
+OpenRiti has four planes:
 
 - **Control Plane** runs the API, console, identity provider, and controllers.
 - **Data Plane** runs your workloads and routes traffic to them.
 - **Workflow Plane** builds container images from source using Argo Workflows.
 - **Observability Plane** collects logs and metrics from the other planes.
 
-By the end you'll have OpenChoreo running on your cluster over HTTPS, reachable at a console URL through your LoadBalancer, with a web app deployed and, optionally, a source-to-image build pipeline and log collection.
+By the end you'll have OpenRiti running on your cluster over HTTPS, reachable at a console URL through your LoadBalancer, with a web app deployed and, optionally, a source-to-image build pipeline and log collection.
 
 ## Prerequisites
 
@@ -58,15 +58,15 @@ Pick how you want to install it:
 
 <SetupOption title="Guided install" desc="Install each plane yourself, step by step, and learn what every piece does and how it fits together.">
 
-Install OpenChoreo by hand, one plane at a time. Work through each step in order.
+Install OpenRiti by hand, one plane at a time. Work through each step in order.
 
 ## Step 1: Install Prerequisites
 
-These are third-party components that OpenChoreo depends on. None of them are OpenChoreo-specific, they are standard Kubernetes building blocks.
+These are third-party components that OpenRiti depends on. None of them are OpenRiti-specific, they are standard Kubernetes building blocks.
 
 #### Gateway API CRDs
 
-The [Gateway API](https://gateway-api.sigs.k8s.io/) is the Kubernetes-native way to manage ingress and routing. OpenChoreo uses it to route traffic to workloads in every plane.
+The [Gateway API](https://gateway-api.sigs.k8s.io/) is the Kubernetes-native way to manage ingress and routing. OpenRiti uses it to route traffic to workloads in every plane.
 
 ```bash
 kubectl apply --server-side \
@@ -75,7 +75,7 @@ kubectl apply --server-side \
 
 #### cert-manager
 
-[cert-manager](https://cert-manager.io/) automates TLS certificate management. OpenChoreo uses it to issue certificates for internal communication between planes and for gateway TLS.
+[cert-manager](https://cert-manager.io/) automates TLS certificate management. OpenRiti uses it to issue certificates for internal communication between planes and for gateway TLS.
 
 ```bash
 helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
@@ -88,7 +88,7 @@ helm upgrade --install cert-manager oci://quay.io/jetstack/charts/cert-manager \
 
 #### External Secrets Operator
 
-[External Secrets Operator](https://external-secrets.io/) syncs secrets from external providers into Kubernetes. OpenChoreo uses it to pull secrets from a `ClusterSecretStore` into the right namespaces. For alternative backends, see [Secret Management](../../platform-engineer-guide/secret-management.mdx).
+[External Secrets Operator](https://external-secrets.io/) syncs secrets from external providers into Kubernetes. OpenRiti uses it to pull secrets from a `ClusterSecretStore` into the right namespaces. For alternative backends, see [Secret Management](../../platform-engineer-guide/secret-management.mdx).
 
 ```bash
 helm upgrade --install external-secrets oci://ghcr.io/external-secrets/charts/external-secrets \
@@ -117,7 +117,7 @@ helm upgrade --install kgateway oci://cr.kgateway.dev/kgateway-dev/charts/kgatew
 
 #### OpenBao (Secret Backend)
 
-OpenChoreo uses [External Secrets Operator](https://external-secrets.io/) to manage secrets. All secrets are stored in a `ClusterSecretStore` named `default` and synced into the right namespaces using `ExternalSecret` resources. This guide uses [OpenBao](https://openbao.org/) (an open-source Vault fork) as the secret backend. You can swap it for any ESO-supported provider by replacing the `default` ClusterSecretStore. See [Secret Management](../../platform-engineer-guide/secret-management.mdx) for details.
+OpenRiti uses [External Secrets Operator](https://external-secrets.io/) to manage secrets. All secrets are stored in a `ClusterSecretStore` named `default` and synced into the right namespaces using `ExternalSecret` resources. This guide uses [OpenBao](https://openbao.org/) (an open-source Vault fork) as the secret backend. You can swap it for any ESO-supported provider by replacing the `default` ClusterSecretStore. See [Secret Management](../../platform-engineer-guide/secret-management.mdx) for details.
 
 <CodeBlock language="bash">
   {`helm upgrade --install openbao oci://ghcr.io/openbao/charts/openbao \\
@@ -229,7 +229,7 @@ All `curl` commands in this guide use `-k` to skip certificate verification sinc
 
 ## Step 3: Setup Control Plane
 
-The control plane is the brain of OpenChoreo. It runs the API server, the web console, the identity provider, and the controllers that reconcile your resources.
+The control plane is the brain of OpenRiti. It runs the API server, the web console, the identity provider, and the controllers that reconcile your resources.
 
 First, install a minimal control plane to get a LoadBalancer address. The chart requires valid hostnames upfront, so temporary values are used here and replaced with real ones after discovering the external IP.
 
@@ -367,7 +367,7 @@ kubectl get secret -n thunder thunder-admin-credentials \
 
 #### Default Credentials
 
-The ThunderID bootstrap creates one OpenChoreo platform user for each default role. The
+The ThunderID bootstrap creates one OpenRiti platform user for each default role. The
 user's group grants the role through the default authorization bindings.
 
 These users are created whether or not the Backstage portal is installed, and the same
@@ -518,7 +518,7 @@ curl -sk -o /dev/null -w "%{http_code}" https://console.${CP_BASE_DOMAIN}/
 
 ## Step 4: Install Default Resources
 
-OpenChoreo needs some base resources before you can deploy anything: a project, environments, component types, and a deployment pipeline.
+OpenRiti needs some base resources before you can deploy anything: a project, environments, component types, and a deployment pipeline.
 
 Label the default namespace as a control plane namespace first, then apply the resources:
 
@@ -687,7 +687,7 @@ EOF
 
 ### Try it: Log In and Deploy
 
-If you installed the portal, open the OpenChoreo console in your browser:
+If you installed the portal, open the OpenRiti console in your browser:
 
 ```bash
 echo "https://console.${CP_BASE_DOMAIN}"
@@ -699,7 +699,7 @@ echo "https://console.${CP_BASE_DOMAIN}"
 
 To log in with a different role, use one of the other [default credentials](#default-credentials).
 
-You should see the OpenChoreo console.
+You should see the OpenRiti console.
 
 Installed without the portal? Point the [`occ` CLI](../cli-installation.mdx) at
 `https://api.${CP_BASE_DOMAIN}` and sign in with the same credentials, or apply the sample
@@ -852,7 +852,7 @@ PORT_SUFFIX=$([ "$DP_HTTPS_PORT" = "443" ] && echo "" || echo ":${DP_HTTPS_PORT}
 curl -k "https://${HOSTNAME}${PORT_SUFFIX}${PATH_PREFIX}/greeter/greet"
 ```
 
-OpenChoreo built your code, pushed the image to ttl.sh, and deployed it to the data plane.
+OpenRiti built your code, pushed the image to ttl.sh, and deployed it to the data plane.
 
 :::note[k3s / Rancher Desktop]
 On k3s with the Docker runtime, the `generate-workload-cr` build step may fail with `crun: the requested cgroup controller 'pids' is not available`. The image build and push still succeed. Switching Rancher Desktop to the containerd runtime avoids this issue.
@@ -900,7 +900,7 @@ EOF
 
 ## Step 7: Setup Observability Plane (Optional)
 
-OpenChoreo follows a modular architecture. The observability plane consists of system services plus various [observability modules](https://openchoreo.dev/modules/) that you can install to get observability features.
+OpenRiti follows a modular architecture. The observability plane consists of system services plus various [observability modules](https://openchoreo.dev/modules/) that you can install to get observability features.
 For example, if you require observability logs features, you can install a logs module.
 This guide installs the observability plane with OpenSearch-based logs and tracing modules and a Prometheus-based metrics module by default.
 
@@ -974,7 +974,7 @@ kubectl wait -n openchoreo-observability-plane \
 
 ### Install the Observability Plane
 
-OpenChoreo uses a modular observability plane. In this step you will:
+OpenRiti uses a modular observability plane. In this step you will:
 
 - **Install the observability plane core services** in the `openchoreo-observability-plane` namespace.
 - **Install the logs module** (`observability-logs-opensearch`) to collect and search logs in OpenSearch.
@@ -1248,7 +1248,7 @@ kubectl delete clusterworkflowplane default 2>/dev/null
 kubectl delete clusterobservabilityplane default 2>/dev/null
 ```
 
-Uninstall OpenChoreo planes and prerequisites:
+Uninstall OpenRiti planes and prerequisites:
 
 ```bash
 helm uninstall openchoreo-observability-plane -n openchoreo-observability-plane 2>/dev/null
@@ -1297,6 +1297,6 @@ Then pick your environment and planes, and copy the prompt into your agent.
 
 ## Next Steps
 
-- Follow [Deploy and Explore](../deploy-and-explore.mdx) to understand the resources OpenChoreo creates
+- Follow [Deploy and Explore](../deploy-and-explore.mdx) to understand the resources OpenRiti creates
 - Explore the <Link to={`https://github.com/openchoreo/openchoreo/tree/${versions.githubRef}/samples`}>sample applications</Link>
 - Move to multi-cluster isolation using [Multi-Cluster Connectivity](../../platform-engineer-guide/multi-cluster-connectivity.mdx)

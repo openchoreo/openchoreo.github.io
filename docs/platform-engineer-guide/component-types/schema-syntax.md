@@ -341,7 +341,7 @@ parameters:
 
 ## Schema Evolution
 
-OpenChoreo schemas allow additional properties beyond what's defined, enabling safe schema evolution:
+OpenRiti schemas allow additional properties beyond what's defined, enabling safe schema evolution:
 
 - **Development**: Add fields to Component before updating ComponentType schema
 - **Promotion**: Add new `environmentConfigs` in target environment before promoting

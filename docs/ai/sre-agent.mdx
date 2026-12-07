@@ -1,6 +1,6 @@
 ---
 title: SRE Agent
-description: Configure the SRE Agent in OpenChoreo for AI-powered root cause analysis.
+description: Configure the SRE Agent in OpenRiti for AI-powered root cause analysis.
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -8,13 +8,13 @@ import { versions } from "../_constants.mdx";
 
 # SRE Agent
 
-The SRE Agent is an AI-powered component that performs root cause analysis (RCA) by analyzing logs, metrics, and traces from your OpenChoreo deployments to generate reports with likely root causes of issues. It integrates with Large Language Models (LLMs) to provide intelligent analysis and actionable insights.
+The SRE Agent is an AI-powered component that performs root cause analysis (RCA) by analyzing logs, metrics, and traces from your OpenRiti deployments to generate reports with likely root causes of issues. It integrates with Large Language Models (LLMs) to provide intelligent analysis and actionable insights.
 
 ## Prerequisites
 
 Before enabling the SRE Agent, ensure the following:
 
-- OpenChoreo Observability Plane installed with at least a logs module.
+- OpenRiti Observability Plane installed with at least a logs module.
 - An LLM API key from [OpenAI](https://platform.openai.com/) (support for other providers coming soon)
 - [Alerting configured](../platform-engineer-guide/observability/alerting.mdx#ai-powered-root-cause-analysis) for your components with `triggerAiRca` enabled.
 
@@ -109,7 +109,7 @@ For a full, end-to-end walkthrough of setting up alerting with AI-powered root c
 <details id="authentication-and-authorization">
 <summary><strong>Authentication and Authorization (External IdP)</strong></summary>
 
-By default, OpenChoreo configures ThunderID as the identity provider for the SRE Agent with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, follow the steps below.
+By default, OpenRiti configures ThunderID as the identity provider for the SRE Agent with a pre-configured OAuth client for testing purposes. If you are using an external identity provider, follow the steps below.
 
 #### Authentication
 
@@ -140,7 +140,7 @@ See [Identity Provider Configuration](../platform-engineer-guide/identity-config
 
 #### Authorization
 
-The SRE Agent uses the `client_credentials` grant to authenticate with the OpenChoreo API as a service account. The API matches the `client_id` claim in the issued JWT to identify the caller, so the new client must be granted the `rca-agent` role via a bootstrap authorization mapping.
+The SRE Agent uses the `client_credentials` grant to authenticate with the OpenRiti API as a service account. The API matches the `client_id` claim in the issued JWT to identify the caller, so the new client must be granted the `rca-agent` role via a bootstrap authorization mapping.
 
 Add the following to your Control Plane values override, replacing `<your-client-id>` with the same client ID used above:
 

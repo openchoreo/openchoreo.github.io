@@ -5,7 +5,7 @@ description: Developer abstractions for building and running applications
 
 # Developer Abstractions
 
-Developer abstractions in OpenChoreo enable teams to build, deploy, and operate cloud-native applications without
+Developer abstractions in OpenRiti enable teams to build, deploy, and operate cloud-native applications without
 managing infrastructure complexity. These abstractions provide a declarative model for expressing application
 architecture, dependencies, and operational requirements while the platform handles the underlying Kubernetes resources,
 networking, and security configurations automatically.
@@ -40,7 +40,7 @@ release itself never changes.
 
 ## Component
 
-A **Component** represents a deployable unit of software - the fundamental building block of applications in OpenChoreo.
+A **Component** represents a deployable unit of software - the fundamental building block of applications in OpenRiti.
 Each component encapsulates a specific piece of functionality, whether it's a microservice handling business logic, a
 web application serving user interfaces, or a background job processing data.
 

@@ -22,7 +22,7 @@ export default function CommunityEvents(): React.JSX.Element {
   return (
     <Layout
       title='Past Events'
-      description='Browse past OpenChoreo community events, talks, meetups, and recordings.'
+      description='Browse past OpenRiti community events, talks, meetups, and recordings.'
     >
       <main className={styles.page}>
         <section className={styles.hero}>
@@ -33,7 +33,7 @@ export default function CommunityEvents(): React.JSX.Element {
 
             <h1>Past Events</h1>
             <p>
-              Explore OpenChoreo community calls, conference sessions, meetups,
+              Explore OpenRiti community calls, conference sessions, meetups,
               webinars, and recordings from previous events.
             </p>
           </div>

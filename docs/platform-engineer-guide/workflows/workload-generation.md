@@ -1,15 +1,15 @@
 ---
 title: Workload Generation
-description: How CI workflows create Workload CRs via the OpenChoreo API server
+description: How CI workflows create Workload CRs via the OpenRiti API server
 ---
 
 # Workload Generation
 
-When a CI workflow builds a container image, the next step is creating a Workload CR in the control plane. The ClusterWorkflowTemplate calls the OpenChoreo API server directly to create or update the Workload resource.
+When a CI workflow builds a container image, the next step is creating a Workload CR in the control plane. The ClusterWorkflowTemplate calls the OpenRiti API server directly to create or update the Workload resource.
 
 ## How It Works
 
-The workflow step handles workload creation end-to-end by calling the OpenChoreo API server:
+The workflow step handles workload creation end-to-end by calling the OpenRiti API server:
 
 1. The CI workflow builds and publishes a container image
 2. The workflow step generates a workload payload (using `occ workload create` to produce a local file, or by constructing the JSON directly)
@@ -36,7 +36,7 @@ ACCESS_TOKEN=$(echo "${TOKEN_RESPONSE}" | jq -r '.access_token')
 
 The OAuth parameters (token URL, client ID, client secret) are provided as input parameters to the ClusterWorkflowTemplate step.
 
-By default, OpenChoreo ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. If you are using an external identity provider, refer to the [Workload Publishing Credentials](./workflow-workload-configuration.mdx) operations guide for setup instructions.
+By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. If you are using an external identity provider, refer to the [Workload Publishing Credentials](./workflow-workload-configuration.mdx) operations guide for setup instructions.
 
 ### Creating the Workload
 

@@ -1,6 +1,6 @@
 ---
 title: Multi-Cluster Connectivity
-description: Configure secure mTLS communication between OpenChoreo planes in multi-cluster deployments.
+description: Configure secure mTLS communication between OpenRiti planes in multi-cluster deployments.
 sidebar_position: 5
 ---
 
@@ -10,11 +10,11 @@ import CodeBlock from "@theme/CodeBlock";
 
 # Multi-Cluster Connectivity
 
-When deploying OpenChoreo across multiple Kubernetes clusters (e.g., separate Control Plane and Data Plane clusters), you must explicitly establish trust between them. This guide covers the step-by-step process of exchanging certificates to secure the WebSocket connection between planes.
+When deploying OpenRiti across multiple Kubernetes clusters (e.g., separate Control Plane and Data Plane clusters), you must explicitly establish trust between them. This guide covers the step-by-step process of exchanging certificates to secure the WebSocket connection between planes.
 
 ## Overview
 
-The OpenChoreo Control Plane runs a **Cluster Gateway** that listens for incoming WebSocket connections from remote planes (Data Plane, Workflow Plane, Observability Plane). This connection is secured using **Mutual TLS (mTLS)**.
+The OpenRiti Control Plane runs a **Cluster Gateway** that listens for incoming WebSocket connections from remote planes (Data Plane, Workflow Plane, Observability Plane). This connection is secured using **Mutual TLS (mTLS)**.
 
 1.  **Server Trust:** The remote plane must trust the Control Plane's CA certificate to verify the Cluster Gateway's identity.
 2.  **Client Authentication:** The remote plane's **Cluster Agent** generates its own client certificate using a local self-signed issuer. This certificate must be registered with the Control Plane to allow the connection.
@@ -51,7 +51,7 @@ Each remote cluster must have certain prerequisites installed **before** deployi
 See the [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide for install commands for each prerequisite.
 
 :::note[Secret stores on remote clusters]
-A plane's `secretStoreRef` names a `ClusterSecretStore` in that plane's own cluster. The `ExternalSecret`s OpenChoreo creates on the plane read from it: for workloads on a Data Plane, workflows on a Workflow Plane, and notification channels on an Observability Plane. Each remote cluster that uses OpenChoreo secret management needs External Secrets Operator and a `ClusterSecretStore`. See [Secret Management](./secret-management.mdx) for details.
+A plane's `secretStoreRef` names a `ClusterSecretStore` in that plane's own cluster. The `ExternalSecret`s OpenRiti creates on the plane read from it: for workloads on a Data Plane, workflows on a Workflow Plane, and notification channels on an Observability Plane. Each remote cluster that uses OpenRiti secret management needs External Secrets Operator and a `ClusterSecretStore`. See [Secret Management](./secret-management.mdx) for details.
 :::
 
 ## Step 0: Configure Cluster Gateway Certificate SANs
@@ -273,7 +273,7 @@ kubectl --context $REMOTE_CONTEXT describe certificate cluster-agent-dataplane-t
 Finally, register the remote plane by creating the appropriate CRD in the Control Plane cluster. You must embed the `AGENT_CA` extracted in Step 3.
 
 :::note[Cluster-scoped vs namespace-scoped plane resources]
-OpenChoreo supports both namespace-scoped (`DataPlane`, `WorkflowPlane`, `ObservabilityPlane`) and cluster-scoped (`ClusterDataPlane`, `ClusterWorkflowPlane`, `ClusterObservabilityPlane`) variants. Cluster-scoped resources are visible to all namespaces and are simpler for single-tenant setups. The [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide uses the cluster-scoped variants. Use namespace-scoped variants when you need per-namespace isolation (e.g., different teams using different data planes).
+OpenRiti supports both namespace-scoped (`DataPlane`, `WorkflowPlane`, `ObservabilityPlane`) and cluster-scoped (`ClusterDataPlane`, `ClusterWorkflowPlane`, `ClusterObservabilityPlane`) variants. Cluster-scoped resources are visible to all namespaces and are simpler for single-tenant setups. The [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide uses the cluster-scoped variants. Use namespace-scoped variants when you need per-namespace isolation (e.g., different teams using different data planes).
 :::
 
 **Example: Registering a Data Plane**

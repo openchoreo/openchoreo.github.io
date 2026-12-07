@@ -1,6 +1,6 @@
 ---
 title: Control Plane Namespace Management
-description: Platform engineer guide to create and set up OpenChoreo Control Plane Namespaces
+description: Platform engineer guide to create and set up OpenRiti Control Plane Namespaces
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -10,17 +10,17 @@ import TabItem from "@theme/TabItem";
 
 # Control Plane Namespace Management
 
-You can create multiple namespaces in OpenChoreo Control Plane to group resources and keep them isolated in the Control Plane cluster.
+You can create multiple namespaces in OpenRiti Control Plane to group resources and keep them isolated in the Control Plane cluster.
 
-After creating a new namespace in OpenChoreo Control Plane, cluster-scoped default resources (ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane) are automatically visible without any additional setup. You only need to create namespace-scoped Environments, a DeploymentPipeline, and a Project.
+After creating a new namespace in OpenRiti Control Plane, cluster-scoped default resources (ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane) are automatically visible without any additional setup. You only need to create namespace-scoped Environments, a DeploymentPipeline, and a Project.
 
 If you need physical isolation, you can create namespace-scoped variants (ComponentType, Trait, DataPlane, etc.) that override the cluster-scoped defaults within that namespace.
 
 ## Overview
 
-OpenChoreo supports multiple namespaces, where each namespace serves as an isolated environment for projects, components, and related resources. Cluster-scoped platform resources are shared across all namespaces by default, so new namespaces only need a few namespace-scoped resources (Environments, DeploymentPipeline, Project) before developers can start deploying.
+OpenRiti supports multiple namespaces, where each namespace serves as an isolated environment for projects, components, and related resources. Cluster-scoped platform resources are shared across all namespaces by default, so new namespaces only need a few namespace-scoped resources (Environments, DeploymentPipeline, Project) before developers can start deploying.
 
-For a deeper understanding of OpenChoreo resources and their relationships, see the [Concepts documentation](../concepts/resource-relationships.md).
+For a deeper understanding of OpenRiti resources and their relationships, see the [Concepts documentation](../concepts/resource-relationships.md).
 
 ## Prerequisites
 
@@ -194,7 +194,7 @@ occ project get default -n $NAMESPACE_NAME`}
 
 ### Optional Resources
 
-These resources enhance OpenChoreo capabilities but are not required for basic deployments.
+These resources enhance OpenRiti capabilities but are not required for basic deployments.
 
 :::note
 If you followed the getting-started guides, cluster-scoped planes (ClusterDataPlane, ClusterWorkflowPlane, ClusterObservabilityPlane) are already registered and visible to all namespaces. You only need the namespace-scoped variants below if you want physical isolation for a specific namespace.
@@ -466,7 +466,7 @@ occ project get <project-name> -n $NAMESPACE_NAME`}
 
 ## Related Documentation
 
-- [Resource Relationships](../concepts/resource-relationships.md) - Understanding OpenChoreo resource hierarchies
+- [Resource Relationships](../concepts/resource-relationships.md) - Understanding OpenRiti resource hierarchies
 - [Deployment Topology](./deployment-topology.mdx) - Production deployment architectures
 - [Multi-Cluster Connectivity](./multi-cluster-connectivity.mdx) - Setting up multi-cluster deployments
 - [Container Registry Configuration](./container-registry-configuration.mdx) - External registry setup

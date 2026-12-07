@@ -54,9 +54,9 @@ export default function BenefitsCards(): ReactNode {
   return (
     <section className={styles.section}>
       <div className="container">
-        <SectionHeader title="What You Get with OpenChoreo">
+        <SectionHeader title="What You Get with OpenRiti">
           <p>
-            OpenChoreo isn't just a toolkit—it's a complete, modular foundation for building
+            OpenRiti isn't just a toolkit—it's a complete, modular foundation for building
             your Internal Developer Platform. It brings clarity, security, and
             self-service to every stage of your developer experience.
           </p>

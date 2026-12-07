@@ -1,6 +1,6 @@
 ---
 title: Notification Channels
-description: Send OpenChoreo alert notifications by email or to a webhook, with SMTP credentials and headers taken from the secret store.
+description: Send OpenRiti alert notifications by email or to a webhook, with SMTP credentials and headers taken from the secret store.
 ---
 
 # Notification Channels
@@ -9,14 +9,14 @@ Configure notification channels to receive alerts.
 Platform Engineers can configure notification channels per environment.
 Alert rules that don't specify a channel use the environment's [default channel](#default-notification-channel).
 
-OpenChoreo currently supports the following notification channel types:
+OpenRiti currently supports the following notification channel types:
 
 - **Email**: Sends alerts via SMTP email.
 - **Webhook**: Sends alerts as HTTP POST requests to an external endpoint.
 
 ## Default Notification Channel
 
-Set `isEnvDefault: true` on a channel to make it the default for its environment. OpenChoreo does not pick a default for you.
+Set `isEnvDefault: true` on a channel to make it the default for its environment. OpenRiti does not pick a default for you.
 
 - **No channel is marked.** The environment has no default. An alert rule that lists no channels of its own can't be rendered, and the component's ReleaseBinding reports this in its `ReleaseSynced` condition with the reason `RenderingFailed`. The component deploys once a channel is marked or the rule lists its channels.
 - **Several channels are marked.** The most recently created one is the default. If two were created at the same time, the one whose name sorts first is used.
@@ -28,7 +28,7 @@ Earlier releases marked the first channel created in an environment as the defau
 
 ## Providing Secret Values
 
-SMTP credentials and secret-backed webhook headers come from [SecretReferences](../../reference/api/platform/secretreference.md). A channel's `secretKeyRef` names a SecretReference in the channel's namespace and one of its keys, and OpenChoreo syncs the values from the secret store of the environment's observability plane into the observability plane through an `ExternalSecret`. Values you update in the store reach the observer within the SecretReference's refresh interval, without changing the channel.
+SMTP credentials and secret-backed webhook headers come from [SecretReferences](../../reference/api/platform/secretreference.md). A channel's `secretKeyRef` names a SecretReference in the channel's namespace and one of its keys, and OpenRiti syncs the values from the secret store of the environment's observability plane into the observability plane through an `ExternalSecret`. Values you update in the store reach the observer within the SecretReference's refresh interval, without changing the channel.
 
 The observability plane needs a `secretStoreRef` pointing at its `ClusterSecretStore`. The k3d and quick-start installs set this up. Then create the secrets with [Secret Management](../secret-management.mdx), targeting the observability plane:
 

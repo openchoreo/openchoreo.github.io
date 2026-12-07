@@ -9,16 +9,16 @@ import { versions } from "../_constants.mdx";
 
 # Configure Component Alerts and Manage Incidents
 
-This tutorial shows how to monitor OpenChoreo components using Observability Alert Rules, route alert notifications to **email** and **webhooks**, and enable **incident creation** (including AI-powered root cause analysis), as well as **incident management**.
+This tutorial shows how to monitor OpenRiti components using Observability Alert Rules, route alert notifications to **email** and **webhooks**, and enable **incident creation** (including AI-powered root cause analysis), as well as **incident management**.
 
 To make testing easy, this tutorial includes **controlled failure scenarios** that deliberately misconfigure components to trigger alerts on demand.
 
 ## Overview
 
-OpenChoreo’s component alert architecture follows a role-based workflow:
+OpenRiti’s component alert architecture follows a role-based workflow:
 
 - **Platform Engineers (one-time setup)**
-  - Deploy a trait/clustertrait to create `ObservabilityAlertRule` resources when attached to a component (OpenChoreo ships a default clustertrait named `observability-alert-rule`)
+  - Deploy a trait/clustertrait to create `ObservabilityAlertRule` resources when attached to a component (OpenRiti ships a default clustertrait named `observability-alert-rule`)
   - Configure `ObservabilityAlertsNotificationChannel`s (email/webhook, per environment)
 - **Developers (once per component)**
   - Attach `observability-alert-rule` trait instances to components as needed
@@ -30,15 +30,15 @@ OpenChoreo’s component alert architecture follows a role-based workflow:
 
 Before you begin, ensure you have:
 
-- A running OpenChoreo **control plane**, **data plane**, and **observability plane**
-- The [`occ` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenChoreo installation
-- `kubectl` configured to talk to the cluster where OpenChoreo is installed (for the Kubernetes-level steps in this guide)
+- A running OpenRiti **control plane**, **data plane**, and **observability plane**
+- The [`occ` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenRiti installation
+- `kubectl` configured to talk to the cluster where OpenRiti is installed (for the Kubernetes-level steps in this guide)
 
 ## Platform Engineer Workflow
 
 ### Step 1: Deploy the Alert Rule Trait (One-Time Setup)
 
-OpenChoreo ships a default clustertrait named `observability-alert-rule` that exposes all the parameters from the ObservabilityAlertRule CR as either `parameters` or `environmentConfigs`.
+OpenRiti ships a default clustertrait named `observability-alert-rule` that exposes all the parameters from the ObservabilityAlertRule CR as either `parameters` or `environmentConfigs`.
 Platform Engineers can create specialized traits and clustertraits to expose specific parameters from ObservabilityAlertRule CRs to developers.
 For example: `observability-log-alert-rule`, `observability-metric-alert-rule`, `observability-incident-rule`, etc.
 
@@ -210,7 +210,7 @@ occ clustertrait get observability-alert-rule
 ### Step 2: Configure Notification Channels (One-Time Setup per Environment)
 
 Platform Engineers can configure one or more notification channels per environment (email/webhook), then reference them across all alert rules in that environment.
-An alert that doesn’t explicitly select channels uses the environment’s **default** notification channel, which is the channel with `isEnvDefault: true`. OpenChoreo does not pick a default for you. The email channel below is marked as the default. If you create only the webhook channel, add `isEnvDefault: true` to it instead.
+An alert that doesn’t explicitly select channels uses the environment’s **default** notification channel, which is the channel with `isEnvDefault: true`. OpenRiti does not pick a default for you. The email channel below is marked as the default. If you create only the webhook channel, add `isEnvDefault: true` to it instead.
 
 #### Email Notification Channel Example
 
@@ -282,7 +282,7 @@ EOF
 
 #### Webhook Notification Channel Example
 
-You can integrate OpenChoreo's observability alerts with your existing notification systems (such as Slack, Google Chat, etc.) by using a webhook notification channel.
+You can integrate OpenRiti's observability alerts with your existing notification systems (such as Slack, Google Chat, etc.) by using a webhook notification channel.
 For testing purposes, you can obtain a temporary webhook URL from [webhook.site](https://webhook.site/) and configure a webhook notification channel as follows:
 
 If your webhook needs an API key, create it as a secret in the observability plane's secret store first. The channel references it by name in the `X-API-Key` header. If it doesn't, remove the `X-API-Key` header from the channel below.
@@ -709,9 +709,9 @@ done
 Verify alert delivery to your configured notification channels:
 
 - Email channel: check the inbox configured in the email notification channel you applied above
-- Webhook channel: check your webhook endpoint (and/or the OpenChoreo observer logs)
+- Webhook channel: check your webhook endpoint (and/or the OpenRiti observer logs)
 
-OpenChoreo also persists alert events and incident data in the observability plane. You can view them via the Observer API (Backstage portal or OpenChoreo MCP server).
+OpenRiti also persists alert events and incident data in the observability plane. You can view them via the Observer API (Backstage portal or OpenRiti MCP server).
 Also you can acknowledge and resolve incidents via the Backstage portal when the necessary actions are taken.
 
 ### Step 8: Verify AI Root Cause Analysis
@@ -722,7 +722,7 @@ For a walkthrough dedicated to reading an RCA report and applying the fix it rec
 
 ## Summary
 
-You attached OpenChoreo **observability alert rules** to existing components (as `observability-alert-rule` traits), configured **email** and **webhook** notification channels per environment, and enabled **incident creation** (plus AI root cause analysis) via `ReleaseBinding` `traitEnvironmentConfigs`.
+You attached OpenRiti **observability alert rules** to existing components (as `observability-alert-rule` traits), configured **email** and **webhook** notification channels per environment, and enabled **incident creation** (plus AI root cause analysis) via `ReleaseBinding` `traitEnvironmentConfigs`.
 
 Then you triggered the alerts using controlled misconfigurations, and verified alert delivery (and AI RCA reports when enabled).
 
@@ -731,9 +731,9 @@ Then you triggered the alerts using controlled misconfigurations, and verified a
 - Configure and tune the [SRE Agent](../ai/sre-agent.mdx) for your observability/AI requirements.
 - Follow [Tutorial - Identify and Fix a Root Cause using the SRE Agent](./identify-and-fix-root-cause-with-sre-agent.mdx) to trace an alert back to its origin and apply the recommended remediation.
 - Follow [Configure Budget Alert and Perform Cost Analysis using FinOps Agent](./configure-budget-alert-and-cost-analysis.mdx) to set up budget alerts and AI cost analysis.
-- Explore how to view and manage alerts/incidents via the Observer API (Backstage portal and OpenChoreo MCP server).
+- Explore how to view and manage alerts/incidents via the Observer API (Backstage portal and OpenRiti MCP server).
 - Customize webhook formatting using `payloadTemplate` for downstream systems (for example, Slack-compatible payloads).
-- Refer to [Alerting](../platform-engineer-guide/observability/alerting.mdx) for how alerting architecture works in OpenChoreo.
+- Refer to [Alerting](../platform-engineer-guide/observability/alerting.mdx) for how alerting architecture works in OpenRiti.
 
 ## Cleanup
 

@@ -21,19 +21,19 @@ const features = [
   },
   {
     label:
-      "Direct access to OpenChoreo's core engineers and Choreo Labs' customer success team",
+      "Direct access to OpenRiti's core engineers and Choreo Labs' customer success team",
     detail: 'for architectural advice, tuning, and best practices.',
   },
 ];
 
 const courses = [
   {
-    label: 'OC-201: Cloud Native PE: The OpenChoreo Throughline',
+    label: 'OC-201: Cloud Native PE: The OpenRiti Throughline',
     detail:
-      '(intermediate to advanced). Install OpenChoreo, set up identity and governance, define platform APIs with ComponentTypes and Traits, and build golden paths developers can deploy through.',
+      '(intermediate to advanced). Install OpenRiti, set up identity and governance, define platform APIs with ComponentTypes and Traits, and build golden paths developers can deploy through.',
   },
   {
-    label: 'OC-210: Developer Portals & Self-Service Onboarding on OpenChoreo',
+    label: 'OC-210: Developer Portals & Self-Service Onboarding on OpenRiti',
     detail:
       '(intermediate). Onboard a new team through the Backstage-based portal, the Developer API, and the occ CLI.',
   },
@@ -44,13 +44,13 @@ const courses = [
   },
   {
     label: 'Taught by platform engineering practitioners,',
-    detail: 'in collaboration with the team behind OpenChoreo.',
+    detail: 'in collaboration with the team behind OpenRiti.',
   },
 ];
 /**
  * Enterprise page (/enterprise)
  *
- * Lists enterprise support offerings for OpenChoreo.
+ * Lists enterprise support offerings for OpenRiti.
  * Currently features the Choreo Internal Developer Platform offering,
  * including a feature list and a CTA linking to the Choreo Labs product page.
  */
@@ -59,16 +59,16 @@ export default function Enterprise(): ReactNode {
   return (
     <Layout
       title="Enterprise"
-      description="Enterprise support options for OpenChoreo, originally created by Choreo Labs (formerly WSO2) and a CNCF Sandbox Project."
+      description="Enterprise support options for OpenRiti, originally created by Choreo Labs (formerly WSO2) and a CNCF Sandbox Project."
     >
       <div className={styles.root}>
         <main className="container margin-vert--xl">
 
           {/* HERO */}
           <section className="margin-bottom--lg">
-            <SectionHeader title="Enterprise OpenChoreo Offerings">
+            <SectionHeader title="Enterprise OpenRiti Offerings">
               <p>
-                OpenChoreo was originally created by Choreo Labs (formerly WSO2) and is a CNCF Sandbox Project.{' '}
+                OpenRiti was originally created by Choreo Labs (formerly WSO2) and is a CNCF Sandbox Project.{' '}
                 You can find enterprise support and training options for the project below.
               </p>
             </SectionHeader>
@@ -87,7 +87,7 @@ export default function Enterprise(): ReactNode {
               </div>
               <p className={styles.offeringTagline}>
                 Get open source flexibility with enterprise platform reliability. Direct access to
-                architects and developers from the creators of OpenChoreo.
+                architects and developers from the creators of OpenRiti.
               </p>
 
               <ul className={styles.featureList}>
@@ -135,13 +135,13 @@ export default function Enterprise(): ReactNode {
                   />
                 </div>
                 <span className={styles.offeringHeaderText}>
-                  Hands-on OpenChoreo courses
+                  Hands-on OpenRiti courses
                 </span>
               </div>
               <p className={styles.offeringTagline}>
                 Live, hands-on workshops for platform teams, from Choreo Labs in
                 collaboration with Platformetrics. Every lab runs on a live
-                OpenChoreo environment, and you leave with working
+                OpenRiti environment, and you leave with working
                 configurations you can take back to your team.
               </p>
 
@@ -172,13 +172,13 @@ export default function Enterprise(): ReactNode {
 
           {/* PARTNER CONTACT */}
           <section className={styles.listingSection}>
-            <h2 className={styles.listingTitle}>Partner with OpenChoreo</h2>
+            <h2 className={styles.listingTitle}>Partner with OpenRiti</h2>
             <p className={styles.listingText}>
-              If your organization would like to partner on OpenChoreo, whether
+              If your organization would like to partner on OpenRiti, whether
               through integrations, enterprise support, training, consulting, or
-              co-marketing, email the OpenChoreo maintainers at{' '}
-              <a href='mailto:cncf-openchoreo-contact@lists.cncf.io'>
-                cncf-openchoreo-contact@lists.cncf.io
+              co-marketing, email the OpenRiti maintainers at{' '}
+              <a href='mailto:cncf-openriti-contact@lists.cncf.io'>
+                cncf-openriti-contact@lists.cncf.io
               </a>
               .
             </p>

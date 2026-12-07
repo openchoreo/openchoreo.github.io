@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Release history for OpenChoreo
+description: Release history for OpenRiti
 ---
 
 # Changelog

@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # mTLS Setup for Cluster Gateway and Agent with External CA
 
-This guide explains how to configure mTLS for OpenChoreo's cluster gateway and cluster agent communication without relying on cert-manager. Instead, you provision certificates using an external CA (e.g., OpenSSL, HashiCorp Vault, AWS ACM PCA, or a corporate PKI).
+This guide explains how to configure mTLS for OpenRiti's cluster gateway and cluster agent communication without relying on cert-manager. Instead, you provision certificates using an external CA (e.g., OpenSSL, HashiCorp Vault, AWS ACM PCA, or a corporate PKI).
 
 ## When to Use This Guide
 
@@ -17,7 +17,7 @@ This guide explains how to configure mTLS for OpenChoreo's cluster gateway and c
 
 ## What cert-manager Does by Default
 
-In the default OpenChoreo installation, cert-manager handles the full certificate lifecycle:
+In the default OpenRiti installation, cert-manager handles the full certificate lifecycle:
 
 1. Creates a self-signed CA (stored in Secret `cluster-gateway-ca`)
 2. Issues a server certificate for the cluster gateway (stored in Secret `cluster-gateway-tls`)
@@ -474,7 +474,7 @@ kubectl logs -l app=cluster-agent -n openchoreo-data-plane
 ## Related Resources
 
 - [Multi-Cluster Connectivity](./multi-cluster-connectivity.mdx) — Default mTLS setup using cert-manager
-- [Deployment Topology](./deployment-topology.mdx) — Overview of OpenChoreo deployment models
+- [Deployment Topology](./deployment-topology.mdx) — Overview of OpenRiti deployment models
 - [DataPlane API Reference](../reference/api/platform/dataplane.md) — DataPlane CR specification
 - [Helm Chart Reference: Control Plane](../reference/helm/control-plane.mdx) — Control plane Helm values
 - [Helm Chart Reference: Data Plane](../reference/helm/data-plane.mdx) — Data plane Helm values

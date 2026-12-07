@@ -1,11 +1,11 @@
 ---
 title: Authoring ProjectTypes
-description: Learn how to author ProjectTypes and ClusterProjectTypes in OpenChoreo
+description: Learn how to author ProjectTypes and ClusterProjectTypes in OpenRiti
 ---
 
 # Authoring ProjectTypes
 
-This guide covers how to create custom [ProjectTypes](../reference/api/platform/projecttype.md) and [ClusterProjectTypes](../reference/api/platform/clusterprojecttype.md) in OpenChoreo. A ProjectType is the platform-engineer-defined infrastructure template for a project: it declares the namespace-scoped Kubernetes resources the platform materializes in every environment the project is deployed to.
+This guide covers how to create custom [ProjectTypes](../reference/api/platform/projecttype.md) and [ClusterProjectTypes](../reference/api/platform/clusterprojecttype.md) in OpenRiti. A ProjectType is the platform-engineer-defined infrastructure template for a project: it declares the namespace-scoped Kubernetes resources the platform materializes in every environment the project is deployed to.
 
 ## What is a ProjectType?
 
@@ -23,7 +23,7 @@ Platform engineers use ProjectTypes to:
 
 Developers reference a ProjectType from `Project.spec.type` and supply parameter values. The Project controller cuts an immutable [ProjectRelease](../reference/api/runtime/projectrelease.md) that inlines the type's spec at that point in time, and each [ProjectReleaseBinding](../reference/api/platform/projectreleasebinding.md) renders the inlined templates per environment and applies the result to the data plane.
 
-OpenChoreo ships a minimal `default` ClusterProjectType (under `samples/getting-started/cluster-project-types/`) that provisions only the cell namespace. When a project is created through the OpenChoreo API or the Backstage UI without an explicit type, it defaults to this ClusterProjectType. Projects applied directly with `kubectl` must set `spec.type` themselves, since the field is required on the CRD.
+OpenRiti ships a minimal `default` ClusterProjectType (under `samples/getting-started/cluster-project-types/`) that provisions only the cell namespace. When a project is created through the OpenRiti API or the Backstage UI without an explicit type, it defaults to this ClusterProjectType. Projects applied directly with `kubectl` must set `spec.type` themselves, since the field is required on the CRD.
 
 ### ClusterProjectType
 

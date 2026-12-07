@@ -1,6 +1,6 @@
 ---
 title: Creating a Project
-description: Set up a project to organize your components in OpenChoreo
+description: Set up a project to organize your components in OpenRiti
 ---
 
 # Creating a Project
@@ -57,7 +57,7 @@ spec:
 ```
 
 `spec.type` references the [ProjectType](../../platform-engineer-guide/project-types.md) that defines the project's
-infrastructure template and is required when applying manifests directly. Projects created through the OpenChoreo API
+infrastructure template and is required when applying manifests directly. Projects created through the OpenRiti API
 or the Backstage UI default to the platform's `default` ClusterProjectType when no type is chosen. The field is
 immutable after creation. If the type declares a parameter schema, supply values through `spec.parameters`.
 
@@ -81,7 +81,7 @@ occ apply -f project.yaml
 ```
 
 :::tip Default Resources
-When OpenChoreo is installed, a `default` project with a `default` deployment pipeline is created automatically. You only need to create additional projects if you want separate deployment pipelines or logical groupings.
+When OpenRiti is installed, a `default` project with a `default` deployment pipeline is created automatically. You only need to create additional projects if you want separate deployment pipelines or logical groupings.
 :::
 
 ## Managing Projects

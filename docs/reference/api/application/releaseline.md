@@ -165,7 +165,7 @@ occ apply -f release-lines.yaml
 occ component releaseline delete hello next --namespace default
 ```
 
-The OpenChoreo API serves a component's lines at `/api/v1/namespaces/{namespace}/components/{component}/releaselines`. The first page of a list without a label selector starts with `main`. `POST` on that path creates a line. `GET`, `PUT`, and `DELETE` on `/releaselines/{line}` read, replace, and delete one. `main` can be read but not created, replaced, or deleted. Listing and reading need the `releaseline:view` action, and creating, replacing, and deleting need `releaseline:create`, `releaseline:update`, and `releaseline:delete`.
+The OpenRiti API serves a component's lines at `/api/v1/namespaces/{namespace}/components/{component}/releaselines`. The first page of a list without a label selector starts with `main`. `POST` on that path creates a line. `GET`, `PUT`, and `DELETE` on `/releaselines/{line}` read, replace, and delete one. `main` can be read but not created, replaced, or deleted. Listing and reading need the `releaseline:view` action, and creating, replacing, and deleting need `releaseline:create`, `releaseline:update`, and `releaseline:delete`.
 
 ## Related Resources
 

@@ -1,6 +1,6 @@
 ---
 title: Creating a Component
-description: Create and configure components for deployment in OpenChoreo
+description: Create and configure components for deployment in OpenRiti
 ---
 
 # Creating a Component
@@ -44,7 +44,7 @@ The Backstage UI provides a 3-step wizard for creating components.
 
 Choose how your component gets its container image:
 
-**Build from Source**: OpenChoreo builds your code using a workflow
+**Build from Source**: OpenRiti builds your code using a workflow
 
 - Select a **Workflow** from the available build workflows
 - Enter your **Git Repository URL**, **Branch**, and **Application Path**

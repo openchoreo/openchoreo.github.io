@@ -201,7 +201,7 @@ Specifies which Kubernetes resource to modify.
 
 ### JSONPatchOperation
 
-Defines a modification using JSONPatch format (RFC 6902) with OpenChoreo extensions.
+Defines a modification using JSONPatch format (RFC 6902) with OpenRiti extensions.
 
 | Field   | Type   | Required | Description                           |
 | ------- | ------ | -------- | ------------------------------------- |
