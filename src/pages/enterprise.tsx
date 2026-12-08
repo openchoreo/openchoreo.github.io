@@ -177,8 +177,8 @@ export default function Enterprise(): ReactNode {
               If your organization would like to partner on OpenRiti, whether
               through integrations, enterprise support, training, consulting, or
               co-marketing, email the OpenRiti maintainers at{' '}
-              <a href='mailto:cncf-openriti-contact@lists.cncf.io'>
-                cncf-openriti-contact@lists.cncf.io
+              <a href='mailto:cncf-openchoreo-contact@lists.cncf.io'>
+                cncf-openchoreo-contact@lists.cncf.io
               </a>
               .
             </p>
