@@ -42,8 +42,8 @@ export default function Home(): ReactNode {
         logo: `${siteConfig.url}/img/openriti-logo.png`,
         sameAs: [
           "https://github.com/openchoreo",
-          "https://www.linkedin.com/company/openchoreo/",
-          "https://x.com/openchoreo",
+          "https://www.linkedin.com/company/openriti-platform",
+          "https://x.com/openriti",
           "https://www.youtube.com/channel/UCDbwm2OF2KI6C9awR9TnNEg",
           "https://www.cncf.io/projects/openchoreo/",
         ],

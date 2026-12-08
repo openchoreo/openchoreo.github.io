@@ -45,14 +45,14 @@ const channels = [
     title: 'LinkedIn',
     description: 'News and announcements',
     cta: 'Follow',
-    href: 'https://www.linkedin.com/company/openchoreo/',
+    href: 'https://www.linkedin.com/company/openriti-platform',
     icon: LinkedInIcon,
   },
   {
     title: 'X',
     description: 'Updates and conversations',
     cta: 'Follow',
-    href: 'https://x.com/openchoreo',
+    href: 'https://x.com/openriti',
     icon: XIcon,
   },
 ];
