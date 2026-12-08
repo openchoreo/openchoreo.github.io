@@ -225,6 +225,7 @@ article.card::before {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
+  padding-bottom: 13px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #ffffff;
