@@ -170,5 +170,5 @@ We welcome contributions to improve the OpenRiti documentation!
 
 - [OpenRiti Main Repository](https://github.com/openchoreo/openchoreo)
 - [OpenRiti Website](https://openchoreo.dev)
-- [CNCF Slack (#openchoreo)](https://slack.cncf.io/)
+- [CNCF Slack (#openriti)](https://slack.cncf.io/)
 - [GitHub Discussions](https://github.com/openchoreo/openchoreo/discussions)
