@@ -356,9 +356,8 @@ const config: Config = {
   themeConfig: {
     announcementBar: {
       id: 'openchoreo_is_now_openriti',
-      // The link is a placeholder until the announcement post exists.
       content:
-        '🎉 OpenChoreo is now <strong>OpenRiti</strong>. <a href="/blog/">Read the announcement →</a> 🎉',
+        '🎉 OpenChoreo is now <strong>OpenRiti</strong>. <a href="https://openriti.dev/blog/openchoreo-is-now-openriti/">Read the announcement →</a> 🎉',
       backgroundColor: 'var(--site-announcement-bg)',
       textColor: 'var(--site-announcement-text)',
       isCloseable: true,
