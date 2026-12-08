@@ -379,7 +379,7 @@ export function ToolchainLogoGrid({
 
 /** Ecosystem orbit: integration categories around the OpenRiti logo. */
 export function ToolchainOrbit(): ReactNode {
-  const centerLogo = useBaseUrl("/img/openchoreo-logo.svg");
+  const centerLogo = useBaseUrl("/img/openriti-icon-ink.svg");
   return (
     <div
       className={styles.graphic}

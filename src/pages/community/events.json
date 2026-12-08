@@ -1,6 +1,15 @@
 {
   "events": [
     {
+      "date": "2026-12-10",
+      "category": "Community calls",
+      "title": "OpenRiti monthly community call — December",
+      "location": "Virtual",
+      "description": "The OpenChoreo to OpenRiti renaming, a KubeCon + CloudNativeCon NA recap, OpenChoreo training, and feature demos: making agents first-class, the read-only demo environment, and AI-assisted scorecard checks, followed by Q&A",
+      "action": "Register",
+      "href": "https://github.com/openchoreo/openchoreo/discussions/5378"
+    },
+    {
       "date": "2026-12-02",
       "category": "Meetups",
       "title": "Cloud Native Platform Engineering Japan",

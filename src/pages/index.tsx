@@ -39,7 +39,7 @@ export default function Home(): ReactNode {
         name: "OpenRiti",
         description: definition,
         url: `${siteConfig.url}/`,
-        logo: `${siteConfig.url}/img/openchoreo-logo.png`,
+        logo: `${siteConfig.url}/img/openriti-logo.png`,
         sameAs: [
           "https://github.com/openchoreo",
           "https://www.linkedin.com/company/openchoreo/",
