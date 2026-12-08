@@ -795,3 +795,7 @@ html[data-theme='dark'] .groupWorkflow { background: rgba(245, 158, 11, 0.18); c
 html[data-theme='dark'] .stateText {
   color: var(--ifm-color-emphasis-600);
 }
+
+html[data-theme='dark'] .logoPlaceholder {
+  filter: invert(1);
+}

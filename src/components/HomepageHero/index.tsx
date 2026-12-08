@@ -17,8 +17,8 @@ export default function HomepageHero(): ReactNode {
           alt="OpenRiti Logo"
           className={styles.heroLogo}
           sources={{
-            light: useBaseUrl("/img/openchoreo-logo.svg"),
-            dark: useBaseUrl("/img/openchoreo-logo-dark.svg"),
+            light: useBaseUrl("/img/openriti-icon-ink.svg"),
+            dark: useBaseUrl("/img/openriti-icon-white.svg"),
           }}
         />
 

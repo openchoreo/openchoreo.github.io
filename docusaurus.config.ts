@@ -88,7 +88,6 @@ const config: Config = {
   title: 'OpenRiti',
   tagline:
     'Build your Internal Developer Platform with OpenRiti. Go from zero to platform, or take what you have further. One IDP for humans and agents.',
-  favicon: 'img/favicon.ico',
   customFields: {
     buildTimestamp: new Date().toISOString(),
     // The canonical one-sentence definition of OpenRiti. Used as the
@@ -309,6 +308,29 @@ const config: Config = {
 
   headTags: [
     {
+      tagName: 'link',
+      attributes: { rel: 'icon', href: '/img/favicon.ico', sizes: '48x48' },
+    },
+    // Order matters: browsers that ignore `media` take the last icon, which must be the ink one.
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/img/openriti-favicon-white.svg',
+        media: '(prefers-color-scheme: dark)',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'icon',
+        type: 'image/svg+xml',
+        href: '/img/openriti-favicon-ink.svg',
+        media: '(prefers-color-scheme: light)',
+      },
+    },
+    {
       tagName: 'script',
       attributes: {},
       innerHTML: `
@@ -362,11 +384,10 @@ const config: Config = {
     },
     image: 'img/openchoreo-opengraph.png',
     navbar: {
-      title: 'OpenRiti',
       logo: {
         alt: 'OpenRiti',
-        src: 'img/openchoreo-logo.svg',
-        srcDark: 'img/openchoreo-logo-dark.svg',
+        src: 'img/openriti-product-ink.svg',
+        srcDark: 'img/openriti-product-white.svg',
       },
       items: [
         {

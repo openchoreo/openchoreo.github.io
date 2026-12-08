@@ -473,7 +473,7 @@ export default function EcosystemItem(): ReactNode {
   const slug = useMemo(() => matchPathSlug(location.pathname), [location.pathname]);
 
   const plugin = plugins.find((p) => itemSlug(p) === slug);
-  const defaultLogo = useBaseUrl('/img/openchoreo-logo.svg');
+  const defaultLogo = useBaseUrl('/img/openriti-icon-ink.svg');
   const [logoFailed, setLogoFailed] = useState(false);
 
   const [readmeRaw, setReadmeRaw] = useState<string | null>(null);
@@ -700,7 +700,7 @@ export default function EcosystemItem(): ReactNode {
                     src={logoSrc}
                     alt={usingPlaceholderLogo ? '' : `${plugin.name} logo`}
                     aria-hidden={usingPlaceholderLogo || undefined}
-                    className={styles.logo}
+                    className={usingPlaceholderLogo ? `${styles.logo} ${styles.logoPlaceholder}` : styles.logo}
                     onError={() => setLogoFailed(true)}
                   />
                 </div>

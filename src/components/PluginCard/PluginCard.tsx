@@ -44,7 +44,7 @@ const GROUP_CLASSES: Record<string, string> = {
 export const PluginCard: React.FC<PluginCardProps> = ({ plugin }) => {
   const groupName = GROUP_LABELS[plugin.group] ?? plugin.group;
   const groupClass = GROUP_CLASSES[plugin.group] ?? styles.groupModule;
-  const defaultLogo = useBaseUrl("/img/openchoreo-logo.svg");
+  const defaultLogo = useBaseUrl("/img/openriti-icon-ink.svg");
   const [logoFailed, setLogoFailed] = useState(false);
   const usingPlaceholderLogo = !plugin.logoUrl || logoFailed;
   const logoSrc = usingPlaceholderLogo ? defaultLogo : plugin.logoUrl;
@@ -57,7 +57,7 @@ export const PluginCard: React.FC<PluginCardProps> = ({ plugin }) => {
             src={logoSrc}
             alt={usingPlaceholderLogo ? "" : `${plugin.name} logo`}
             aria-hidden={usingPlaceholderLogo || undefined}
-            className={styles.logo}
+            className={usingPlaceholderLogo ? `${styles.logo} ${styles.logoPlaceholder}` : styles.logo}
             onError={() => setLogoFailed(true)}
           />
         </div>
