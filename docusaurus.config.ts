@@ -386,8 +386,8 @@ const config: Config = {
     navbar: {
       logo: {
         alt: 'OpenRiti',
-        src: 'img/openriti-product-ink.svg',
-        srcDark: 'img/openriti-product-white.svg',
+        src: 'img/openriti-navbar-black.svg',
+        srcDark: 'img/openriti-navbar-white.svg',
       },
       items: [
         {
