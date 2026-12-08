@@ -1,8 +1,10 @@
-# OpenChoreo Documentation & Website
+# OpenRiti Documentation & Website
 
-This repository contains the source code for the [OpenChoreo documentation website](https://openchoreo.dev), built with [Docusaurus](https://docusaurus.io/).
+This repository contains the source code for the [OpenRiti documentation website](https://openchoreo.dev), built with [Docusaurus](https://docusaurus.io/).
 
-OpenChoreo is an open-source, self-hostable internal developer platform to run your apps, infrastructure resources and AI agents on Kubernetes.
+OpenRiti (formerly OpenChoreo) is an open-source, self-hostable internal developer platform to run your apps, infrastructure resources and AI agents on Kubernetes.
+
+The rename is still in progress: the source repositories, CLI, Helm charts, the `openchoreo.dev` API group and the website domain keep the `openchoreo` name for now.
 
 ## Prerequisites
 
@@ -36,16 +38,18 @@ This command generates static content into the `build` directory and can be serv
 ## Project Structure
 
 ```
-├── blog/                 # Blog content (optional)
+├── blog/                 # Blog posts
 ├── docs/                 # Current documentation (next version)
 ├── versioned_docs/       # Documentation for released versions
-│   └── version-v0.3.x/   # Docs for v0.3.x releases
+│   └── version-v1.3.x/   # Docs for v1.3.x releases
 ├── versioned_sidebars/   # Sidebar configs for each version
 ├── versions.json         # List of documentation versions
 ├── src/                  # React components and custom pages
 │   ├── components/       # Reusable React components
 │   ├── css/              # Custom styles
 │   └── pages/            # Custom pages (homepage, etc.)
+├── plugins/              # Custom Docusaurus plugins
+├── scripts/              # Versioning and docs generation scripts
 ├── static/               # Static assets
 ├── docusaurus.config.ts  # Main configuration file
 ├── sidebars.ts           # Sidebar navigation structure
@@ -78,24 +82,24 @@ This approach ensures links work on GitHub, in Markdown editors, and with Docusa
 
 ## Documentation Versioning
 
-OpenChoreo documentation uses versioning to maintain docs for different releases. We version by minor releases (e.g., v0.3.x, v0.4.x) since breaking changes may occur between minor versions during pre-1.0 development.
+OpenRiti documentation uses versioning to maintain docs for different releases. We version by minor releases (e.g., v1.3.x, v1.4.x); patch releases share the docs of their minor version.
 
 ### Creating a New Version
 
-When releasing a new minor version (e.g., v0.4.0):
+When releasing a new minor version (e.g., v1.4.0):
 
 1. **Create the documentation version**:
 
    ```bash
-   npm run docusaurus docs:version v0.4.x
+   npm run docusaurus docs:version v1.4.x
    ```
 
    This will:
-   - Copy the current `docs/` folder to `versioned_docs/version-v0.4.x/`
-   - Create `versioned_sidebars/version-v0.4.x-sidebars.json`
+   - Copy the current `docs/` folder to `versioned_docs/version-v1.4.x/`
+   - Create `versioned_sidebars/version-v1.4.x-sidebars.json`
    - Add the version to `versions.json`
 
-2. **Update version constants** in the newly created `versioned_docs/version-v0.4.x/_constants.mdx`:
+2. **Update version constants** in the newly created `versioned_docs/version-v1.4.x/_constants.mdx` (`dockerTag`, `githubRef`, `helmChart` and the module versions) so they point at the release.
 
 3. **Initiate the next version's upgrade guide**:
 
@@ -109,10 +113,10 @@ When releasing a new minor version (e.g., v0.4.0):
    `docs/platform-engineer-guide/upgrades/v<released>-to-v<next>.mdx` (wiring it
    into the sidebar and the upgrades overview). Fill in the breaking changes for
    the upcoming release as you develop it. Pass a target explicitly to override
-   the computed version, e.g. `npm run docs:init-upgrade-guide v0.6`.
+   the computed version, e.g. `npm run docs:init-upgrade-guide v1.6`.
 
    This step runs only for normal minor releases (`vX.Y.x`). For milestone or rc
-   pre-releases (e.g. `v0.4.0-m.1`, `v0.4.0-rc.1`) it does nothing, so a new
+   pre-releases (e.g. `v1.4.0-m.1`, `v1.4.0-rc.1`) it does nothing, so a new
    upgrade guide is created only when the stable minor is cut.
 
 ### Updating Versioned Documentation
@@ -120,7 +124,7 @@ When releasing a new minor version (e.g., v0.4.0):
 To update documentation for a specific version:
 
 1. **For the current development version**: Edit files in the `docs/` folder
-2. **For a released version** (e.g., v0.3.x): Edit files in `versioned_docs/version-v0.3.x/`
+2. **For a released version** (e.g., v1.3.x): Edit files in `versioned_docs/version-v1.3.x/`
 
 ### Removing Old Versions
 
@@ -139,8 +143,8 @@ We keep only the **latest 4 versions** to reduce repo size and build times. Afte
 ### Version Strategy
 
 - **Current (`docs/`)**: Next unreleased minor version documentation
-- **Versioned (`versioned_docs/version-v0.X.x/`)**: Frozen documentation for released versions
-- **Patch releases** (e.g., v0.3.1, v0.3.2): Update the corresponding minor version docs (v0.3.x) if needed
+- **Versioned (`versioned_docs/version-vX.Y.x/`)**: Frozen documentation for released versions
+- **Patch releases** (e.g., v1.3.1, v1.3.2): Update the corresponding minor version docs (v1.3.x) if needed
 
 ## Deployment
 
@@ -148,7 +152,7 @@ The site automatically deploys to GitHub Pages when changes are pushed to the ma
 
 ## Contributing
 
-We welcome contributions to improve the OpenChoreo documentation!
+We welcome contributions to improve the OpenRiti documentation!
 
 ### How to Contribute
 
@@ -164,7 +168,7 @@ We welcome contributions to improve the OpenChoreo documentation!
 
 ## Links
 
-- [OpenChoreo Main Repository](https://github.com/openchoreo/openchoreo)
-- [OpenChoreo Website](https://openchoreo.dev)
+- [OpenRiti Main Repository](https://github.com/openchoreo/openchoreo)
+- [OpenRiti Website](https://openchoreo.dev)
 - [CNCF Slack (#openchoreo)](https://slack.cncf.io/)
 - [GitHub Discussions](https://github.com/openchoreo/openchoreo/discussions)
