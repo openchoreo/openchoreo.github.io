@@ -8,6 +8,9 @@ pinned: true
 image: ./assets/previews/openchoreo-is-now-openriti.png
 ---
 
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
 <img
     src={require('./assets/previews/openchoreo-is-now-openriti.png').default}
     alt="Figure 01: OpenChoreo is now OpenRiti"
@@ -45,7 +48,13 @@ We made this decision in the open. On November 6, we proposed the new name on th
 
 We are keeping the stilt and the waves. We’ve refined our logo for better balance and proportion while the story behind it remains the same.
 
-![Figure 01: The refreshed OpenRiti logo](/img/openriti-product-ink.svg)
+<ThemedImage
+    alt="Figure 01: The refreshed OpenRiti logo"
+    sources={{
+      light: useBaseUrl('/img/openriti-product-ink.svg'),
+      dark: useBaseUrl('/img/openriti-product-white.svg'),
+    }}
+    />
 
 Framing the waves and stilt within a circle brings cohesion to the mark, while added dimension gives the waves depth, placing the stilt firmly at the center of our identity.
 
