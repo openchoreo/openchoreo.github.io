@@ -1,0 +1,69 @@
+---
+slug: openchoreo-is-now-openriti
+title: OpenChoreo is Now OpenRiti
+authors: [sameera]
+description: "OpenChoreo is now OpenRiti. This post explains the reasons behind the name change and what it means for our community."
+category: announcements
+image: ./assets/openchoreo-at-kubecon-na-2026/openchoreo-at-kubecon-na-2026-preview.png
+---
+
+<img
+    src={require('./assets/openchoreo-at-kubecon-na-2026/openchoreo-at-kubecon-na-2026-preview.png').default}
+    alt="Figure 01: OpenChoreo is now OpenRiti"
+    />
+<p></p>
+
+Today, OpenChoreo became [OpenRiti](https://openriti.dev/). It's a change we've been working on for some time, and I'd like to take you through the why behind it and what it means for our community. Before I dive into the details, let me briefly introduce OpenChoreo.
+
+## Where we are today
+OpenChoreo is an open source project that helps you build your internal developer platform on Kubernetes. It has been about two years since the first commit, and about a year since OpenChoreo was accepted as a CNCF Sandbox project. We have come a long way since then.
+
+We shipped 1.0 this year, and 1.3 is our current release. The project has passed 2,000 GitHub stars, teams are running it in production (see our current [adopters](https://github.com/openchoreo/openchoreo/blob/main/ADOPTERS.md)), and the contributor base keeps growing. All of this is the result of a collective effort of an awesome community.
+
+{/* truncate */}
+
+## Why the change
+OpenChoreo started at WSO2, which is now [Choreo Labs](https://choreolabs.com). When a CNCF project and a company share the same name, it becomes hard to tell the community project apart from the commercial products. We want that distinction to be clear.
+
+A new name gives the project its own identity within the CNCF ecosystem. It also helps us avoid potential naming and trademark conflicts.
+
+I want to be clear about one thing. This is a naming change, not a change in the project's direction. The project stays under CNCF governance, the code stays open, and our roadmap stays the same.
+
+## Why OpenRiti
+The name comes from Ritipanna (රිටි පන්න), the traditional stilt fishing practiced along the southern coast of Sri Lanka. Fishermen sit on wooden poles planted in the sea and fish while the waves move underneath them. Riti refers to those poles.
+
+If you have seen our logo, you probably already know the connection. Our logo was inspired by the same tradition, long before we thought about a new name. Refer to [the story behind our logo](https://openchoreo.dev/blog/how-sri-lankan-stilt-fishing-inspired-the-openchoreo-logo/) for more details.
+
+The idea behind the logo is simple. The waves represent the dynamic infrastructure underneath the platform: Kubernetes, networking, CI/CD, observability, and more. The stilt represents the platform abstractions that give developers and agents a stable place to work.
+
+The interesting part is that the name and the logo now share the same story. OpenRiti is pronounced OH-pen RIH-tee. Riti has just two syllables, so it should be easy to say for developers around the world. It also brings a small piece of Sri Lankan culture into the cloud native community.
+
+We made this decision in the open. On November 6, we proposed the new name on the project's public [CNCF maintainers mailing list](https://lists.cncf.io/g/cncf-openchoreo-maintainer/topic/proposal_to_rename_openchoreo/122126258), and all our maintainers agreed on OpenRiti.
+
+## Impact on the community
+If you are running OpenChoreo today, nothing changes in your clusters. OpenChoreo 1.3 will continue to work as it does now, and you do not need to do anything yet.
+
+We have not released a version with the new name yet. The rename lands in code with OpenRiti 1.4, which we are planning for January. As you may have already guessed, this release moves the CRD API group from openchoreo.dev to openriti.dev, and updates namespaces and Kubernetes labels to match. Our docs and examples will switch to the new names in the same release.
+
+We will keep these changes as backward-compatible as possible. We will also publish a migration guide covering repositories, packages, container images, and tooling, with a clear upgrade path for teams running 1.3 in production.
+
+We are also partway through moving to a new GitHub organization. The website repository has moved to https://github.com/openriti-platform, while the main project repository and everything else stay at https://github.com/openchoreo until 1.4 is released in January, so keep opening issues and pull requests there for now.
+
+## What to expect in OpenRiti 1.4
+OpenRiti 1.4 is more than a rename. It is the release where agents become first-class citizens on the platform. Here is a quick look at what is coming:
+
+- **Agents as a first-class workload**. A project can hold agents next to components and resources, with their own types, releases, and environment bindings.
+- **MCP and A2A as endpoint types**. Agents and services can expose MCP and A2A endpoints, and declare dependencies on them.
+- **Agent Substrate as a supported agent runtime**. You can run your agent workloads on Agent Substrate. OpenRiti does not try to replace your agent runtime. It provides the platform around it.
+- **The brownfield story**. You can connect OpenRiti to your existing Kubernetes clusters. Existing workloads show up as observed components first, and you can adopt them when you are ready.
+
+Some of these are still taking shape in the open. If you have thoughts, please join the [discussions](https://github.com/openchoreo/openchoreo/discussions) on GitHub. We would love to hear from you.
+
+## What's next
+We did not go looking for a completely new identity. We found a name that was already part of the project's story from day one.
+
+Our goal remains the same: making platform engineering accessible to humans and agents through an open, extensible, and vendor-neutral developer platform. If you have been part of the OpenChoreo community, you are already part of OpenRiti.
+
+Come say hello in our next [community call](https://github.com/openchoreo/openchoreo/discussions/5378) or pick up an issue on GitHub. See you in 1.4 :)
+
+--<i> Sameera Jayasoma, on behalf of the OpenRiti maintainers </i>
