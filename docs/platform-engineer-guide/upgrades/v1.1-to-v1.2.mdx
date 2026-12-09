@@ -61,7 +61,7 @@ kubectl apply --server-side --force-conflicts \
 ```
 
 :::note Data plane
-The data plane serves no `TLSRoute`, so it never needs the `v1alpha2` re-serve step. Where the data plane runs its own gateway controller (multi-cluster), upgrade its Gateway API CRDs to v1.5.1 only if the API gateway module you run supports Kubernetes Gateway API 1.5. If it does not, skip the data-plane Gateway API upgrade and keep the data plane on Kubernetes Gateway API 1.4 — check your module's supported version in the [API Gateway modules](https://openchoreo.dev/ecosystem/?category=API+Gateway) in the Ecosystem Catalog.
+The data plane serves no `TLSRoute`, so it never needs the `v1alpha2` re-serve step. Where the data plane runs its own gateway controller (multi-cluster), upgrade its Gateway API CRDs to v1.5.1 only if the API gateway module you run supports Kubernetes Gateway API 1.5. If it does not, skip the data-plane Gateway API upgrade and keep the data plane on Kubernetes Gateway API 1.4 — check your module's supported version in the [API Gateway modules](https://openriti.dev/ecosystem/?category=API+Gateway) in the Ecosystem Catalog.
 :::
 
 #### kgateway
