@@ -494,7 +494,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `Copyright © 2026 OpenRiti Project Authors. All rights reserved.<br>The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our <a href="https://www.linuxfoundation.org/trademark-usage">Trademark Usage page</a>.`,
+      copyright: `Copyright © 2026 OpenRiti Project Authors. All rights reserved.<br>Copyright OpenRiti a Series of LF Projects, LLC. For website terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org/policies/" target="_blank">lfprojects.org/policies/</a>.`,
     },
     prism: {
       theme: prismThemes.github,
