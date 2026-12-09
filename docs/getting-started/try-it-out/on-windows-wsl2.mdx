@@ -1,0 +1,199 @@
+---
+title: Run on Windows with WSL 2
+description: Install OpenRiti in WSL 2, deploy a sample application, and resume the same cluster after restarting Windows or WSL.
+---
+
+import CodeBlock from "@theme/CodeBlock";
+import { versions, defaultCredentials } from "../../_constants.mdx";
+
+# Run on Windows with WSL 2
+
+Use the Quick Start Dev Container with native Docker Engine in Ubuntu. Run Docker commands in the WSL terminal, and run the OpenRiti scripts in the Dev Container it launches.
+
+:::note
+This guide runs the cluster in Ubuntu on WSL 2. To use Rancher Desktop’s WSL 2 backend, select [dockerd (Moby)](https://docs.rancherdesktop.io/ui/preferences/container-engine/general/) and run k3d, kubectl, and Helm from Windows. See [Run Locally on k3d](./on-k3d-locally.mdx).
+:::
+
+## Prerequisites
+
+Ensure the following before you begin:
+
+- Enable hardware virtualization and install [WSL 2 with Ubuntu](https://learn.microsoft.com/en-us/windows/wsl/install).
+- Install [Docker Engine in Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
+- Allocate at least **4 GB RAM**, **2 CPUs**, and **25 GB of free disk space** for the Quick Start. With the Workflow Plane, the [Quick Start Guide](../quick-start-guide.mdx) recommends **8 GB RAM** and **4 CPUs**.
+
+In PowerShell, verify that Ubuntu shows version `2`:
+
+```powershell
+wsl --list --verbose
+```
+
+Before starting the Dev Container, verify that Docker Engine is running. In Ubuntu, run the following command as your regular user and confirm the output includes a `Server` section:
+
+```bash
+docker info
+```
+
+:::note
+If the daemon is stopped, run `sudo systemctl start docker`. If `docker info` reports permission denied on `/var/run/docker.sock` and only `sudo docker info` works, check your user's [Docker socket permissions](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
+:::
+
+In Ubuntu, check the available memory, CPUs, and disk space. Adjust [WSL resource settings](https://learn.microsoft.com/en-us/windows/wsl/wsl-config#wslconfig) if needed.
+
+## Install and verify OpenRiti
+
+For a standalone k3d installation, follow [Run Locally on k3d](./on-k3d-locally.mdx). For the Quick Start installation below, open Ubuntu and run the **Start the Dev Container** command from the [Quick Start Guide](../quick-start-guide.mdx). It mounts the Docker socket and opens a shell in the release's Quick Start image.
+
+Inside the Dev Container, choose which planes to install. For the default installation, run:
+
+<CodeBlock language="bash">{`./install.sh --version ${versions.dockerTag}`}</CodeBlock>
+
+To also build applications from source and collect observability data, use the following command. Each flag enables its corresponding plane independently.
+
+<CodeBlock language="bash">{`./install.sh --version ${versions.dockerTag} --with-build --with-observability`}</CodeBlock>
+
+Check that the node is `Ready`, the expected releases are deployed, and long-running pods for the selected planes are ready:
+
+```bash
+./check-status.sh
+kubectl get nodes
+kubectl get pods -A
+helm list -A --all
+```
+
+A setup Job's pod showing `0/1 Completed` has finished successfully. An image preload warning alone does not establish that installation failed. Check pod readiness and events for image pull errors.
+
+In your Windows browser, open the OpenRiti portal at [http://openchoreo.localhost:8080](http://openchoreo.localhost:8080) and sign in with the following credentials:
+
+- Username: <code>{defaultCredentials.username}</code>
+- Password: <code>{defaultCredentials.password}</code>
+
+## Deploy a sample
+
+Inside the Dev Container, deploy the prebuilt React starter:
+
+```bash
+./deploy-react-starter.sh
+```
+
+Open the URL printed by the script in your Windows browser and confirm the application loads. To also exercise a source build with the Workflow Plane, run `./build-deploy-greeter.sh` and check its application URL. With the Observability Plane installed, open the component in the portal to inspect its [logs and metrics](../../developer-guide/monitor-and-troubleshoot/overview.md).
+
+## Stop and resume the cluster
+
+Before shutting down WSL, stop the Quick Start cluster **inside the Dev Container**:
+
+```bash
+k3d cluster stop openchoreo-quick-start
+exit
+```
+
+In PowerShell, run `wsl --shutdown` to stop all running WSL distributions. When ready to resume, run `wsl`.
+
+In Ubuntu, run `docker info`. If the Docker service is stopped, run `sudo systemctl start docker`. Start the Dev Container again using the same Quick Start image tag as before.
+
+Inside the new Dev Container, start the existing cluster and select its kubeconfig:
+
+```bash
+k3d cluster start openchoreo-quick-start
+k3d kubeconfig merge openchoreo-quick-start --kubeconfig-merge-default --kubeconfig-switch-context
+kubectl get nodes
+kubectl get pods -A
+```
+
+Wait for the workloads to become ready, then reopen the portal and the sample application. This resumes the cluster without reinstalling OpenRiti.
+
+To permanently remove the Quick Start cluster and its data, run `./uninstall.sh` inside the Dev Container.
+
+## Optional management from Ubuntu
+
+To use kubectl or Helm directly in Ubuntu, install compatible Linux versions of the tools and k3d. Run the kubeconfig merge command above in the Ubuntu terminal and verify the connection with `kubectl get nodes`.
+
+For standalone API access, follow [CLI Installation](../cli-installation.mdx) to install `occ` in Ubuntu. Run these commands in Ubuntu and open the login URL in your Windows browser if prompted:
+
+```bash
+occ config controlplane update default --url http://api.openchoreo.localhost:8080
+occ login
+occ namespace list
+```
+
+## Troubleshooting
+
+### Standalone kubectl uses a missing or stale context
+
+In Ubuntu, run `k3d cluster list` and `kubectl config get-contexts`. For Quick Start, the cluster is `openchoreo-quick-start` and its context is `k3d-openchoreo-quick-start`. If the context is missing or points to an old API endpoint, rerun the kubeconfig merge command from [Stop and resume the cluster](#stop-and-resume-the-cluster) in Ubuntu. Confirm the selected context with `kubectl config current-context`, then run `kubectl get nodes`. For the standalone k3d installation, use the cluster name `openchoreo` and context `k3d-openchoreo`.
+
+### Image pulls or portal authentication fail after a restart
+
+In Ubuntu, check the running Quick Start node for its internal hostname mapping:
+
+```bash
+docker exec k3d-openchoreo-quick-start-server-0 grep host.k3d.internal /etc/hosts
+```
+
+If the mapping is missing, run the following in the Dev Container. This restored the mapping during testing, including in an isolated k3d cluster. Let k3d determine the gateway address. For the standalone k3d installation, run the commands in Ubuntu using `k3d-openchoreo-server-0` for the node and `openchoreo` for the cluster.
+
+```bash
+k3d cluster stop openchoreo-quick-start
+k3d cluster start openchoreo-quick-start
+```
+
+Wait for the workloads to become ready before retrying authentication or the image pull.
+
+### Observability pods fail health checks
+
+If the Observer, OpenTelemetry Collector, Prometheus Operator, or any other pods experience startup failures, temporarily increase the pod limits to help them recover. In the Dev Container, inspect the affected pod's events, restart reason, and logs. Substitute the namespace, pod, and container names:
+
+```bash
+kubectl get pods -A
+kubectl describe pod -n <namespace> <pod>
+kubectl logs -n <namespace> <pod> -c <container>
+kubectl logs -n <namespace> <pod> -c <container> --previous
+```
+
+Use the previous logs for a container that restarted. Compare probe errors and pod limits with the resources available in Ubuntu. If the Metrics API is available, use `kubectl top nodes` and `kubectl top pods -A` to inspect current usage.
+
+### The installer or sample build times out
+
+Slow downloads can outlast the installer's or sample script's wait period. In the Dev Container, inspect release status, pod readiness, and recent events before retrying or deleting resources:
+
+```bash
+helm list -A --all
+helm status <release> -n <namespace>
+kubectl get pods -A
+kubectl get events -A --sort-by=.lastTimestamp
+```
+
+For a source build, check both the OpenRiti WorkflowRun and the underlying Argo Workflow:
+
+```bash
+kubectl get workflowruns -A
+kubectl get workflows.argoproj.io -A
+```
+
+A build can continue after the sample script times out. Check the final workflow status and open the application URL to verify deployment. For an installer timeout, check failed releases and unhealthy workloads. After resolving the cause, rerun the installer with the same version and flags.
+
+### The standalone CLI (`occ`) cannot resolve its endpoints
+
+Intermittent DNS failures can affect API requests even after `occ login` succeeds. Run `occ namespace list` in Ubuntu to verify that the CLI can reach the API. If it reports a hostname lookup error, check resolution while the failure is occurring.
+
+In Ubuntu, check `getent hosts api.openchoreo.localhost` and `getent hosts thunder.openchoreo.localhost`. Before editing, back up `/etc/hosts` and, if it exists, `/etc/wsl.conf`. If either lookup fails, add the missing names to Ubuntu's `/etc/hosts`:
+
+```text
+127.0.0.1 api.openchoreo.localhost thunder.openchoreo.localhost
+```
+
+If WSL regenerates the file on shutdown, set `generateHosts=false` under `[network]` in `/etc/wsl.conf`, preserving other settings. Follow the cluster stop and resume procedure to restart WSL, then verify the entries and retry `occ login`. With automatic generation disabled, you maintain the distribution's hosts file yourself.
+
+### Kubernetes reports a filesystem watcher error
+
+For `failed to create fsnotify watcher: too many open files`, check the instance and watch limits in Ubuntu:
+
+```bash
+sysctl fs.inotify.max_user_instances fs.inotify.max_user_watches
+```
+
+If the instance limit is below 1024 and if it is being reached, you can try `sudo sysctl -w fs.inotify.max_user_instances=1024` in Ubuntu and retry the operation.
+
+### Rancher Desktop port or Docker context conflicts
+
+If the cluster is missing or Docker reports that a port is already allocated, run `docker context ls` in Ubuntu. Check that the active context targets native Docker Engine. If it points to Rancher Desktop, select the native context with `docker context use <context-name>` and verify it with `docker info`. If a Rancher Desktop workload owns the reported port, stop that workload or quit Rancher Desktop while running Quick Start.
