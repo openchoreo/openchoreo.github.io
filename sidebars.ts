@@ -43,6 +43,7 @@ const sidebars: SidebarsConfig = {
       },
       items: [
         "getting-started/quick-start-guide",
+        "getting-started/try-it-out/on-windows-wsl2",
         {
           type: "doc",
           id: "getting-started/try-it-out/on-k3d-locally",
