@@ -141,7 +141,7 @@
     ],
     "logoUrl": "/img/logos/tech-logo-argo.webp",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/platform-engineer-guide/workflows/creating-workflows/",
+    "sourceUrl": "https://openriti.dev/docs/platform-engineer-guide/workflows/creating-workflows/",
     "default": true,
     "released": true
   },
@@ -159,8 +159,8 @@
     ],
     "logoUrl": "/img/logos/tech-logo-backstage.webp",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/platform-engineer-guide/backstage-plugins/overview/",
-    "overviewUrl": "https://openchoreo.dev/explore/backstage-powered-developer-portal/",
+    "sourceUrl": "https://openriti.dev/docs/platform-engineer-guide/backstage-plugins/overview/",
+    "overviewUrl": "https://openriti.dev/explore/backstage-powered-developer-portal/",
     "default": true,
     "released": true
   },
@@ -248,7 +248,7 @@
     ],
     "logoUrl": "/img/logos/tech-logo-flux.svg",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/platform-engineer-guide/gitops/using-flux-cd/",
+    "sourceUrl": "https://openriti.dev/docs/platform-engineer-guide/gitops/using-flux-cd/",
     "default": true,
     "released": true
   },
@@ -302,7 +302,7 @@
     ],
     "logoUrl": "/img/logos/ecosystem-logo-jenkins.webp",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/platform-engineer-guide/workflows/external-ci/",
+    "sourceUrl": "https://openriti.dev/docs/platform-engineer-guide/workflows/external-ci/",
     "default": false,
     "released": true
   },
@@ -893,7 +893,7 @@
     ],
     "logoUrl": "",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/ai/sre-agent/",
+    "sourceUrl": "https://openriti.dev/docs/ai/sre-agent/",
     "default": false,
     "released": true
   },
@@ -911,7 +911,7 @@
     ],
     "logoUrl": "",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/ai/finops-agent/",
+    "sourceUrl": "https://openriti.dev/docs/ai/finops-agent/",
     "default": false,
     "released": true
   },
@@ -928,7 +928,7 @@
     ],
     "logoUrl": "",
     "author": "OpenRiti",
-    "sourceUrl": "https://openchoreo.dev/docs/ai/portal-assistant/",
+    "sourceUrl": "https://openriti.dev/docs/ai/portal-assistant/",
     "default": false,
     "released": true
   },

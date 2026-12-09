@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /marketplace
 
-Sitemap: https://openchoreo.dev/sitemap.xml
+Sitemap: https://openriti.dev/sitemap.xml
