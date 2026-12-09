@@ -104,7 +104,7 @@ const features: Feature[] = [
     highlights: [],
     tone: "ocean",
     layout: "wide",
-    image: "/img/homepage/openriti-architecture-diagram.png",
+    image: "/img/homepage/openriti-architecture-diagram.webp",
     imageAlt: "OpenRiti high-level architecture diagram",
     aspectRatio: "7449 / 3956",
     expandableImage: true,
