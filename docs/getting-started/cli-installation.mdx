@@ -60,6 +60,44 @@ rm -rf occ.zip darwin linux`}
 </CodeBlock>
 
 </TabItem>
+<TabItem value="windows-amd" label="Windows (x64)">
+
+Run these commands in PowerShell to install the CLI for your Windows account.
+
+<CodeBlock language="powershell">
+  {`Invoke-WebRequest -Uri 'https://nightly.link/openchoreo/openchoreo/workflows/build-and-test/main/occ.zip' -OutFile "$env:TEMP/occ.zip" -ErrorAction Stop
+tar.exe -xf "$env:TEMP/occ.zip" -C "$env:TEMP" windows/amd64/occ
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA/OpenRiti" | Out-Null
+Copy-Item "$env:TEMP/windows/amd64/occ" "$env:LOCALAPPDATA/OpenRiti/occ.exe" -Force`}
+</CodeBlock>
+
+<p>
+  On Windows, open <strong>Edit environment variables for your account</strong>,
+  select <strong>Path</strong>, then <strong>Edit</strong>, then{" "}
+  <strong>New</strong>. Add <code>%LOCALAPPDATA%\OpenRiti</code> and open a new
+  PowerShell window.
+</p>
+
+</TabItem>
+<TabItem value="windows-arm" label="Windows (ARM64)">
+
+Run these commands in PowerShell to install the CLI for your Windows account.
+
+<CodeBlock language="powershell">
+  {`Invoke-WebRequest -Uri 'https://nightly.link/openchoreo/openchoreo/workflows/build-and-test/main/occ.zip' -OutFile "$env:TEMP/occ.zip" -ErrorAction Stop
+tar.exe -xf "$env:TEMP/occ.zip" -C "$env:TEMP" windows/arm64/occ
+New-Item -ItemType Directory -Force "$env:LOCALAPPDATA/OpenRiti" | Out-Null
+Copy-Item "$env:TEMP/windows/arm64/occ" "$env:LOCALAPPDATA/OpenRiti/occ.exe" -Force`}
+</CodeBlock>
+
+<p>
+  On Windows, open <strong>Edit environment variables for your account</strong>,
+  select <strong>Path</strong>, then <strong>Edit</strong>, then{" "}
+  <strong>New</strong>. Add <code>%LOCALAPPDATA%\OpenRiti</code> and open a new
+  PowerShell window.
+</p>
+
+</TabItem>
 </Tabs>
 </>
 ) : (
@@ -97,6 +135,40 @@ sudo mv occ /usr/local/bin/`}
   {`curl -L https://github.com/openchoreo/openchoreo/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_linux_arm64.tar.gz | tar -xz && \\
 sudo mv occ /usr/local/bin/`}
 </CodeBlock>
+
+</TabItem>
+<TabItem value="windows-amd" label="Windows (x64)">
+
+Run these commands in PowerShell to install the CLI for your Windows account.
+
+<CodeBlock language="powershell">
+  {`Invoke-WebRequest -Uri 'https://github.com/openchoreo/openchoreo/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_windows_amd64.zip' -OutFile "$env:TEMP/occ.zip" -ErrorAction Stop
+Expand-Archive "$env:TEMP/occ.zip" -DestinationPath "$env:LOCALAPPDATA/OpenRiti" -Force`}
+</CodeBlock>
+
+<p>
+  On Windows, open <strong>Edit environment variables for your account</strong>,
+  select <strong>Path</strong>, then <strong>Edit</strong>, then{" "}
+  <strong>New</strong>. Add <code>%LOCALAPPDATA%\OpenChoreo</code> and open a
+  new PowerShell window.
+</p>
+
+</TabItem>
+<TabItem value="windows-arm" label="Windows (ARM64)">
+
+Run these commands in PowerShell to install the CLI for your Windows account.
+
+<CodeBlock language="powershell">
+  {`Invoke-WebRequest -Uri 'https://github.com/openchoreo/openchoreo/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_windows_arm64.zip' -OutFile "$env:TEMP/occ.zip" -ErrorAction Stop
+Expand-Archive "$env:TEMP/occ.zip" -DestinationPath "$env:LOCALAPPDATA/OpenRiti" -Force`}
+</CodeBlock>
+
+<p>
+  On Windows, open <strong>Edit environment variables for your account</strong>,
+  select <strong>Path</strong>, then <strong>Edit</strong>, then{" "}
+  <strong>New</strong>. Add <code>%LOCALAPPDATA%\OpenChoreo</code> and open a
+  new PowerShell window.
+</p>
 
 </TabItem>
 </Tabs>
