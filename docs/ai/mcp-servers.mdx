@@ -56,6 +56,14 @@ claude mcp add --transport http \
   openchoreo-obs http://observer.openchoreo.localhost:11080/mcp
 ```
 
+If the portal is installed, you can add the [Portal MCP server](../reference/mcp-servers.mdx#portal-mcp-server) the same way:
+
+```bash
+claude mcp add --transport http \
+  --client-id user_mcp_client --callback-port 8075 \
+  openchoreo-portal http://openchoreo.localhost:8080/api/mcp-actions/v1
+```
+
 Then, inside a Claude Code session, run `/mcp` to verify the servers are connected. Select a server and authenticate in the browser when prompted.
 
 :::warning Sign-in fails on local setups
@@ -153,10 +161,16 @@ On first use, a browser window opens for authentication. Log in with the default
 </TabItem>
 </Tabs>
 
+:::note Portal MCP server
+The [Portal MCP server](../reference/mcp-servers.mdx#portal-mcp-server) (`http://openchoreo.localhost:8080/api/mcp-actions/v1`) accepts the same `user_mcp_client` sign-in as the other two servers. Add it to your AI agent like the Control Plane server, with its own URL.
+:::
+
 </TabItem>
 <TabItem value="client-credentials" label="Client Credentials">
 
 Client credentials authentication uses the `service_mcp_client` OAuth application (confidential client, client_credentials grant), which is pre-created in the default ThunderID IdP. This method works with any AI agent that supports custom HTTP headers.
+
+The [Portal MCP server](../reference/mcp-servers.mdx#portal-mcp-server) does not accept these tokens, because they don't identify a user. Use the **Browser-Based** method for it.
 
 **Step 1: Obtain an Access Token**
 

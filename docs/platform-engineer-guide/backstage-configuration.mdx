@@ -43,8 +43,10 @@ To add the portal afterwards:
    >
      <code>values-thunder-portal.yaml</code>
    </a>
-   as the reference. For an external identity provider, see [Identity Provider
-   Configuration](./identity-configuration.mdx).
+   as the reference. Register the portal's MCP resource server from the same
+   file as well, so MCP clients can sign in to the [Portal MCP
+   server](#portal-mcp-login). For an external identity provider, see [Identity
+   Provider Configuration](./identity-configuration.mdx).
 2. **Create the `backstage-secrets` Secret** with the keys listed under
    [Backstage Secret](#backstage-secret).
 3. **Check the catalog-reader binding.** The chart's default `bootstrap.mappings` bind
@@ -156,6 +158,35 @@ If `serviceClientId` is not set, it falls back to `clientId`. If `serviceClientS
 | `backstage.auth.scope`     | Space-separated scopes requested when the service client fetches tokens via `client_credentials`. Leave empty to use the IdP default, or set explicitly when required by your IdP (e.g. `"api://client-id/.default"` for Azure AD). | `""`                     |
 
 See [Identity Provider Configuration](./identity-configuration.mdx) for detailed setup instructions.
+
+### Portal MCP Login
+
+The portal serves a [Portal MCP server](../reference/mcp-servers.mdx#portal-mcp-server) at `<backstage.baseUrl>/api/mcp-actions/v1`. MCP clients sign in to it with an access token from the OpenRiti identity provider, the same login as the Control Plane and Observability Plane MCP servers. The portal checks the token against `security.oidc`, then calls the identity provider's userinfo endpoint to find the user, and the MCP tools run as that user.
+
+This is on whenever `security.enabled` is `true`:
+
+```yaml
+security:
+  oidc:
+    issuer: "https://idp.example.com"
+    jwksUrl: "https://idp.example.com/oauth2/jwks"
+    userinfoUrl: "https://idp.example.com/oauth2/userinfo"
+backstage:
+  auth:
+    mcpIdpLogin:
+      enabled: true
+      audiences: []
+```
+
+| Field                                  | Description                                                                                                   | Default |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------- |
+| `security.oidc.userinfoUrl`            | The identity provider's userinfo endpoint, used to find the user behind a token.                              | —       |
+| `backstage.auth.mcpIdpLogin.enabled`   | Accept identity provider tokens on the Portal MCP server. Set to `false` to accept only portal-issued tokens. | `true`  |
+| `backstage.auth.mcpIdpLogin.audiences` | Token audiences to accept. Leave empty to accept any audience from the issuer.                                | `[]`    |
+
+The identity provider must also know the Portal MCP server URL as a resource server (an API resource or audience, depending on the provider), or it refuses to issue a token for it. The k3d setup registers `http://openchoreo.localhost:8080/api/mcp-actions/v1` in ThunderID when the portal is installed. Register your own URL for other setups.
+
+The tokens must identify a user, through an `email` claim or the userinfo response. `client_credentials` tokens are rejected.
 
 ### Authorization
 
@@ -313,6 +344,9 @@ The chart sets the following environment variables on the Backstage container. V
 | `OPENCHOREO_AUTH_TOKEN_URL`                               | OAuth token endpoint (shared by both clients)                                 | `security.oidc.tokenUrl`                                                                            |
 | `OPENCHOREO_AUTH_OIDC_SCOPE`                              | OIDC scopes for the sign-in client                                            | `backstage.auth.oidcScope` (default: `openid profile email`)                                        |
 | `OPENCHOREO_AUTH_SCOPE`                                   | Scopes for the service client's client_credentials token request              | `backstage.auth.scope` (default: `""`)                                                              |
+| `OPENCHOREO_TOKEN_ISSUER`                                 | Issuer of the tokens the Portal MCP server accepts (set when MCP login is on) | `security.oidc.issuer`                                                                              |
+| `OPENCHOREO_TOKEN_JWKS_URL`                               | JWKS for checking Portal MCP tokens (set when MCP login is on)                | `security.oidc.jwksUrl`                                                                             |
+| `OPENCHOREO_TOKEN_USERINFO_URL`                           | Userinfo endpoint for Portal MCP tokens (set when MCP login is on)            | `security.oidc.userinfoUrl`                                                                         |
 | `OPENCHOREO_FEATURES_AUTH_ENABLED`                        | Enable authentication                                                         | `security.enabled`                                                                                  |
 | `OPENCHOREO_FEATURES_AUTHZ_ENABLED`                       | Enable authorization                                                          | `security.authz.enabled`                                                                            |
 | `OPENCHOREO_FEATURES_AUTH_REDIRECT_FLOW_ENABLED`          | Silent redirect vs sign-in popup                                              | `backstage.features.auth.redirectFlow.enabled`                                                      |
