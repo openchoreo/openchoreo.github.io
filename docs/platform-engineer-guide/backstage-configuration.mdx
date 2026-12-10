@@ -135,8 +135,6 @@ backstage:
   auth:
     # Sign-in client (authorization_code flow)
     clientId: "your-sign-in-client-id"
-    redirectUrls:
-      - "<protocol>://<backstage-domain>/api/auth/openchoreo-auth/handler/frame"
     oidcScope: "openid profile email"
     # Service client (client_credentials flow — background tasks)
     serviceClientId: "your-service-client-id"

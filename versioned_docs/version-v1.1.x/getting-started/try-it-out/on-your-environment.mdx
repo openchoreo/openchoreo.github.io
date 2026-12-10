@@ -411,9 +411,6 @@ backstage:
     http:
       hostnames:
         - "console.\${CP_BASE_DOMAIN}"
-    auth:
-      redirectUrls:
-        - "https://console.\${CP_BASE_DOMAIN}/api/auth/openchoreo-auth/handler/frame"
     extraEnv:
       - name: NODE_TLS_REJECT_UNAUTHORIZED
         value: "0"
