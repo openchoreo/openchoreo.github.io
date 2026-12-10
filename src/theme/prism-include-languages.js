@@ -15,6 +15,8 @@ export default function prismIncludeLanguages(PrismObject) {
   additionalLanguages.forEach((lang) => {
     if (lang === 'bash') {
       require('prismjs/components/prism-bash');
+    } else if (lang === 'powershell') {
+      require('prismjs/components/prism-powershell');
     }
   });
 
