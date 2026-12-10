@@ -2267,6 +2267,40 @@ occ environment delete dev --namespace acme-corp
 
 ---
 
+### export
+
+Export supported OpenChoreo configuration from the cluster as YAML manifests in a GitOps-friendly directory tree. Use this to bootstrap a GitOps repository from resources that already exist in a cluster.
+
+**Usage:**
+
+```bash
+occ export -o <directory>
+```
+
+**Flags:**
+
+- `-o, --output` - Output directory for the exported manifests (required)
+- `--multi-repo` - Write platform and application layouts under separate `platform/` and `applications/` directories (see the [multi-repository structure](../platform-engineer-guide/gitops/overview.md#multi-repository))
+- `--mono-repo` - Explicitly select the default mono-repository layout (see the [mono-repository structure](../platform-engineer-guide/gitops/overview.md#mono-repository))
+- `--all-releases` - Export the complete release history instead of the default last three calendar months (UTC), binding-referenced releases, and releases without creation timestamps
+
+**Examples:**
+
+```bash
+# Create or synchronize a mono-repository export
+occ export -o ./gitops
+
+# Export platform and application resources into separate directories
+occ export -o ./gitops --multi-repo
+
+# Include the complete release history
+occ export -o ./gitops --all-releases
+```
+
+When control-plane security is enabled, export requires unrestricted read access to every supported resource kind. Status and server metadata are omitted. Re-exporting replaces changed managed manifests and removes manifests for resources no longer in the cluster; unrelated files are preserved. Review and commit the generated changes before configuring a GitOps reconciler. For repository structure and adoption guidance, see [GitOps with OpenChoreo](../platform-engineer-guide/gitops/overview.md#adopting-existing-configuration).
+
+---
+
 ### namespace
 
 Manage namespaces in OpenRiti.
