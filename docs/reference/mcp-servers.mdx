@@ -14,10 +14,11 @@ OpenRiti provides Model Context Protocol (MCP) servers that enable AI assistants
 
 ## Overview
 
-OpenRiti provides two MCP servers:
+OpenRiti provides three MCP servers:
 
 1. **Control Plane MCP Server** - Provides tools for managing OpenRiti resources (namespaces, projects, components, builds, deployments, infrastructure)
 2. **Observability Plane MCP Server** - Provides tools for accessing observability data (logs, metrics, traces, alerts, incidents, and FinOps cost insights)
+3. **Portal MCP Server** - Provides tools for authoring Scorecards (Tech Insights) checks. It is served by the Backstage developer portal, so it is available only when the portal is installed
 
 Each MCP server is independently accessible and requires separate configuration.
 
@@ -324,6 +325,23 @@ For a component with [release lines](../developer-guide/deploying-applications/r
 
 For a [Resource](../developer-guide/dependencies/resources.md), `query_resource_logs` and `query_resource_events` require `project`, `resource` and `environment`. `query_resource_metrics` needs the same three when `resource` is set, and then can't take `component`, `release_line` or `all_release_lines`. In that tool's name, "resource" means CPU and memory; its `resource` argument names the Resource. Resources have no HTTP metrics, traces, alerts, incidents or costs. The logs, events and metrics of a Resource need observability modules that support Resources. With a module that doesn't, the tool reports that the adapter does not support resource scopes. See [Building a Module](../platform-engineer-guide/modules/building-a-module.md#resource-logs-and-events).
 
+### Portal MCP Server
+
+The Portal MCP server is Backstage's [MCP actions server](https://backstage.io/docs/ai/mcp-actions), which serves the actions that portal plugins register. OpenRiti serves the check authoring actions of Scorecards (Tech Insights). They need Scorecards to be enabled (`backstage.features.scorecards.enabled`, on by default):
+
+- `list-checks` — List all checks, draft and published, with their ID, name, description, facts and status
+- `get-check` — Get one check by ID, including its full rule and its status (draft or published)
+- `list-fact-schemas` — List the facts a check rule can use, by fact retriever, with their type and description
+- `get-entity-facts` — Get the latest fact values for one entity, keyed by fact retriever
+- `dry-run-check` — Run a check that is not saved yet against one entity, using the facts already stored for it, and return its status, the reasons, and the value each condition was compared against
+- `validate-check` — Report every problem that stops a rule from being evaluated, and the entity kinds the check can apply to
+- `create-check` — Save a new check as a draft. Drafts are not evaluated until they are published
+- `update-check` — Replace the name, fact retrievers and rule of a check, and set its description, category, tier and "How to pass" text. A published check changes for every entity at once
+- `publish-check` — Publish a check, so it is evaluated for every entity it applies to and counts towards their scores
+- `unpublish-check` — Turn a published check back into a draft, so it stops being evaluated
+
+The tools run as the signed-in user, and the portal's permission checks apply. `update-check`, `publish-check` and `unpublish-check` require a user who may manage checks. Checks are stored in the portal database, which is SQLite on an `emptyDir` volume by default, so they are lost when the portal pod restarts unless you [persist the database](../platform-engineer-guide/backstage-configuration.mdx#database-configuration).
+
 ## Configuring MCP Toolsets
 
 The Control Plane MCP server exposes seven toolsets: `namespace`, `project`, `component`, `resource`, `deployment`, `build`, and `pe`. All seven are enabled by default. You can control which toolsets are active by passing a JSON array to `openchoreoApi.config.mcp.toolsets` via `helm upgrade`.
@@ -393,6 +411,7 @@ MCP server URLs follow a simple pattern based on the respective service's hostna
 
 - **Control Plane MCP Server**: `<control-plane-api-hostname>/mcp`
 - **Observability Plane MCP Server**: `<observer-service-hostname>/mcp`
+- **Portal MCP Server**: `<backstage.baseUrl>/api/mcp-actions/v1`
 
 ### Example: Local k3d Setup
 
@@ -402,11 +421,13 @@ If you followed the [local setup](../getting-started/try-it-out/on-k3d-locally.m
 
 - **Control Plane MCP Server**: `http://api.openchoreo.localhost:8080/mcp`
 - **Observability Plane MCP Server**: `http://observer.openchoreo.localhost:11080/mcp`
+- **Portal MCP Server**: `http://openchoreo.localhost:8080/api/mcp-actions/v1`
 
 **Multi-Cluster Installation:**
 
 - **Control Plane MCP Server**: `http://api.openchoreo.localhost:8080/mcp`
 - **Observability Plane MCP Server**: `http://observer.observability.openchoreo.localhost:11087/mcp`
+- **Portal MCP Server**: `http://openchoreo.localhost:8080/api/mcp-actions/v1`
 
 :::note
 The k3d local setup examples show different ports and hostnames:
@@ -426,6 +447,8 @@ OpenRiti ships with pre-created OAuth applications in the default ThunderID iden
 | **Service (Confidential)** | `service_mcp_client` | Client Credentials        | Programmatic access, any AI agent via bearer token                                    |
 
 These default applications eliminate the need to manually create OAuth apps for common setups.
+
+The Portal MCP server accepts only tokens that identify a user, so use the browser-based `user_mcp_client` for it. A `client_credentials` token from `service_mcp_client` is rejected. The identity provider must also know the Portal MCP server URL as a resource server. The k3d setup registers `http://openchoreo.localhost:8080/api/mcp-actions/v1` in ThunderID when the portal is installed. For other setups, see [Portal MCP Login](../platform-engineer-guide/backstage-configuration.mdx#portal-mcp-login).
 
 ## Next Steps
 
